@@ -169,4 +169,4 @@ class GripperRPCService(GripperServiceBase, ResourceRPCServiceBase[Gripper]):
         gripper = self.get_resource(request.name)
         timeout = stream.deadline.time_remaining() if stream.deadline else None
         properties = await gripper.get_properties(extra=struct_to_dict(request.extra), timeout=timeout, metadata=stream.metadata)
-        await stream.send_message(GetPropertiesResponse(percent_open_supported=properties.percent_open_supported))
+        await stream.send_message(properties)

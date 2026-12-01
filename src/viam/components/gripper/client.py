@@ -20,7 +20,6 @@ from viam.proto.component.gripper import (
     GetPercentOpenRequest,
     GetPercentOpenResponse,
     GetPropertiesRequest,
-    GetPropertiesResponse,
     GoToInputsRequest,
     GrabRequest,
     GrabResponse,
@@ -223,5 +222,4 @@ class GripperClient(Gripper, ReconfigurableResourceRPCClientBase):
     ) -> Gripper.Properties:
         md = kwargs.get("metadata", self.Metadata()).proto
         request = GetPropertiesRequest(name=self.name, extra=dict_to_struct(extra))
-        response: GetPropertiesResponse = await self.client.GetProperties(request, timeout=timeout, metadata=md)
-        return Gripper.Properties(percent_open_supported=response.percent_open_supported)
+        return await self.client.GetProperties(request, timeout=timeout, metadata=md)

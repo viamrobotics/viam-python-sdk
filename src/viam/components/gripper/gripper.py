@@ -1,11 +1,12 @@
 import abc
 from dataclasses import dataclass
-from typing import Any, Dict, Final, List, Optional
+from typing import Any, Dict, Final, List, Optional, TypeAlias
 
 from viam.components import KinematicsReturn
 from viam.components.component_base import ComponentBase
 from viam.errors import MethodNotImplementedError
 from viam.proto.common import KinematicModel
+from viam.proto.component.gripper import GetPropertiesResponse
 from viam.resource.types import API, RESOURCE_NAMESPACE_RDK, RESOURCE_TYPE_COMPONENT
 
 
@@ -39,13 +40,7 @@ class Gripper(ComponentBase):
         is_holding_something: bool
         meta: Optional[Dict[str, Any]] = None
 
-    @dataclass
-    class Properties:
-        """
-        Properties describes the optional methods this gripper supports.
-        """
-
-        percent_open_supported: bool
+    Properties: "TypeAlias" = GetPropertiesResponse
 
     @abc.abstractmethod
     async def open(
