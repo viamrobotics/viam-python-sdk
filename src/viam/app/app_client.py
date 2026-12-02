@@ -207,6 +207,26 @@ from viam.proto.app import FragmentHistoryEntry as FragmentHistoryEntryPB
 from viam.proto.app import FragmentVisibility as FragmentVisibilityPB
 from viam.proto.app import RobotPart as RobotPartPB
 from viam.proto.app import RobotPartHistoryEntry as RobotPartHistoryEntryPB
+from viam.proto.app.assistant import (
+    AssistantClientToolDefinition,
+    AssistantClientToolResult,
+    AssistantConversationContext,
+    AssistantFeedbackGrade,
+    GetAssistantConversationRequest,
+    GetAssistantConversationResponse,
+    GetAssistantUsageRequest,
+    GetAssistantUsageResponse,
+    ListAssistantConversationsRequest,
+    ListAssistantConversationsResponse,
+    ListAssistantModelsRequest,
+    ListAssistantModelsResponse,
+    StopAssistantTurnRequest,
+    StopAssistantTurnResponse,
+    StreamAssistantTurnRequest,
+    StreamAssistantTurnResponse,
+    SubmitAssistantFeedbackRequest,
+    SubmitAssistantFeedbackResponse,
+)
 from viam.proto.app.packages import PackageType
 from viam.proto.common import LogEntry as LogEntryPB
 from viam.utils import ValueTypes, datetime_to_timestamp, dict_to_struct, struct_to_dict
@@ -3079,3 +3099,161 @@ class AppClient:
         """
         request = DeleteFirebaseConfigRequest(org_id=org_id, app_id=app_id)
         _: DeleteFirebaseConfigResponse = await self._app_client.DeleteFirebaseConfig(request, metadata=self._metadata, timeout=timeout)
+
+    async def stream_assistant_turn(
+        self,
+        *,
+        conversation_id: str = "",
+        context: AssistantConversationContext | None = None,
+        user_message: str | None = None,
+        client_tool_result: AssistantClientToolResult | None = None,
+        model: str = "",
+        client_tools: list[AssistantClientToolDefinition] | None = None,
+        client_instructions: str = "",
+        timeout: float | None = None,
+    ) -> AsyncIterator[StreamAssistantTurnResponse]:
+        """Send a message to the app assistant and stream back the events of its turn.
+
+        Args:
+            conversation_id (str): The conversation to continue. Empty creates a new conversation; the first response
+                returns its id.
+            context (AssistantConversationContext | None): The ids the client is open on, such as an organization, location,
+                or machine.
+            user_message (str | None): The user's message. Mutually exclusive with `client_tool_result`.
+            client_tool_result (AssistantClientToolResult | None): The result of a client tool the caller ran after a
+                `client_tool` event. Mutually exclusive with `user_message`.
+            model (str): A model id from `list_assistant_models`. Empty keeps the conversation's current model.
+            client_tools (list[AssistantClientToolDefinition] | None): Tools this caller defines and runs. Sent on every
+                request; the server does not keep them.
+            client_instructions (str): Guidance the server adds to the model's instructions.
+            timeout (float | None): An option to set how long to wait (in seconds) before calling a time-out and closing the underlying RPC call.
+
+        Returns:
+            AsyncIterator[StreamAssistantTurnResponse]: An asynchronous iterator of the turn's events.
+        """
+        oneof_kwargs: dict[str, Any] = {}
+        if user_message is not None:
+            oneof_kwargs["user_message"] = user_message
+        if client_tool_result is not None:
+            oneof_kwargs["client_tool_result"] = client_tool_result
+        request = StreamAssistantTurnRequest(
+            conversation_id=conversation_id,
+            context=context,
+            model=model,
+            client_tools=client_tools or [],
+            client_instructions=client_instructions,
+            **oneof_kwargs,
+        )
+        async with self._app_client.StreamAssistantTurn.open(metadata=self._metadata, timeout=timeout) as stream:
+            await stream.send_message(request)
+            while True:
+                response: StreamAssistantTurnResponse | None = await stream.recv_message()
+                if response is None:
+                    break
+                yield response
+
+    async def stop_assistant_turn(self, conversation_id: str, timeout: float | None = None) -> None:
+        """Stop the turn running in an app assistant conversation. The steps it already finished are kept.
+
+        Args:
+            conversation_id (str): The conversation whose turn to stop.
+            timeout (float | None): An option to set how long to wait (in seconds) before calling a time-out and closing the underlying RPC call.
+        """
+        request = StopAssistantTurnRequest(conversation_id=conversation_id)
+        _: StopAssistantTurnResponse = await self._app_client.StopAssistantTurn(request, metadata=self._metadata, timeout=timeout)
+
+    async def list_assistant_conversations(
+        self,
+        *,
+        organization_id: str = "",
+        page_size: int = 0,
+        page_token: str = "",
+        robot_id: str = "",
+        fragment_id: str = "",
+        inline_module_id: str = "",
+        timeout: float | None = None,
+    ) -> ListAssistantConversationsResponse:
+        """List the app assistant conversations the caller can see, newest updated first.
+
+        Args:
+            organization_id (str): Optional filter. Empty lists the caller's conversations.
+            page_size (int): The most conversations to return. 0 means 50; more than 100 is treated as 100.
+            page_token (str): `next_page_token` from the previous page. Empty starts at the newest conversation.
+            robot_id (str): Optional filter: only conversations opened on this machine.
+            fragment_id (str): Optional filter: only conversations opened on this fragment.
+            inline_module_id (str): Optional filter: only conversations opened on this inline module's page.
+            timeout (float | None): An option to set how long to wait (in seconds) before calling a time-out and closing the underlying RPC call.
+
+        Returns:
+            ListAssistantConversationsResponse: The conversations and the token for the next page.
+        """
+        request = ListAssistantConversationsRequest(
+            organization_id=organization_id,
+            page_size=page_size,
+            page_token=page_token,
+            robot_id=robot_id,
+            fragment_id=fragment_id,
+            inline_module_id=inline_module_id,
+        )
+        return await self._app_client.ListAssistantConversations(request, metadata=self._metadata, timeout=timeout)
+
+    async def get_assistant_conversation(self, conversation_id: str, timeout: float | None = None) -> GetAssistantConversationResponse:
+        """Get an app assistant conversation's transcript and state.
+
+        Args:
+            conversation_id (str): The conversation to get.
+            timeout (float | None): An option to set how long to wait (in seconds) before calling a time-out and closing the underlying RPC call.
+
+        Returns:
+            GetAssistantConversationResponse: The conversation's transcript and state.
+        """
+        request = GetAssistantConversationRequest(conversation_id=conversation_id)
+        return await self._app_client.GetAssistantConversation(request, metadata=self._metadata, timeout=timeout)
+
+    async def list_assistant_models(self, organization_id: str = "", timeout: float | None = None) -> ListAssistantModelsResponse:
+        """List the app assistant models available to an organization.
+
+        Args:
+            organization_id (str): The organization whose assistant settings apply.
+            timeout (float | None): An option to set how long to wait (in seconds) before calling a time-out and closing the underlying RPC call.
+
+        Returns:
+            ListAssistantModelsResponse: The available models and the default model id.
+        """
+        request = ListAssistantModelsRequest(organization_id=organization_id)
+        return await self._app_client.ListAssistantModels(request, metadata=self._metadata, timeout=timeout)
+
+    async def submit_assistant_feedback(
+        self,
+        conversation_id: str,
+        grade: AssistantFeedbackGrade.ValueType,
+        comment: str,
+        timeout: float | None = None,
+    ) -> None:
+        """Submit feedback on an app assistant conversation.
+
+        Args:
+            conversation_id (str): The conversation the feedback is about.
+            grade (AssistantFeedbackGrade.ValueType): Whether the feedback is positive or negative.
+            comment (str): What went right or wrong. Required.
+            timeout (float | None): An option to set how long to wait (in seconds) before calling a time-out and closing the underlying RPC call.
+        """
+        request = SubmitAssistantFeedbackRequest(conversation_id=conversation_id, grade=grade, comment=comment)
+        _: SubmitAssistantFeedbackResponse = await self._app_client.SubmitAssistantFeedback(
+            request, metadata=self._metadata, timeout=timeout
+        )
+
+    async def get_assistant_usage(
+        self, context: AssistantConversationContext | None = None, timeout: float | None = None
+    ) -> GetAssistantUsageResponse:
+        """Get the organization's AI usage cost for the context a conversation would use.
+
+        Args:
+            context (AssistantConversationContext | None): The context whose paying organization to report.
+            timeout (float | None): An option to set how long to wait (in seconds) before calling a time-out and closing the underlying RPC call.
+
+        Returns:
+            GetAssistantUsageResponse: The organization's month-to-date AI usage cost in USD.
+        """
+        request = GetAssistantUsageRequest(context=context)
+        return await self._app_client.GetAssistantUsage(request, metadata=self._metadata, timeout=timeout)

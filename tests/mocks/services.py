@@ -216,6 +216,25 @@ from viam.proto.app import (
     UploadModuleFileRequest,
     UploadModuleFileResponse,
 )
+from viam.proto.app.assistant import (
+    AssistantConversationListItem,
+    AssistantConversationStarted,
+    AssistantModel,
+    GetAssistantConversationRequest,
+    GetAssistantConversationResponse,
+    GetAssistantUsageRequest,
+    GetAssistantUsageResponse,
+    ListAssistantConversationsRequest,
+    ListAssistantConversationsResponse,
+    ListAssistantModelsRequest,
+    ListAssistantModelsResponse,
+    StopAssistantTurnRequest,
+    StopAssistantTurnResponse,
+    StreamAssistantTurnRequest,
+    StreamAssistantTurnResponse,
+    SubmitAssistantFeedbackRequest,
+    SubmitAssistantFeedbackResponse,
+)
 from viam.proto.app.billing import (
     ChargeOrganizationRequest,
     ChargeOrganizationResponse,
@@ -1903,6 +1922,11 @@ class MockApp(UnimplementedAppServiceBase):
         api_keys_with_authorizations: List[APIKeyWithAuthorizations],
         items: List[RegistryItem],
         package_type: PackageType.ValueType,
+        assistant_conversation: GetAssistantConversationResponse,
+        assistant_conversations: List[AssistantConversationListItem],
+        assistant_models: List[AssistantModel],
+        assistant_default_model: str,
+        assistant_usage: Optional[float],
     ):
         self.organizations = organizations
         self.location = location
@@ -1926,6 +1950,11 @@ class MockApp(UnimplementedAppServiceBase):
         self.api_keys_with_authorizations = api_keys_with_authorizations
         self.items = items
         self.package_type = package_type
+        self.assistant_conversation = assistant_conversation
+        self.assistant_conversations = assistant_conversations
+        self.assistant_models = assistant_models
+        self.assistant_default_model = assistant_default_model
+        self.assistant_usage = assistant_usage
         self.send_email_invite = False
         self.organization_metadata = {}
         self.location_metadata = {}
@@ -2572,6 +2601,54 @@ class MockApp(UnimplementedAppServiceBase):
         if request.org_id in self.firebase_configs:
             del self.firebase_configs[request.org_id]
         await stream.send_message(DeleteFirebaseConfigResponse())
+
+    async def StreamAssistantTurn(self, stream: Stream[StreamAssistantTurnRequest, StreamAssistantTurnResponse]) -> None:
+        request = await stream.recv_message()
+        assert request is not None
+        self.stream_assistant_turn_request = request
+        await stream.send_message(
+            StreamAssistantTurnResponse(conversation=AssistantConversationStarted(conversation_id=self.id))
+        )
+
+    async def StopAssistantTurn(self, stream: Stream[StopAssistantTurnRequest, StopAssistantTurnResponse]) -> None:
+        request = await stream.recv_message()
+        assert request is not None
+        self.conversation_id = request.conversation_id
+        await stream.send_message(StopAssistantTurnResponse())
+
+    async def ListAssistantConversations(
+        self, stream: Stream[ListAssistantConversationsRequest, ListAssistantConversationsResponse]
+    ) -> None:
+        request = await stream.recv_message()
+        assert request is not None
+        self.list_assistant_conversations_request = request
+        await stream.send_message(
+            ListAssistantConversationsResponse(conversations=self.assistant_conversations, next_page_token=request.page_token)
+        )
+
+    async def GetAssistantConversation(self, stream: Stream[GetAssistantConversationRequest, GetAssistantConversationResponse]) -> None:
+        request = await stream.recv_message()
+        assert request is not None
+        self.conversation_id = request.conversation_id
+        await stream.send_message(self.assistant_conversation)
+
+    async def ListAssistantModels(self, stream: Stream[ListAssistantModelsRequest, ListAssistantModelsResponse]) -> None:
+        request = await stream.recv_message()
+        assert request is not None
+        self.organization_id = request.organization_id
+        await stream.send_message(ListAssistantModelsResponse(models=self.assistant_models, default_model=self.assistant_default_model))
+
+    async def SubmitAssistantFeedback(self, stream: Stream[SubmitAssistantFeedbackRequest, SubmitAssistantFeedbackResponse]) -> None:
+        request = await stream.recv_message()
+        assert request is not None
+        self.submit_assistant_feedback_request = request
+        await stream.send_message(SubmitAssistantFeedbackResponse())
+
+    async def GetAssistantUsage(self, stream: Stream[GetAssistantUsageRequest, GetAssistantUsageResponse]) -> None:
+        request = await stream.recv_message()
+        assert request is not None
+        self.get_assistant_usage_request = request
+        await stream.send_message(GetAssistantUsageResponse(organization_month_cost_usd=self.assistant_usage))
 
 
 class MockGenericService(GenericService):
