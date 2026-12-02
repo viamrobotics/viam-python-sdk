@@ -2606,9 +2606,7 @@ class MockApp(UnimplementedAppServiceBase):
         request = await stream.recv_message()
         assert request is not None
         self.stream_assistant_turn_request = request
-        await stream.send_message(
-            StreamAssistantTurnResponse(conversation=AssistantConversationStarted(conversation_id=self.id))
-        )
+        await stream.send_message(StreamAssistantTurnResponse(conversation=AssistantConversationStarted(conversation_id=self.id)))
 
     async def StopAssistantTurn(self, stream: Stream[StopAssistantTurnRequest, StopAssistantTurnResponse]) -> None:
         request = await stream.recv_message()
