@@ -2,7 +2,7 @@ import pytest
 from grpclib import GRPCError, Status
 from grpclib.testing import ChannelFor
 
-from viam.components.joint_group import JointGroup, JointGroupClient, JointPositions, MoveOptions
+from viam.components.joint_group import JointGroup, JointGroupClient, JointPositions, KinematicsFileFormat, MoveOptions
 from viam.components.joint_group.service import JointGroupRPCService
 from viam.errors import MethodNotImplementedError
 from viam.proto.common import (
@@ -34,6 +34,7 @@ from viam.utils import dict_to_struct, struct_to_dict
 
 from . import expected_grpc_timeout
 from .mocks.components import GEOMETRIES, MODELS_3D, MockJointGroup
+from .test_kinematics import bounded_arm
 
 
 class TestJointGroup:
@@ -286,3 +287,40 @@ class TestClient:
         async with ChannelFor([self.service]) as channel:
             client = JointGroupClient(self.name, channel)
             assert await client.get_status() == {}
+
+
+class ModelOnlyJointGroup(MockJointGroup):
+    """A group written against the typed model, which leaves the deprecated get_kinematics alone."""
+
+    get_kinematics = JointGroup.get_kinematics
+
+
+class TestKinematicModel:
+    @staticmethod
+    def make() -> ModelOnlyJointGroup:
+        jg = ModelOnlyJointGroup("head")
+        jg.kinematic_model = bounded_arm()
+        return jg
+
+    async def test_base_class_raises(self):
+        with pytest.raises(MethodNotImplementedError):
+            await JointGroup.get_kinematic_model(self.make())
+
+    async def test_service_fills_name_and_file(self):
+        jg = self.make()
+        async with ChannelFor([JointGroupRPCService(ResourceManager([jg]))]) as channel:
+            response = await JointGroupServiceStub(channel).GetKinematics(GetKinematicsRequest(name="head"))
+        assert response.model.name == "head"
+        assert response.format == KinematicsFileFormat.KINEMATICS_FILE_FORMAT_SVA
+        assert response.kinematics_data
+
+    async def test_flags_strip_unrequested_meshes(self):
+        jg = self.make()
+        async with ChannelFor([JointGroupRPCService(ResourceManager([jg]))]) as channel:
+            client = JointGroupClient("head", channel)
+            model = await client.get_kinematic_model(include_collision_meshes=True, extra={"1": "2"})
+            assert model.links[0].collision[0].mesh.mesh == b"ply"
+            assert model.links[0].visual[0].mesh.mesh == b""
+            assert jg.extra == {"1": "2"}
+            kd = await client.get_kinematics()
+            assert len(kd) == 4

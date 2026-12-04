@@ -21,10 +21,10 @@ from viam.components.board import Board, Tick
 from viam.components.button import Button
 from viam.components.camera import Camera, DistortionParameters, IntrinsicParameters
 from viam.components.encoder import Encoder
-from viam.components.joint_group import JointGroup
 from viam.components.gantry import Gantry
 from viam.components.generic import Generic as GenericComponent
 from viam.components.gripper import Gripper
+from viam.components.joint_group import JointGroup
 from viam.components.input import Control, ControlFunction, Controller, Event, EventType
 from viam.components.motor import Motor
 from viam.components.movement_sensor import MovementSensor
@@ -36,11 +36,11 @@ from viam.components.switch import Switch
 from viam.errors import MethodNotImplementedError, ResourceNotFoundError
 from viam.media.video import CameraMimeType, NamedImage, ViamImage
 from viam.proto.common import (
-    KinematicJoint,
     AudioInfo,
     Capsule,
     Geometry,
     GeoPoint,
+    KinematicJoint,
     KinematicModel,
     Mesh,
     Orientation,
@@ -245,6 +245,8 @@ class MockJointGroup(JointGroup):
         self.waypoints: List[JointGroupPositions] = []
         self.move_options: Optional[JointGroupMoveOptions] = None
         self.include_collision_meshes = False
+        self.include_visual_meshes = False
+        self.kinematic_model: Optional[KinematicModel] = None
         super().__init__(name)
 
     async def get_joint_positions(
@@ -307,6 +309,23 @@ class MockJointGroup(JointGroup):
         self.extra = extra
         self.timeout = timeout
         return self.kinematics
+
+    async def get_kinematic_model(
+        self,
+        *,
+        include_collision_meshes: bool = False,
+        include_visual_meshes: bool = False,
+        extra: Optional[Dict[str, Any]] = None,
+        timeout: Optional[float] = None,
+        **kwargs,
+    ) -> KinematicModel:
+        if self.kinematic_model is None:
+            raise MethodNotImplementedError("get_kinematic_model")
+        self.include_collision_meshes = include_collision_meshes
+        self.include_visual_meshes = include_visual_meshes
+        self.extra = extra
+        self.timeout = timeout
+        return self.kinematic_model
 
     async def get_3d_models(
         self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs

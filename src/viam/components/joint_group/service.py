@@ -25,6 +25,7 @@ from viam.proto.component.jointgroup import (
     StopResponse,
     UnimplementedJointGroupServiceBase,
 )
+from viam.kinematics import kinematics_response
 from viam.resource.rpc_service_base import ResourceRPCServiceBase
 from viam.utils import dict_to_struct, struct_to_dict
 
@@ -116,22 +117,7 @@ class JointGroupRPCService(UnimplementedJointGroupServiceBase, ResourceRPCServic
         assert request is not None
         group = self.get_resource(request.name)
         timeout = stream.deadline.time_remaining() if stream.deadline else None
-        kinematics = await group.get_kinematics(
-            include_collision_meshes=request.include_collision_meshes,
-            include_visual_meshes=request.include_visual_meshes,
-            extra=struct_to_dict(request.extra),
-            timeout=timeout,
-            metadata=stream.metadata,
-        )
-        model = None
-        if len(kinematics) == 2:
-            format, kinematics_data = kinematics
-            meshes = {}
-        elif len(kinematics) == 3:
-            format, kinematics_data, meshes = kinematics
-        else:
-            format, kinematics_data, meshes, model = kinematics
-        response = GetKinematicsResponse(format=format, kinematics_data=kinematics_data, meshes_by_urdf_filepath=meshes, model=model)
+        response = await kinematics_response(group, request, timeout=timeout, metadata=stream.metadata)
         await stream.send_message(response)
 
     async def Get3DModels(self, stream: Stream[Get3DModelsRequest, Get3DModelsResponse]) -> None:

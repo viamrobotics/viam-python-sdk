@@ -5,7 +5,7 @@ from typing import Any, Final
 from viam.components import KinematicsReturn
 from viam.components.component_base import ComponentBase
 from viam.errors import MethodNotImplementedError
-from viam.proto.common import Mesh
+from viam.proto.common import KinematicModel, Mesh
 from viam.proto.component.jointgroup import JointPositions, MoveOptions
 from viam.resource.types import API, RESOURCE_NAMESPACE_RDK, RESOURCE_TYPE_COMPONENT
 
@@ -16,7 +16,7 @@ class JointGroup(ComponentBase):
     head, torso or legs, or a pan-tilt mount.
 
     Joints are addressed by position: every ``JointPositions`` holds one value per joint, in the
-    order ``get_kinematics`` lists them in its ``KinematicModel``'s joints. Revolute values are in
+    order ``get_kinematic_model().joints`` lists them. Revolute values are in
     degrees, prismatic values in mm.
 
     This acts as an abstract base class for any drivers representing specific joint group
@@ -110,7 +110,7 @@ class JointGroup(ComponentBase):
         **kwargs,
     ) -> AsyncIterator[Any]:
         """
-        Not implemented in this prototype, on the client or the server. The RPC is in the proto so
+        Not implemented in this prototype, on the client or the server. The signature is a placeholder. The RPC is in the proto so
         the API's shape is settled.
 
         Raises:
@@ -151,7 +151,6 @@ class JointGroup(ComponentBase):
         """
         ...
 
-    @abc.abstractmethod
     async def get_kinematics(
         self,
         *,
@@ -163,6 +162,9 @@ class JointGroup(ComponentBase):
     ) -> KinematicsReturn:
         """
         Get the kinematics of the group.
+
+        .. deprecated::
+            Use ``get_kinematic_model``, which returns the typed model.
 
         ::
 
@@ -180,7 +182,49 @@ class JointGroup(ComponentBase):
             (when available) the ``KinematicModel``. Its ``joints`` give the order of every
             ``JointPositions``.
         """
-        ...
+        raise MethodNotImplementedError("get_kinematics")
+
+    async def get_kinematic_model(
+        self,
+        *,
+        include_collision_meshes: bool = False,
+        include_visual_meshes: bool = False,
+        extra: dict[str, Any] | None = None,
+        timeout: float | None = None,
+        **kwargs,
+    ) -> KinematicModel:
+        """
+        Get the kinematic model of the group: its links, joints with their limits, output frames and properties.
+        Lengths are in millimeters and angles in degrees.
+
+        ::
+
+            head = JointGroup.from_robot(robot=machine, name="head")
+
+            model = await head.get_kinematic_model()
+
+            for joint in model.joints:
+                print(joint.id, joint.limits.min, joint.limits.max, joint.limits.max_velocity)
+
+        A module implements this by returning the model it holds, which ``viam.kinematics.read_kinematic_model_file`` reads from a
+        kinematic model file. It may ignore the two flags and return every mesh, since the server drops the bytes a request did not
+        ask for and fills the deprecated file fields for a client that predates the model.
+
+        Args:
+            include_collision_meshes (bool): Include collision mesh bytes. Otherwise a collision mesh carries only its path and
+                content type.
+            include_visual_meshes (bool): Include visual mesh bytes. Otherwise a visual mesh carries only its path and content type.
+                With neither flag set a server sends every mesh whole, as it did before the flags existed, so set one to leave the
+                other out.
+
+        Raises:
+            NotSupportedError: If the group is served by a machine that predates the model and sent only the kinematics file, which
+                ``get_kinematics`` still returns.
+
+        Returns:
+            KinematicModel: The kinematic model of the group.
+        """
+        raise MethodNotImplementedError("get_kinematic_model")
 
     @abc.abstractmethod
     async def get_3d_models(self, *, extra: dict[str, Any] | None = None, timeout: float | None = None, **kwargs) -> Mapping[str, Mesh]:
