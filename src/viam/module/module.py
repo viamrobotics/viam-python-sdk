@@ -47,6 +47,7 @@ from ..components.gantry import Gantry  # noqa: F401
 from ..components.generic import Generic as GenericComponent  # noqa: F401
 from ..components.gripper import Gripper  # noqa: F401
 from ..components.input import Controller  # noqa: F401
+from ..components.joint_group import JointGroup  # noqa: F401
 from ..components.motor import Motor  # noqa: F401
 from ..components.movement_sensor import MovementSensor  # noqa: F401
 from ..components.pose_tracker import PoseTracker  # noqa: F401
