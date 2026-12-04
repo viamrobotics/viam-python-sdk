@@ -83,8 +83,7 @@ def value_to_primitive(value: Value) -> ValueTypes:
         return value.number_value
     if value.HasField("bool_value"):
         return value.bool_value
-    if value.HasField("null_value"):
-        return value.null_value
+    # A set null_value is NullValue.NULL_VALUE (0), not None, so it must not be returned as is.
     return None
 
 
