@@ -3,6 +3,7 @@ from typing import Any, Dict, List, Mapping, Optional
 from grpclib.client import Channel
 
 from viam.components import KinematicsReturn
+from viam.errors import NotSupportedError
 from viam.proto.common import (
     DoCommandRequest,
     DoCommandResponse,
@@ -28,7 +29,6 @@ from viam.proto.component.jointgroup import (
     MoveToJointPositionsRequest,
     StopRequest,
 )
-from viam.errors import NotSupportedError
 from viam.resource.rpc_client_base import ReconfigurableResourceRPCClientBase
 from viam.utils import ValueTypes, dict_to_struct, get_geometries, struct_to_dict
 

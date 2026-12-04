@@ -163,7 +163,7 @@ class JointGroup(ComponentBase):
         """
         Get the kinematics of the group.
 
-        .. deprecated::
+        .. deprecated:: 0.86.0
             Use ``get_kinematic_model``, which returns the typed model.
 
         ::

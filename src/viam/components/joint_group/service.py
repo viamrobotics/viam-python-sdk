@@ -1,5 +1,6 @@
 from grpclib.server import Stream
 
+from viam.kinematics import kinematics_response
 from viam.proto.common import (
     DoCommandRequest,
     DoCommandResponse,
@@ -25,7 +26,6 @@ from viam.proto.component.jointgroup import (
     StopResponse,
     UnimplementedJointGroupServiceBase,
 )
-from viam.kinematics import kinematics_response
 from viam.resource.rpc_service_base import ResourceRPCServiceBase
 from viam.utils import dict_to_struct, struct_to_dict
 
