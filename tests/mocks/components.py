@@ -21,6 +21,7 @@ from viam.components.board import Board, Tick
 from viam.components.button import Button
 from viam.components.camera import Camera, DistortionParameters, IntrinsicParameters
 from viam.components.encoder import Encoder
+from viam.components.joint_group import JointGroup
 from viam.components.gantry import Gantry
 from viam.components.generic import Generic as GenericComponent
 from viam.components.gripper import Gripper
@@ -35,6 +36,7 @@ from viam.components.switch import Switch
 from viam.errors import MethodNotImplementedError, ResourceNotFoundError
 from viam.media.video import CameraMimeType, NamedImage, ViamImage
 from viam.proto.common import (
+    KinematicJoint,
     AudioInfo,
     Capsule,
     Geometry,
@@ -52,6 +54,8 @@ from viam.proto.component.arm import MoveOptions
 from viam.proto.component.audioin import AudioChunk, GetAudioResponse
 from viam.proto.component.board import PowerMode
 from viam.proto.component.encoder import PositionType
+from viam.proto.component.jointgroup import JointPositions as JointGroupPositions
+from viam.proto.component.jointgroup import MoveOptions as JointGroupMoveOptions
 from viam.streams import StreamWithIterator
 from viam.utils import SensorReading, ValueTypes
 
@@ -216,6 +220,105 @@ class MockArm(Arm):
         self.extra = extra
         self.timeout = timeout
         return Arm.Properties(support_manual_mode=False, support_cartesian_commands=True)
+
+    async def do_command(self, command: Mapping[str, ValueTypes], *, timeout: Optional[float] = None, **kwargs) -> Mapping[str, ValueTypes]:
+        return {"command": command}
+
+    async def get_status(self, *, timeout: Optional[float] = None, **kwargs) -> Mapping[str, ValueTypes]:
+        return {}
+
+
+class MockJointGroup(JointGroup):
+    def __init__(self, name: str):
+        self.joint_positions = JointGroupPositions(values=[0, 0])
+        self.is_stopped = True
+        self.kinematics = (
+            KinematicsFileFormat.KINEMATICS_FILE_FORMAT_SVA,
+            b"\x00\x01\x02",
+            {},
+            KinematicModel(name=name, joints=[KinematicJoint(id="pan"), KinematicJoint(id="tilt")], output_frames=["end"]),
+        )
+        self.geometries = GEOMETRIES
+        self.models_3d = MODELS_3D
+        self.extra: Optional[Dict[str, Any]] = None
+        self.timeout: Optional[float] = None
+        self.waypoints: List[JointGroupPositions] = []
+        self.move_options: Optional[JointGroupMoveOptions] = None
+        self.include_collision_meshes = False
+        super().__init__(name)
+
+    async def get_joint_positions(
+        self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs
+    ) -> JointGroupPositions:
+        self.extra = extra
+        self.timeout = timeout
+        return self.joint_positions
+
+    async def move_to_joint_positions(
+        self,
+        positions: JointGroupPositions,
+        options: Optional[JointGroupMoveOptions] = None,
+        *,
+        extra: Optional[Dict[str, Any]] = None,
+        timeout: Optional[float] = None,
+        **kwargs,
+    ):
+        self.joint_positions = positions
+        self.move_options = options
+        self.is_stopped = False
+        self.extra = extra
+        self.timeout = timeout
+
+    async def move_through_joint_positions(
+        self,
+        positions: List[JointGroupPositions],
+        options: Optional[JointGroupMoveOptions] = None,
+        *,
+        extra: Optional[Dict[str, Any]] = None,
+        timeout: Optional[float] = None,
+        **kwargs,
+    ):
+        self.waypoints = list(positions)
+        self.move_options = options
+        if self.waypoints:
+            self.joint_positions = self.waypoints[-1]
+        self.is_stopped = False
+        self.extra = extra
+        self.timeout = timeout
+
+    async def stop(self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs):
+        self.is_stopped = True
+        self.extra = extra
+        self.timeout = timeout
+
+    async def is_moving(self) -> bool:
+        return not self.is_stopped
+
+    async def get_kinematics(
+        self,
+        *,
+        include_collision_meshes: bool = False,
+        include_visual_meshes: bool = False,
+        extra: Optional[Dict[str, Any]] = None,
+        timeout: Optional[float] = None,
+        **kwargs,
+    ) -> Tuple[KinematicsFileFormat.ValueType, bytes, Mapping[str, Mesh], KinematicModel]:
+        self.include_collision_meshes = include_collision_meshes
+        self.extra = extra
+        self.timeout = timeout
+        return self.kinematics
+
+    async def get_3d_models(
+        self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs
+    ) -> Mapping[str, Mesh]:
+        self.extra = extra
+        self.timeout = timeout
+        return self.models_3d
+
+    async def get_geometries(self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None) -> List[Geometry]:
+        self.extra = extra
+        self.timeout = timeout
+        return self.geometries
 
     async def do_command(self, command: Mapping[str, ValueTypes], *, timeout: Optional[float] = None, **kwargs) -> Mapping[str, ValueTypes]:
         return {"command": command}
