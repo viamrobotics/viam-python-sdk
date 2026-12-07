@@ -1,0 +1,91 @@
+viam.kinematics
+===============
+
+.. py:module:: viam.kinematics
+
+.. autoapi-nested-parse::
+
+   Helpers for the ``KinematicModel`` message that arms, gantries and grippers serve from ``get_kinematic_model``.
+
+   A module usually keeps its kinematics in a kinematic model file, which is the proto JSON of the message, reads it once with
+   ``read_kinematic_model_file``, narrows it to its resource config with ``narrow_joint_limits`` and returns the result::
+
+       from viam.kinematics import narrow_joint_limits, read_kinematic_model_file
+
+       model = read_kinematic_model_file("my_arm.json")
+       model = narrow_joint_limits(model, {"shoulder": {"min": -90, "max": 90}})
+
+   Lengths in the message are millimeters and angles are degrees.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   viam.kinematics.read_kinematic_model_file
+   viam.kinematics.narrow_joint_limits
+
+
+Module Contents
+---------------
+
+.. py:function:: read_kinematic_model_file(path: Union[str, os.PathLike[str]]) -> viam.proto.common.KinematicModel
+
+   Read a kinematic model file into the message it encodes.
+
+   ::
+
+       from viam.kinematics import read_kinematic_model_file
+
+       model = read_kinematic_model_file("my_arm.json")
+       for joint in model.joints:
+           print(joint.id, joint.limits.min, joint.limits.max)
+
+   A mesh that names a path and carries no bytes is read from that path, relative to the model file, and comes back with its bytes,
+   its path as written and its content type taken from the extension. A mesh that already carries bytes is left alone.
+
+   :param path: The kinematic model file.
+   :type path: Union[str, os.PathLike[str]]
+
+   :raises OSError: If the model file cannot be read.
+   :raises ValueError: If the file is not a valid model. The read is strict, so an unknown field, a number that is not finite, a parent
+       that is not in the model, a cycle, a mimic of something that is not a joint and a mesh that cannot be read all fail it.
+
+   :returns: The model, with every mesh inline.
+   :rtype: KinematicModel
+
+
+.. py:function:: narrow_joint_limits(model: viam.proto.common.KinematicModel, limits: Mapping[str, Mapping[str, float]]) -> viam.proto.common.KinematicModel
+
+   Narrow the joint limits of a model to what a resource's configuration asks of each joint.
+
+   The argument is keyed by joint id and takes the attribute shape a module is expected to accept, in the units of the message:
+   degrees, degrees per second and degrees per second squared for a revolute joint, millimeters for a prismatic one. A key left out
+   leaves that limit as it is::
+
+       from viam.kinematics import narrow_joint_limits
+       from viam.utils import struct_to_dict
+
+       attributes = struct_to_dict(config.attributes)
+       # "joint_limits": {"joint_2": {"min": -31, "max": -29}, "joint_3": {"max_velocity": 30}}
+       model = narrow_joint_limits(model, attributes.get("joint_limits", {}))
+
+   Position, velocity and acceleration are checked on their own. A joint the model has no bound for accepts any value, and a min
+   equal to max locks a joint where it stands.
+
+   :param model: The model to narrow. It is not modified.
+   :type model: KinematicModel
+   :param limits: For each joint id, any of ``min``, ``max``, ``max_velocity`` and
+                  ``max_acceleration``.
+   :type limits: Mapping[str, Mapping[str, float]]
+
+   :raises ValueError: If a value would widen a limit the model already holds, since a widened limit is the one that reaches hardware,
+       and also if a joint is not in the model, a joint is a mimic joint, a value is not a finite number, a speed is negative
+       or a min ends up above its max. The error names the joint.
+
+   :returns: A copy of the model with the narrowed limits.
+   :rtype: KinematicModel
+
+

@@ -152,6 +152,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Stoppable</span>
 
 <span class="n">NO_MODULE_PARENT</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;VIAM_NO_MODULE_PARENT&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;true&quot;</span>
+<span class="n">MODULE_ADDRESS_ENV_VAR</span> <span class="o">=</span> <span class="s2">&quot;VIAM_MODULE_ADDRESS&quot;</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_parse_module_args</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">argparse</span><span class="o">.</span><span class="n">Namespace</span><span class="p">:</span>
@@ -159,10 +160,15 @@
 <span class="sd">    Parse command-line args. Used by the various `Module` entrypoints.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">p</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">&quot;Start this viam python module&quot;</span><span class="p">)</span>
-    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;socket_path&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;path where this module will serve a unix socket&quot;</span><span class="p">)</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;socket_path&quot;</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="s2">&quot;?&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;path where this module will serve a unix socket&quot;</span><span class="p">)</span>
     <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--log-level&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="k">lambda</span> <span class="n">name</span><span class="p">:</span> <span class="n">pylogging</span><span class="o">.</span><span class="n">_nameToLevel</span><span class="p">[</span><span class="n">name</span><span class="o">.</span><span class="n">upper</span><span class="p">()],</span> <span class="n">default</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
     <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--tcp-mode&quot;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_true&quot;</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">p</span><span class="o">.</span><span class="n">parse_known_args</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">parse_known_args</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="c1"># viam-server passes the unprocessed address here; the positional arg may be a legacy &quot;cleaned&quot; Windows path</span>
+    <span class="n">args</span><span class="o">.</span><span class="n">socket_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">MODULE_ADDRESS_ENV_VAR</span><span class="p">)</span> <span class="ow">or</span> <span class="n">args</span><span class="o">.</span><span class="n">socket_path</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">args</span><span class="o">.</span><span class="n">socket_path</span><span class="p">:</span>
+        <span class="n">p</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;need socket path as command line argument or </span><span class="si">{</span><span class="n">MODULE_ADDRESS_ENV_VAR</span><span class="si">}</span><span class="s2"> environment variable&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">args</span>
 
 
 <div class="viewcode-block" id="Module">
@@ -183,12 +189,13 @@
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_args</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Create a new Module with the args provided in the command line. The first argument after the command must be</span>
-<span class="sd">        the socket path. If the second argument after the command is &quot;--log-level=debug&quot;, the Module&#39;s logger will be</span>
+<span class="sd">        the socket path, unless the ``VIAM_MODULE_ADDRESS`` environment variable is set, in which case it takes</span>
+<span class="sd">        precedence. If the second argument after the command is &quot;--log-level=debug&quot;, the Module&#39;s logger will be</span>
 <span class="sd">        DEBUG level. Otherwise, it will be INFO level. See LogLevel documentation in the RDK for more information on how</span>
 <span class="sd">        to start modules with a &quot;log-level&quot; commandline argument.</span>
 
 <span class="sd">        Raises:</span>
-<span class="sd">            Exception: If there is no socket path provided in the command line argument</span>
+<span class="sd">            Exception: If there is no socket path provided in the command line argument or environment</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            Module: a new Module instance</span>
@@ -382,7 +389,8 @@
 <div class="viewcode-block" id="Module.ready">
 <a class="viewcode-back" href="../../../autoapi/viam/module/module/index.html#viam.module.Module.ready">[docs]</a>
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">ready</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">:</span> <span class="n">ReadyRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ReadyResponse</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_parent_address</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">parent_address</span>
+        <span class="c1"># parent_address is the legacy &quot;cleaned&quot; path, which breaks on Windows drives other than C:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_parent_address</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">raw_parent_address</span> <span class="ow">or</span> <span class="n">request</span><span class="o">.</span><span class="n">parent_address</span>
         <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_connect_to_parent</span><span class="p">()</span>
 
         <span class="n">svcname_to_models</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">API</span><span class="p">],</span> <span class="n">List</span><span class="p">[</span><span class="n">Model</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>

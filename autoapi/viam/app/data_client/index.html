@@ -791,8 +791,8 @@ tuple contains the following:</p>
     <span class="n">resource_name</span><span class="o">=</span><span class="s2">&quot;&lt;RESOURCE-NAME&gt;&quot;</span><span class="p">,</span>
     <span class="n">resource_api</span><span class="o">=</span><span class="s2">&quot;&lt;RESOURCE-API&gt;&quot;</span><span class="p">,</span>
     <span class="n">method_name</span><span class="o">=</span><span class="s2">&quot;&lt;METHOD-NAME&gt;&quot;</span><span class="p">,</span>
-    <span class="n">start_time</span><span class="o">=</span><span class="s2">&quot;&lt;START_TIME&gt;&quot;</span>
-    <span class="n">end_time</span><span class="o">=</span><span class="s2">&quot;&lt;END_TIME&gt;&quot;</span>
+    <span class="n">start_time</span><span class="o">=</span><span class="s2">&quot;&lt;START_TIME&gt;&quot;</span><span class="p">,</span>
+    <span class="n">end_time</span><span class="o">=</span><span class="s2">&quot;&lt;END_TIME&gt;&quot;</span><span class="p">,</span>
     <span class="n">additional_params</span><span class="o">=</span><span class="s2">&quot;&lt;ADDITIONAL_PARAMETERS&gt;&quot;</span>
 <span class="p">)</span>
 
@@ -1285,7 +1285,7 @@ list of strings.</em></p></li>
 <dd><p>Update a bounding box in an image.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">bbox_id</span> <span class="o">=</span> <span class="k">await</span> <span class="n">data_client</span><span class="o">.</span><span class="n">update_bounding_box_to_image_by_id</span><span class="p">(</span>
     <span class="n">binary_id</span><span class="o">=</span><span class="s2">&quot;&lt;YOUR-BINARY-DATA-ID&gt;&quot;</span><span class="p">,</span>
-    <span class="n">bbox_id</span><span class="o">=</span><span class="s2">&quot;2&quot;</span>
+    <span class="n">bbox_id</span><span class="o">=</span><span class="s2">&quot;2&quot;</span><span class="p">,</span>
     <span class="n">label</span><span class="o">=</span><span class="s2">&quot;label&quot;</span><span class="p">,</span>
     <span class="n">x_min_normalized</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
     <span class="n">y_min_normalized</span><span class="o">=</span><span class="mf">.1</span><span class="p">,</span>
@@ -2034,7 +2034,7 @@ You can obtain your organization ID from the organization settings page.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">data_pipeline_id</span> <span class="o">=</span> <span class="k">await</span> <span class="n">data_client</span><span class="o">.</span><span class="n">create_data_pipeline</span><span class="p">(</span>
     <span class="n">organization_id</span><span class="o">=</span><span class="s2">&quot;&lt;YOUR-ORGANIZATION-ID&gt;&quot;</span><span class="p">,</span>
     <span class="n">name</span><span class="o">=</span><span class="s2">&quot;&lt;YOUR-PIPELINE-NAME&gt;&quot;</span><span class="p">,</span>
-    <span class="n">mql_binary</span><span class="o">=</span><span class="p">[</span><span class="o">&lt;</span><span class="n">YOUR</span><span class="o">-</span><span class="n">MQL</span><span class="o">-</span><span class="n">PIPELINE</span><span class="o">-</span><span class="n">AGGREGATION</span><span class="o">&gt;</span><span class="p">],</span>
+    <span class="n">mql_binary</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;&lt;YOUR-MQL-PIPELINE-AGGREGATION&gt;&quot;</span><span class="p">],</span>
     <span class="n">schedule</span><span class="o">=</span><span class="s2">&quot;&lt;YOUR-SCHEDULE&gt;&quot;</span><span class="p">,</span>
     <span class="n">enable_backfill</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="n">data_source_type</span><span class="o">=</span><span class="n">TabularDataSourceType</span><span class="o">.</span><span class="n">TABULAR_DATA_SOURCE_TYPE_STANDARD</span><span class="p">,</span>

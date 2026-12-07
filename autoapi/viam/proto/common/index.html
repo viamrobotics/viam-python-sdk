@@ -89,6 +89,11 @@
 <li class="toctree-l6"><a class="reference internal" href="#viam.proto.common.Capsule.length_mm"><code class="docutils literal notranslate"><span class="pre">Capsule.length_mm</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l5"><a class="reference internal" href="#viam.proto.common.Cylinder"><code class="docutils literal notranslate"><span class="pre">Cylinder</span></code></a><ul>
+<li class="toctree-l6"><a class="reference internal" href="#viam.proto.common.Cylinder.radius_mm"><code class="docutils literal notranslate"><span class="pre">Cylinder.radius_mm</span></code></a></li>
+<li class="toctree-l6"><a class="reference internal" href="#viam.proto.common.Cylinder.length_mm"><code class="docutils literal notranslate"><span class="pre">Cylinder.length_mm</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l5"><a class="reference internal" href="#viam.proto.common.DoCommandRequest"><code class="docutils literal notranslate"><span class="pre">DoCommandRequest</span></code></a><ul>
 <li class="toctree-l6"><a class="reference internal" href="#viam.proto.common.DoCommandRequest.name"><code class="docutils literal notranslate"><span class="pre">DoCommandRequest.name</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="#viam.proto.common.DoCommandRequest.command"><code class="docutils literal notranslate"><span class="pre">DoCommandRequest.command()</span></code></a></li>
@@ -125,6 +130,7 @@
 <li class="toctree-l6"><a class="reference internal" href="#viam.proto.common.Geometry.capsule"><code class="docutils literal notranslate"><span class="pre">Geometry.capsule()</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="#viam.proto.common.Geometry.mesh"><code class="docutils literal notranslate"><span class="pre">Geometry.mesh()</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="#viam.proto.common.Geometry.pointcloud"><code class="docutils literal notranslate"><span class="pre">Geometry.pointcloud()</span></code></a></li>
+<li class="toctree-l6"><a class="reference internal" href="#viam.proto.common.Geometry.cylinder"><code class="docutils literal notranslate"><span class="pre">Geometry.cylinder()</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="#viam.proto.common.Geometry.HasField"><code class="docutils literal notranslate"><span class="pre">Geometry.HasField()</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="#viam.proto.common.Geometry.WhichOneof"><code class="docutils literal notranslate"><span class="pre">Geometry.WhichOneof()</span></code></a></li>
 </ul>
@@ -475,142 +481,145 @@ Do not edit manually!</p>
 <tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.Capsule" title="viam.proto.common.Capsule"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Capsule</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.DoCommandRequest" title="viam.proto.common.DoCommandRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DoCommandRequest</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.Cylinder" title="viam.proto.common.Cylinder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Cylinder</span></code></a></p></td>
+<td><p>Cylinder is a solid right circular cylinder, flat end caps included, whose axis is the local Z</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.DoCommandRequest" title="viam.proto.common.DoCommandRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DoCommandRequest</span></code></a></p></td>
 <td><p>DoCommandRequest represents a generic DoCommand input</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.DoCommandResponse" title="viam.proto.common.DoCommandResponse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DoCommandResponse</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.DoCommandResponse" title="viam.proto.common.DoCommandResponse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DoCommandResponse</span></code></a></p></td>
 <td><p>DoCommandResponse represents a generic DoCommand output</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.EulerAngles" title="viam.proto.common.EulerAngles"><code class="xref py py-obj docutils literal notranslate"><span class="pre">EulerAngles</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.EulerAngles" title="viam.proto.common.EulerAngles"><code class="xref py py-obj docutils literal notranslate"><span class="pre">EulerAngles</span></code></a></p></td>
 <td><p>Euler angles in degrees</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.GeoGeometry" title="viam.proto.common.GeoGeometry"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GeoGeometry</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.GeoGeometry" title="viam.proto.common.GeoGeometry"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GeoGeometry</span></code></a></p></td>
 <td><p>GeoGeometry contains information describing Geometry(s) that is located at a GeoPoint</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.GeometriesInFrame" title="viam.proto.common.GeometriesInFrame"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GeometriesInFrame</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.GeometriesInFrame" title="viam.proto.common.GeometriesInFrame"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GeometriesInFrame</span></code></a></p></td>
 <td><p>GeometriesinFrame contains the dimensions of a given geometry, pose of its center point, and the reference frame by which it was</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.Geometry" title="viam.proto.common.Geometry"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Geometry</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.Geometry" title="viam.proto.common.Geometry"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Geometry</span></code></a></p></td>
 <td><p>Geometry contains the dimensions of a given geometry and the pose of its center. The geometry is one of either a sphere or a box.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.GeoPoint" title="viam.proto.common.GeoPoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GeoPoint</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.GeoPoint" title="viam.proto.common.GeoPoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GeoPoint</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.GeoPose" title="viam.proto.common.GeoPose"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GeoPose</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.GeoPose" title="viam.proto.common.GeoPose"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GeoPose</span></code></a></p></td>
 <td><p>GeoPose is a GPS position and orientation, optionally with altitude.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.Get3DModelsRequest" title="viam.proto.common.Get3DModelsRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Get3DModelsRequest</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.Get3DModelsRequest" title="viam.proto.common.Get3DModelsRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Get3DModelsRequest</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.Get3DModelsResponse" title="viam.proto.common.Get3DModelsResponse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Get3DModelsResponse</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.Get3DModelsResponse" title="viam.proto.common.Get3DModelsResponse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Get3DModelsResponse</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.GetGeometriesRequest" title="viam.proto.common.GetGeometriesRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetGeometriesRequest</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.GetGeometriesRequest" title="viam.proto.common.GetGeometriesRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetGeometriesRequest</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.GetGeometriesResponse" title="viam.proto.common.GetGeometriesResponse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetGeometriesResponse</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.GetGeometriesResponse" title="viam.proto.common.GetGeometriesResponse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetGeometriesResponse</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.GetKinematicsRequest" title="viam.proto.common.GetKinematicsRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetKinematicsRequest</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.GetKinematicsRequest" title="viam.proto.common.GetKinematicsRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetKinematicsRequest</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.GetKinematicsResponse" title="viam.proto.common.GetKinematicsResponse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetKinematicsResponse</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.GetKinematicsResponse" title="viam.proto.common.GetKinematicsResponse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetKinematicsResponse</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.GetPropertiesRequest" title="viam.proto.common.GetPropertiesRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetPropertiesRequest</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.GetPropertiesRequest" title="viam.proto.common.GetPropertiesRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetPropertiesRequest</span></code></a></p></td>
 <td><p>Shared properties for AudioIn and AudioOut components.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.GetPropertiesResponse" title="viam.proto.common.GetPropertiesResponse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetPropertiesResponse</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.GetPropertiesResponse" title="viam.proto.common.GetPropertiesResponse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetPropertiesResponse</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.GetReadingsRequest" title="viam.proto.common.GetReadingsRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetReadingsRequest</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.GetReadingsRequest" title="viam.proto.common.GetReadingsRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetReadingsRequest</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.GetReadingsResponse" title="viam.proto.common.GetReadingsResponse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetReadingsResponse</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.GetReadingsResponse" title="viam.proto.common.GetReadingsResponse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetReadingsResponse</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.GetStatusRequest" title="viam.proto.common.GetStatusRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetStatusRequest</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.GetStatusRequest" title="viam.proto.common.GetStatusRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetStatusRequest</span></code></a></p></td>
 <td><p>GetStatusRequest represents a generic GetStatus input</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.GetStatusResponse" title="viam.proto.common.GetStatusResponse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetStatusResponse</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.GetStatusResponse" title="viam.proto.common.GetStatusResponse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetStatusResponse</span></code></a></p></td>
 <td><p>GetStatusResponse represents a generic GetStatus output</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.GetWorldPoseResponse" title="viam.proto.common.GetWorldPoseResponse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetWorldPoseResponse</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.GetWorldPoseResponse" title="viam.proto.common.GetWorldPoseResponse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetWorldPoseResponse</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.JointLimits" title="viam.proto.common.JointLimits"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JointLimits</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.JointLimits" title="viam.proto.common.JointLimits"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JointLimits</span></code></a></p></td>
 <td><p>Degrees, deg/s and deg/s^2 for revolute joints, mm, mm/s and mm/s^2 for prismatic. Absent means unbounded.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.JointType" title="viam.proto.common.JointType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JointType</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.JointType" title="viam.proto.common.JointType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JointType</span></code></a></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.KinematicJoint" title="viam.proto.common.KinematicJoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KinematicJoint</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.KinematicJoint" title="viam.proto.common.KinematicJoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KinematicJoint</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.KinematicLink" title="viam.proto.common.KinematicLink"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KinematicLink</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.KinematicLink" title="viam.proto.common.KinematicLink"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KinematicLink</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.KinematicModel" title="viam.proto.common.KinematicModel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KinematicModel</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.KinematicModel" title="viam.proto.common.KinematicModel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KinematicModel</span></code></a></p></td>
 <td><p>KinematicModel describes a component's kinematics as a tree of links and joints.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.KinematicProperties" title="viam.proto.common.KinematicProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KinematicProperties</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.KinematicProperties" title="viam.proto.common.KinematicProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KinematicProperties</span></code></a></p></td>
 <td><p>Properties of the component as a whole</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.KinematicsFileFormat" title="viam.proto.common.KinematicsFileFormat"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KinematicsFileFormat</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.KinematicsFileFormat" title="viam.proto.common.KinematicsFileFormat"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KinematicsFileFormat</span></code></a></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.LinkPose" title="viam.proto.common.LinkPose"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LinkPose</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.LinkPose" title="viam.proto.common.LinkPose"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LinkPose</span></code></a></p></td>
 <td><p>LinkPose is a translation in mm and an orientation in degrees, identity when absent</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.LogEntry" title="viam.proto.common.LogEntry"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LogEntry</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.LogEntry" title="viam.proto.common.LogEntry"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LogEntry</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.Mesh" title="viam.proto.common.Mesh"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Mesh</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.Mesh" title="viam.proto.common.Mesh"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Mesh</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.MimicJoint" title="viam.proto.common.MimicJoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MimicJoint</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.MimicJoint" title="viam.proto.common.MimicJoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MimicJoint</span></code></a></p></td>
 <td><p>Position is multiplier * position of joint + offset</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.Orientation" title="viam.proto.common.Orientation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Orientation</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.Orientation" title="viam.proto.common.Orientation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Orientation</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.PointCloud" title="viam.proto.common.PointCloud"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PointCloud</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.PointCloud" title="viam.proto.common.PointCloud"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PointCloud</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.PointCloudObject" title="viam.proto.common.PointCloudObject"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PointCloudObject</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.PointCloudObject" title="viam.proto.common.PointCloudObject"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PointCloudObject</span></code></a></p></td>
 <td><p>PointCloudObject contains an image in bytes with point cloud data of all of the objects captured by a given observer as well as a</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.Pose" title="viam.proto.common.Pose"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Pose</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.Pose" title="viam.proto.common.Pose"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Pose</span></code></a></p></td>
 <td><p>Pose is a combination of location and orientation.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.PoseCloud" title="viam.proto.common.PoseCloud"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoseCloud</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.PoseCloud" title="viam.proto.common.PoseCloud"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoseCloud</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.PoseInFrame" title="viam.proto.common.PoseInFrame"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoseInFrame</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.PoseInFrame" title="viam.proto.common.PoseInFrame"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoseInFrame</span></code></a></p></td>
 <td><p>PoseInFrame contains a pose and the reference frame in which it was observed</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.Quaternion" title="viam.proto.common.Quaternion"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Quaternion</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.Quaternion" title="viam.proto.common.Quaternion"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Quaternion</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.RectangularPrism" title="viam.proto.common.RectangularPrism"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RectangularPrism</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.RectangularPrism" title="viam.proto.common.RectangularPrism"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RectangularPrism</span></code></a></p></td>
 <td><p>RectangularPrism contains a Vector3 field corresponding to the X, Y, Z dimensions of the prism in mms</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.ResourceName" title="viam.proto.common.ResourceName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ResourceName</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.ResourceName" title="viam.proto.common.ResourceName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ResourceName</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.ResponseMetadata" title="viam.proto.common.ResponseMetadata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ResponseMetadata</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.ResponseMetadata" title="viam.proto.common.ResponseMetadata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ResponseMetadata</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.Sphere" title="viam.proto.common.Sphere"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Sphere</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.Sphere" title="viam.proto.common.Sphere"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Sphere</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.Transform" title="viam.proto.common.Transform"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Transform</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.Transform" title="viam.proto.common.Transform"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Transform</span></code></a></p></td>
 <td><p>Transform contains a pose and two reference frames. The first reference frame is the starting reference frame, and the second reference</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.Vector3" title="viam.proto.common.Vector3"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Vector3</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.Vector3" title="viam.proto.common.Vector3"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Vector3</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.common.WorldState" title="viam.proto.common.WorldState"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WorldState</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.common.WorldState" title="viam.proto.common.WorldState"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WorldState</span></code></a></p></td>
 <td><p>WorldState contains information about the physical environment around a given robot. All of the fields within this message are optional,</p></td>
 </tr>
 </tbody>
@@ -699,6 +708,25 @@ shown below.</p>
 <dt class="sig sig-object py" id="viam.proto.common.Capsule.length_mm">
 <span class="sig-name descname"><span class="pre">length_mm</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#viam.proto.common.Capsule.length_mm" title="Link to this definition"></a></dt>
 <dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.common.Cylinder">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.common.</span></span><span class="sig-name descname"><span class="pre">Cylinder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius_mm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">length_mm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.common.Cylinder" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">google.protobuf.message.Message</span></code></p>
+<p>Cylinder is a solid right circular cylinder, flat end caps included, whose axis is the local Z
+axis of the geometry’s center pose.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.common.Cylinder.radius_mm">
+<span class="sig-name descname"><span class="pre">radius_mm</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#viam.proto.common.Cylinder.radius_mm" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.common.Cylinder.length_mm">
+<span class="sig-name descname"><span class="pre">length_mm</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#viam.proto.common.Cylinder.length_mm" title="Link to this definition"></a></dt>
+<dd><p>Full end-to-end length along the cylinder’s axis.</p>
+</dd></dl>
 
 </dd></dl>
 
@@ -863,7 +891,7 @@ observed.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="viam.proto.common.Geometry">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.common.</span></span><span class="sig-name descname"><span class="pre">Geometry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.Global___Pose" title="viam.gen.common.v1.common_pb2.Global___Pose"><span class="pre">Global___Pose</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sphere</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.Global___Sphere" title="viam.gen.common.v1.common_pb2.Global___Sphere"><span class="pre">Global___Sphere</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">box</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.Global___RectangularPrism" title="viam.gen.common.v1.common_pb2.Global___RectangularPrism"><span class="pre">Global___RectangularPrism</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">capsule</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.Global___Capsule" title="viam.gen.common.v1.common_pb2.Global___Capsule"><span class="pre">Global___Capsule</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mesh</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.Global___Mesh" title="viam.gen.common.v1.common_pb2.Global___Mesh"><span class="pre">Global___Mesh</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pointcloud</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.Global___PointCloud" title="viam.gen.common.v1.common_pb2.Global___PointCloud"><span class="pre">Global___PointCloud</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.common.Geometry" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.common.</span></span><span class="sig-name descname"><span class="pre">Geometry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.Global___Pose" title="viam.gen.common.v1.common_pb2.Global___Pose"><span class="pre">Global___Pose</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sphere</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.Global___Sphere" title="viam.gen.common.v1.common_pb2.Global___Sphere"><span class="pre">Global___Sphere</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">box</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.Global___RectangularPrism" title="viam.gen.common.v1.common_pb2.Global___RectangularPrism"><span class="pre">Global___RectangularPrism</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">capsule</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.Global___Capsule" title="viam.gen.common.v1.common_pb2.Global___Capsule"><span class="pre">Global___Capsule</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mesh</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.Global___Mesh" title="viam.gen.common.v1.common_pb2.Global___Mesh"><span class="pre">Global___Mesh</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pointcloud</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.Global___PointCloud" title="viam.gen.common.v1.common_pb2.Global___PointCloud"><span class="pre">Global___PointCloud</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cylinder</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.Global___Cylinder" title="viam.gen.common.v1.common_pb2.Global___Cylinder"><span class="pre">Global___Cylinder</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.common.Geometry" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">google.protobuf.message.Message</span></code></p>
 <p>Geometry contains the dimensions of a given geometry and the pose of its center. The geometry is one of either a sphere or a box.</p>
 <dl class="py attribute">
@@ -901,6 +929,11 @@ observed.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="viam.proto.common.Geometry.pointcloud">
 <span class="sig-name descname"><span class="pre">pointcloud</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.Global___PointCloud" title="viam.gen.common.v1.common_pb2.Global___PointCloud"><span class="pre">Global___PointCloud</span></a></span></span><a class="headerlink" href="#viam.proto.common.Geometry.pointcloud" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.common.Geometry.cylinder">
+<span class="sig-name descname"><span class="pre">cylinder</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.Global___Cylinder" title="viam.gen.common.v1.common_pb2.Global___Cylinder"><span class="pre">Global___Cylinder</span></a></span></span><a class="headerlink" href="#viam.proto.common.Geometry.cylinder" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">

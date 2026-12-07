@@ -807,8 +807,8 @@
 <span class="sd">                resource_name=&quot;&lt;RESOURCE-NAME&gt;&quot;,</span>
 <span class="sd">                resource_api=&quot;&lt;RESOURCE-API&gt;&quot;,</span>
 <span class="sd">                method_name=&quot;&lt;METHOD-NAME&gt;&quot;,</span>
-<span class="sd">                start_time=&quot;&lt;START_TIME&gt;&quot;</span>
-<span class="sd">                end_time=&quot;&lt;END_TIME&gt;&quot;</span>
+<span class="sd">                start_time=&quot;&lt;START_TIME&gt;&quot;,</span>
+<span class="sd">                end_time=&quot;&lt;END_TIME&gt;&quot;,</span>
 <span class="sd">                additional_params=&quot;&lt;ADDITIONAL_PARAMETERS&gt;&quot;</span>
 <span class="sd">            )</span>
 
@@ -1436,7 +1436,7 @@
 
 <span class="sd">            bbox_id = await data_client.update_bounding_box_to_image_by_id(</span>
 <span class="sd">                binary_id=&quot;&lt;YOUR-BINARY-DATA-ID&gt;&quot;,</span>
-<span class="sd">                bbox_id=&quot;2&quot;</span>
+<span class="sd">                bbox_id=&quot;2&quot;,</span>
 <span class="sd">                label=&quot;label&quot;,</span>
 <span class="sd">                x_min_normalized=0,</span>
 <span class="sd">                y_min_normalized=.1,</span>
@@ -2407,7 +2407,7 @@
 <span class="sd">            data_pipeline_id = await data_client.create_data_pipeline(</span>
 <span class="sd">                organization_id=&quot;&lt;YOUR-ORGANIZATION-ID&gt;&quot;,</span>
 <span class="sd">                name=&quot;&lt;YOUR-PIPELINE-NAME&gt;&quot;,</span>
-<span class="sd">                mql_binary=[&lt;YOUR-MQL-PIPELINE-AGGREGATION&gt;],</span>
+<span class="sd">                mql_binary=[&quot;&lt;YOUR-MQL-PIPELINE-AGGREGATION&gt;&quot;],</span>
 <span class="sd">                schedule=&quot;&lt;YOUR-SCHEDULE&gt;&quot;,</span>
 <span class="sd">                enable_backfill=False,</span>
 <span class="sd">                data_source_type=TabularDataSourceType.TABULAR_DATA_SOURCE_TYPE_STANDARD,</span>

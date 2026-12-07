@@ -34,6 +34,7 @@ Attributes
    viam.gen.common.v1.common_pb2.Global___Vector3
    viam.gen.common.v1.common_pb2.Global___Sphere
    viam.gen.common.v1.common_pb2.Global___Capsule
+   viam.gen.common.v1.common_pb2.Global___Cylinder
    viam.gen.common.v1.common_pb2.Global___RectangularPrism
    viam.gen.common.v1.common_pb2.Global___Mesh
    viam.gen.common.v1.common_pb2.Global___PointCloud
@@ -93,6 +94,7 @@ Classes
    viam.gen.common.v1.common_pb2.Vector3
    viam.gen.common.v1.common_pb2.Sphere
    viam.gen.common.v1.common_pb2.Capsule
+   viam.gen.common.v1.common_pb2.Cylinder
    viam.gen.common.v1.common_pb2.RectangularPrism
    viam.gen.common.v1.common_pb2.Mesh
    viam.gen.common.v1.common_pb2.PointCloud
@@ -487,6 +489,29 @@ Module Contents
    :canonical: Capsule
 
 
+.. py:class:: Cylinder(*, radius_mm: float = ..., length_mm: float = ...)
+
+   Bases: :py:obj:`google.protobuf.message.Message`
+
+
+   Cylinder is a solid right circular cylinder, flat end caps included, whose axis is the local Z
+   axis of the geometry's center pose.
+
+
+   .. py:attribute:: radius_mm
+      :type:  float
+
+
+   .. py:attribute:: length_mm
+      :type:  float
+
+      Full end-to-end length along the cylinder's axis.
+
+
+.. py:type:: Global___Cylinder
+   :canonical: Cylinder
+
+
 .. py:class:: RectangularPrism(*, dims_mm: Global___Vector3 | None = ...)
 
    Bases: :py:obj:`google.protobuf.message.Message`
@@ -609,7 +634,7 @@ Module Contents
    :canonical: PointCloud
 
 
-.. py:class:: Geometry(*, center: Global___Pose | None = ..., sphere: Global___Sphere | None = ..., box: Global___RectangularPrism | None = ..., capsule: Global___Capsule | None = ..., mesh: Global___Mesh | None = ..., pointcloud: Global___PointCloud | None = ..., label: str = ...)
+.. py:class:: Geometry(*, center: Global___Pose | None = ..., sphere: Global___Sphere | None = ..., box: Global___RectangularPrism | None = ..., capsule: Global___Capsule | None = ..., mesh: Global___Mesh | None = ..., pointcloud: Global___PointCloud | None = ..., cylinder: Global___Cylinder | None = ..., label: str = ...)
 
    Bases: :py:obj:`google.protobuf.message.Message`
 
@@ -642,6 +667,9 @@ Module Contents
 
 
    .. py:method:: pointcloud() -> Global___PointCloud
+
+
+   .. py:method:: cylinder() -> Global___Cylinder
 
 
    .. py:method:: HasField(field_name: _HasFieldArgType) -> bool

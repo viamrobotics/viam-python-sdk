@@ -87,9 +87,10 @@
              
   <h1>Source code for viam.components.power_sensor.power_sensor</h1><div class="highlight"><pre>
 <span></span><span class="kn">import</span><span class="w"> </span><span class="nn">abc</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Final</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Final</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">TypeAlias</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">viam.components.component_base</span><span class="w"> </span><span class="kn">import</span> <span class="n">ComponentBase</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">viam.proto.component.powersensor</span><span class="w"> </span><span class="kn">import</span> <span class="n">GetPropertiesResponse</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">viam.resource.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">API</span><span class="p">,</span> <span class="n">RESOURCE_NAMESPACE_RDK</span><span class="p">,</span> <span class="n">RESOURCE_TYPE_COMPONENT</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">viam.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">SensorReading</span>
 
@@ -112,6 +113,8 @@
     <span class="n">API</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">API</span><span class="p">(</span>  <span class="c1"># pyright: ignore [reportIncompatibleVariableOverride]</span>
         <span class="n">RESOURCE_NAMESPACE_RDK</span><span class="p">,</span> <span class="n">RESOURCE_TYPE_COMPONENT</span><span class="p">,</span> <span class="s2">&quot;power_sensor&quot;</span>
     <span class="p">)</span>
+
+    <span class="n">Properties</span><span class="p">:</span> <span class="s2">&quot;TypeAlias&quot;</span> <span class="o">=</span> <span class="n">GetPropertiesResponse</span>
 
 <div class="viewcode-block" id="PowerSensor.get_voltage">
 <a class="viewcode-back" href="../../../../autoapi/viam/components/power_sensor/power_sensor/index.html#viam.components.power_sensor.PowerSensor.get_voltage">[docs]</a>
@@ -201,6 +204,54 @@
 <span class="sd">            amperes (float), is_ac (bool), and power in watts (float).</span>
 
 <span class="sd">        For more information, see `Power Sensor component &lt;https://docs.viam.com/reference/apis/components/power-sensor/#getreadings&gt;`_.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="o">...</span></div>
+
+
+<div class="viewcode-block" id="PowerSensor.get_battery_percent">
+<a class="viewcode-back" href="../../../../autoapi/viam/components/power_sensor/power_sensor/index.html#viam.components.power_sensor.PowerSensor.get_battery_percent">[docs]</a>
+    <span class="nd">@abc</span><span class="o">.</span><span class="n">abstractmethod</span>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_battery_percent</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">extra</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">timeout</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the remaining battery charge, from 0 to 100, and whether the battery is charging.</span>
+
+<span class="sd">        ::</span>
+
+<span class="sd">            my_power_sensor = PowerSensor.from_robot(robot=machine, name=&#39;my_power_sensor&#39;)</span>
+
+<span class="sd">            # Get the remaining battery charge from the power sensor</span>
+<span class="sd">            percent, is_charging = await my_power_sensor.get_battery_percent()</span>
+<span class="sd">            print(&quot;The battery charge remaining is&quot;, percent, &quot;%&quot;)</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Tuple[float, bool]: A float representing the remaining battery charge, from 0 to 100. A bool indicating whether the battery</span>
+<span class="sd">            is charging; only meaningful when ``get_properties`` reports ``is_charging_supported``.</span>
+
+<span class="sd">        For more information, see `Power Sensor component</span>
+<span class="sd">        &lt;https://docs.viam.com/reference/apis/components/power-sensor/#getbatterypercent&gt;`_.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="o">...</span></div>
+
+
+<div class="viewcode-block" id="PowerSensor.get_properties">
+<a class="viewcode-back" href="../../../../autoapi/viam/components/power_sensor/power_sensor/index.html#viam.components.power_sensor.PowerSensor.get_properties">[docs]</a>
+    <span class="nd">@abc</span><span class="o">.</span><span class="n">abstractmethod</span>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_properties</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">extra</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">timeout</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Properties</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return a dictionary of the optional methods this power sensor supports.</span>
+
+<span class="sd">        ::</span>
+
+<span class="sd">            my_power_sensor = PowerSensor.from_robot(robot=machine, name=&#39;my_power_sensor&#39;)</span>
+
+<span class="sd">            # Get whether the power sensor supports GetBatteryPercent.</span>
+<span class="sd">            properties = await my_power_sensor.get_properties()</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            PowerSensor.Properties: Map of optional properties to supported status.</span>
+
+<span class="sd">        For more information, see `Power Sensor component</span>
+<span class="sd">        &lt;https://docs.viam.com/reference/apis/components/power-sensor/#getproperties&gt;`_.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="o">...</span></div>
 </div>

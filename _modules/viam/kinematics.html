@@ -1,0 +1,627 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>viam.kinematics &mdash; Viam Python SDK  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Viam Python SDK
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/example.html">Example usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../conduct.html">Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://docs.viam.com">Full Viam Docs</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../autoapi/viam/components/index.html">viam.components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../autoapi/viam/services/index.html">viam.services</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../autoapi/viam/robot/index.html">viam.robot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../autoapi/viam/app/index.html">viam.app</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../autoapi/viam/resource/index.html">viam.resource</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../autoapi/viam/module/index.html">viam.module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../autoapi/viam/media/index.html">viam.media</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../autoapi/viam/spatialmath/index.html">viam.spatialmath</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../autoapi/viam/rpc/index.html">viam.rpc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../autoapi/viam/proto/index.html">viam.proto</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Viam Python SDK</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">viam.kinematics</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for viam.kinematics</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">Helpers for the ``KinematicModel`` message that arms, gantries and grippers serve from ``get_kinematic_model``.</span>
+
+<span class="sd">A module usually keeps its kinematics in a kinematic model file, which is the proto JSON of the message, reads it once with</span>
+<span class="sd">``read_kinematic_model_file``, narrows it to its resource config with ``narrow_joint_limits`` and returns the result::</span>
+
+<span class="sd">    from viam.kinematics import narrow_joint_limits, read_kinematic_model_file</span>
+
+<span class="sd">    model = read_kinematic_model_file(&quot;my_arm.json&quot;)</span>
+<span class="sd">    model = narrow_joint_limits(model, {&quot;shoulder&quot;: {&quot;min&quot;: -90, &quot;max&quot;: 90}})</span>
+
+<span class="sd">Lengths in the message are millimeters and angles are degrees.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">base64</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">ntpath</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">posixpath</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Union</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">google.protobuf</span><span class="w"> </span><span class="kn">import</span> <span class="n">json_format</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">google.protobuf.message</span><span class="w"> </span><span class="kn">import</span> <span class="n">Message</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">viam.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">MethodNotImplementedError</span><span class="p">,</span> <span class="n">NotSupportedError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">viam.proto.common</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Geometry</span><span class="p">,</span>
+    <span class="n">GetKinematicsRequest</span><span class="p">,</span>
+    <span class="n">GetKinematicsResponse</span><span class="p">,</span>
+    <span class="n">JointType</span><span class="p">,</span>
+    <span class="n">KinematicModel</span><span class="p">,</span>
+    <span class="n">KinematicsFileFormat</span><span class="p">,</span>
+    <span class="n">Mesh</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">viam.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">struct_to_dict</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">&quot;narrow_joint_limits&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;read_kinematic_model_file&quot;</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="n">_WORLD</span> <span class="o">=</span> <span class="s2">&quot;world&quot;</span>
+
+<span class="n">_LIMIT_FIELDS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;min&quot;</span><span class="p">,</span> <span class="s2">&quot;max&quot;</span><span class="p">,</span> <span class="s2">&quot;max_velocity&quot;</span><span class="p">,</span> <span class="s2">&quot;max_acceleration&quot;</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="read_kinematic_model_file">
+<a class="viewcode-back" href="../../autoapi/viam/kinematics/index.html#viam.kinematics.read_kinematic_model_file">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_kinematic_model_file</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="s2">&quot;os.PathLike[str]&quot;</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">KinematicModel</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Read a kinematic model file into the message it encodes.</span>
+
+<span class="sd">    ::</span>
+
+<span class="sd">        from viam.kinematics import read_kinematic_model_file</span>
+
+<span class="sd">        model = read_kinematic_model_file(&quot;my_arm.json&quot;)</span>
+<span class="sd">        for joint in model.joints:</span>
+<span class="sd">            print(joint.id, joint.limits.min, joint.limits.max)</span>
+
+<span class="sd">    A mesh that names a path and carries no bytes is read from that path, relative to the model file, and comes back with its bytes,</span>
+<span class="sd">    its path as written and its content type taken from the extension. A mesh that already carries bytes is left alone.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        path (Union[str, os.PathLike[str]]): The kinematic model file.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        OSError: If the model file cannot be read.</span>
+<span class="sd">        ValueError: If the file is not a valid model. The read is strict, so an unknown field, a number that is not finite, a parent</span>
+<span class="sd">            that is not in the model, a cycle, a mimic of something that is not a joint and a mesh that cannot be read all fail it.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        KinematicModel: The model, with every mesh inline.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">fspath</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_parse_kinematic_model</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;kinematic model file </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_parse_kinematic_model</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="n">mesh_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">KinematicModel</span><span class="p">:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">doc</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">object_pairs_hook</span><span class="o">=</span><span class="n">_unique_keys</span><span class="p">,</span> <span class="n">parse_constant</span><span class="o">=</span><span class="n">_reject_constant</span><span class="p">,</span> <span class="n">parse_float</span><span class="o">=</span><span class="n">_parse_float</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">OverflowError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">))</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
+    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;malformed JSON: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;malformed JSON: a kinematic model is a JSON object&quot;</span><span class="p">)</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">KinematicModel</span><span class="p">()</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">json_format</span><span class="o">.</span><span class="n">ParseDict</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">model</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">json_format</span><span class="o">.</span><span class="n">ParseError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">))</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
+    <span class="n">_reject_non_finite</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+    <span class="n">_validate</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+    <span class="n">_load_meshes</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">mesh_dir</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">model</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_unique_keys</span><span class="p">(</span><span class="n">pairs</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+    <span class="n">out</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">out</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;duplicate key </span><span class="si">{</span><span class="n">key</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_reject_constant</span><span class="p">(</span><span class="n">token</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="c1"># the json module reads a bare NaN or Infinity, which is not JSON and which the other SDKs refuse</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">token</span><span class="si">}</span><span class="s2"> is not a JSON value&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_parse_float</span><span class="p">(</span><span class="n">token</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="c1"># a literal too large for a double reads as infinity, which a file is not allowed to say any other way either</span>
+    <span class="n">value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isinf</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">OverflowError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">token</span><span class="si">}</span><span class="s2"> is infinite, leave a bound out to make it unbounded&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">value</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_reject_non_finite</span><span class="p">(</span><span class="n">msg</span><span class="p">:</span> <span class="n">Message</span><span class="p">,</span> <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="c1"># proto JSON reads the strings &quot;Infinity&quot;, &quot;-Infinity&quot; and &quot;NaN&quot; into a double, and a file has to leave a bound out to say unbounded</span>
+    <span class="k">for</span> <span class="n">fd</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">msg</span><span class="o">.</span><span class="n">ListFields</span><span class="p">():</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">prefix</span> <span class="o">+</span> <span class="n">fd</span><span class="o">.</span><span class="n">name</span>
+        <span class="k">if</span> <span class="n">fd</span><span class="o">.</span><span class="n">message_type</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">fd</span><span class="o">.</span><span class="n">message_type</span><span class="o">.</span><span class="n">GetOptions</span><span class="p">()</span><span class="o">.</span><span class="n">map_entry</span><span class="p">:</span>
+            <span class="n">items</span> <span class="o">=</span> <span class="p">[(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">[</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">]&quot;</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">value</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="n">Message</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">)):</span>
+            <span class="n">items</span> <span class="o">=</span> <span class="p">[(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">items</span> <span class="o">=</span> <span class="p">[(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">]&quot;</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">value</span><span class="p">)]</span>
+        <span class="k">for</span> <span class="n">item_name</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">items</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">Message</span><span class="p">):</span>
+                <span class="n">_reject_non_finite</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">item_name</span> <span class="o">+</span> <span class="s2">&quot;.&quot;</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">item</span><span class="p">):</span>
+                <span class="n">what</span> <span class="o">=</span> <span class="s2">&quot;not a number&quot;</span> <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="k">else</span> <span class="s2">&quot;infinite&quot;</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">item_name</span><span class="si">}</span><span class="s2"> is </span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2">, leave a bound out to make it unbounded&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate</span><span class="p">(</span><span class="n">model</span><span class="p">:</span> <span class="n">KinematicModel</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">nodes</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">&quot;link&quot;</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span> <span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">links</span><span class="p">]</span>
+    <span class="n">nodes</span> <span class="o">+=</span> <span class="p">[(</span><span class="s2">&quot;joint&quot;</span><span class="p">,</span> <span class="n">joint</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">joint</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span> <span class="k">for</span> <span class="n">joint</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">joints</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">nodes</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;model has no links or joints&quot;</span><span class="p">)</span>
+    <span class="n">kinds</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">parents</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="nb">id</span><span class="p">,</span> <span class="n">parent</span> <span class="ow">in</span> <span class="n">nodes</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">id</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;a </span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2"> has no id&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">id</span> <span class="o">==</span> <span class="n">_WORLD</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;a </span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s1"> cannot use the reserved id &quot;</span><span class="si">{</span><span class="n">_WORLD</span><span class="si">}</span><span class="s1">&quot;&#39;</span><span class="p">)</span>
+        <span class="n">other</span> <span class="o">=</span> <span class="n">kinds</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">other</span> <span class="o">==</span> <span class="n">kind</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s1"> &quot;</span><span class="si">{</span><span class="nb">id</span><span class="si">}</span><span class="s1">&quot; is defined twice&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">other</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;&quot;</span><span class="si">{</span><span class="nb">id</span><span class="si">}</span><span class="s1">&quot; names both a </span><span class="si">{</span><span class="n">other</span><span class="si">}</span><span class="s1"> and a </span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">kinds</span><span class="p">[</span><span class="nb">id</span><span class="p">]</span> <span class="o">=</span> <span class="n">kind</span>
+        <span class="n">parents</span><span class="p">[</span><span class="nb">id</span><span class="p">]</span> <span class="o">=</span> <span class="n">parent</span>
+    <span class="c1"># a reader that builds frames treats a parent it does not know as the world, so a misspelled parent has to be caught here or the</span>
+    <span class="c1"># link quietly moves to the root</span>
+    <span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="nb">id</span><span class="p">,</span> <span class="n">parent</span> <span class="ow">in</span> <span class="n">nodes</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">parent</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">_WORLD</span><span class="p">)</span> <span class="ow">and</span> <span class="n">parent</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kinds</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s1"> &quot;</span><span class="si">{</span><span class="nb">id</span><span class="si">}</span><span class="s1">&quot;: parent &quot;</span><span class="si">{</span><span class="n">parent</span><span class="si">}</span><span class="s1">&quot; is not a link or joint in the model&#39;</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="nb">id</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">nodes</span><span class="p">:</span>
+        <span class="n">seen</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="n">cur</span> <span class="o">=</span> <span class="nb">id</span>
+        <span class="k">while</span> <span class="n">cur</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">_WORLD</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">cur</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">kinds</span><span class="p">[</span><span class="n">cur</span><span class="p">]</span><span class="si">}</span><span class="s1"> &quot;</span><span class="si">{</span><span class="n">cur</span><span class="si">}</span><span class="s1">&quot; is its own ancestor&#39;</span><span class="p">)</span>
+            <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">cur</span><span class="p">)</span>
+            <span class="n">cur</span> <span class="o">=</span> <span class="n">parents</span><span class="p">[</span><span class="n">cur</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">joint</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">joints</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">joint</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">&quot;mimic&quot;</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">joint</span><span class="o">.</span><span class="n">mimic</span><span class="o">.</span><span class="n">joint</span> <span class="o">==</span> <span class="n">joint</span><span class="o">.</span><span class="n">id</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;joint &quot;</span><span class="si">{</span><span class="n">joint</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s1">&quot; mimics itself&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">kinds</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">joint</span><span class="o">.</span><span class="n">mimic</span><span class="o">.</span><span class="n">joint</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">&quot;joint&quot;</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;joint &quot;</span><span class="si">{</span><span class="n">joint</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s1">&quot; mimics &quot;</span><span class="si">{</span><span class="n">joint</span><span class="o">.</span><span class="n">mimic</span><span class="o">.</span><span class="n">joint</span><span class="si">}</span><span class="s1">&quot;, which is not a joint in the model&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">joint</span><span class="o">.</span><span class="n">limits</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="n">field</span><span class="p">)</span> <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">_LIMIT_FIELDS</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;joint &quot;</span><span class="si">{</span><span class="n">joint</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s1">&quot; is a mimic joint and cannot carry limits, it takes them from the joint it mimics&#39;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_mesh_of</span><span class="p">(</span><span class="n">geometry</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Mesh</span><span class="p">]:</span>
+    <span class="k">return</span> <span class="n">geometry</span><span class="o">.</span><span class="n">mesh</span> <span class="k">if</span> <span class="n">geometry</span><span class="o">.</span><span class="n">WhichOneof</span><span class="p">(</span><span class="s2">&quot;geometry_type&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;mesh&quot;</span> <span class="k">else</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_load_meshes</span><span class="p">(</span><span class="n">model</span><span class="p">:</span> <span class="n">KinematicModel</span><span class="p">,</span> <span class="n">mesh_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="c1"># a file is read once, however many links name it</span>
+    <span class="n">cache</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">links</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">role</span><span class="p">,</span> <span class="n">geometries</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">&quot;collision&quot;</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">collision</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;visual&quot;</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">visual</span><span class="p">)):</span>
+            <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">geometry</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">geometries</span><span class="p">):</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">_load_mesh</span><span class="p">(</span><span class="n">_mesh_of</span><span class="p">(</span><span class="n">geometry</span><span class="p">),</span> <span class="n">role</span> <span class="o">==</span> <span class="s2">&quot;collision&quot;</span><span class="p">,</span> <span class="n">mesh_dir</span><span class="p">,</span> <span class="n">cache</span><span class="p">)</span>
+                <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;link &quot;</span><span class="si">{</span><span class="n">link</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s1">&quot; </span><span class="si">{</span><span class="n">role</span><span class="si">}</span><span class="s1"> geometry </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
+    <span class="k">for</span> <span class="n">joint</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">joints</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">joint</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">&quot;geometry&quot;</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">_load_mesh</span><span class="p">(</span><span class="n">_mesh_of</span><span class="p">(</span><span class="n">joint</span><span class="o">.</span><span class="n">geometry</span><span class="p">),</span> <span class="kc">True</span><span class="p">,</span> <span class="n">mesh_dir</span><span class="p">,</span> <span class="n">cache</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;joint &quot;</span><span class="si">{</span><span class="n">joint</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s1">&quot; geometry: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_extension</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">source</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">base</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">if</span> <span class="s2">&quot;.&quot;</span> <span class="ow">in</span> <span class="n">base</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_load_mesh</span><span class="p">(</span><span class="n">mesh</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Mesh</span><span class="p">],</span> <span class="n">collision</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">mesh_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">cache</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">mesh</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="n">source</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">original_file_source_path_diagnostic</span>
+    <span class="n">has_bytes</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">mesh</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">has_bytes</span> <span class="ow">and</span> <span class="n">source</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;mesh has neither bytes nor a source path&quot;</span><span class="p">)</span>
+    <span class="n">content_type</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">content_type</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">content_type</span> <span class="o">==</span> <span class="s2">&quot;model/gltf-binary&quot;</span><span class="p">:</span>
+        <span class="c1"># the MIME spelling a viewer sends, which the message documents as glb</span>
+        <span class="n">content_type</span> <span class="o">=</span> <span class="s2">&quot;glb&quot;</span>
+    <span class="n">ext</span> <span class="o">=</span> <span class="n">_extension</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">has_bytes</span><span class="p">:</span>
+        <span class="c1"># the path has to survive a module install and a trip over the wire, so it is relative, uses forward slashes and is not a URI</span>
+        <span class="k">if</span> <span class="s2">&quot;://&quot;</span> <span class="ow">in</span> <span class="n">source</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;mesh path &quot;</span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s1">&quot; is a URI, paths are relative to the model file&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">&quot;</span><span class="se">\\</span><span class="s2">&quot;</span> <span class="ow">in</span> <span class="n">source</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;mesh path &quot;</span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s1">&quot; uses backslashes, use forward slashes&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">posixpath</span><span class="o">.</span><span class="n">isabs</span><span class="p">(</span><span class="n">source</span><span class="p">)</span> <span class="ow">or</span> <span class="n">ntpath</span><span class="o">.</span><span class="n">isabs</span><span class="p">(</span><span class="n">source</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;mesh path &quot;</span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s1">&quot; is absolute, paths are relative to the model file&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">ext</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;mesh path &quot;</span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s1">&quot; has no extension to take the content type from&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">content_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">ext</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;mesh content type &quot;</span><span class="si">{</span><span class="n">mesh</span><span class="o">.</span><span class="n">content_type</span><span class="si">}</span><span class="s1">&quot; disagrees with the extension of &quot;</span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s1">&quot;&#39;</span><span class="p">)</span>
+        <span class="n">content_type</span> <span class="o">=</span> <span class="n">ext</span>
+    <span class="k">elif</span> <span class="n">content_type</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+        <span class="c1"># a mesh that carries its bytes keeps whatever path it was written out with, which can still name the content type</span>
+        <span class="n">content_type</span> <span class="o">=</span> <span class="n">ext</span>
+    <span class="k">if</span> <span class="n">content_type</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;inline mesh bytes need a content type&quot;</span><span class="p">)</span>
+    <span class="c1"># a collision mesh gets parsed by whoever plans with the model, a visual mesh never does, so only the first is held to a format</span>
+    <span class="k">if</span> <span class="n">collision</span> <span class="ow">and</span> <span class="n">content_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;stl&quot;</span><span class="p">,</span> <span class="s2">&quot;ply&quot;</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;collision mesh content type &quot;</span><span class="si">{</span><span class="n">content_type</span><span class="si">}</span><span class="s1">&quot; is not stl or ply&#39;</span><span class="p">)</span>
+    <span class="n">mesh</span><span class="o">.</span><span class="n">content_type</span> <span class="o">=</span> <span class="n">content_type</span>
+    <span class="k">if</span> <span class="n">has_bytes</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="k">if</span> <span class="n">source</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">cache</span><span class="p">:</span>
+        <span class="n">resolved</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">normpath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">mesh_dir</span><span class="p">,</span> <span class="n">source</span><span class="p">))</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">resolved</span><span class="p">,</span> <span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+                <span class="n">cache</span><span class="p">[</span><span class="n">source</span><span class="p">]</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+        <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;failed to read mesh &quot;</span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s1">&quot; at </span><span class="si">{</span><span class="n">resolved</span><span class="si">}</span><span class="s1">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
+    <span class="n">mesh</span><span class="o">.</span><span class="n">mesh</span> <span class="o">=</span> <span class="n">cache</span><span class="p">[</span><span class="n">source</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="narrow_joint_limits">
+<a class="viewcode-back" href="../../autoapi/viam/kinematics/index.html#viam.kinematics.narrow_joint_limits">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">narrow_joint_limits</span><span class="p">(</span><span class="n">model</span><span class="p">:</span> <span class="n">KinematicModel</span><span class="p">,</span> <span class="n">limits</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">KinematicModel</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Narrow the joint limits of a model to what a resource&#39;s configuration asks of each joint.</span>
+
+<span class="sd">    The argument is keyed by joint id and takes the attribute shape a module is expected to accept, in the units of the message:</span>
+<span class="sd">    degrees, degrees per second and degrees per second squared for a revolute joint, millimeters for a prismatic one. A key left out</span>
+<span class="sd">    leaves that limit as it is::</span>
+
+<span class="sd">        from viam.kinematics import narrow_joint_limits</span>
+<span class="sd">        from viam.utils import struct_to_dict</span>
+
+<span class="sd">        attributes = struct_to_dict(config.attributes)</span>
+<span class="sd">        # &quot;joint_limits&quot;: {&quot;joint_2&quot;: {&quot;min&quot;: -31, &quot;max&quot;: -29}, &quot;joint_3&quot;: {&quot;max_velocity&quot;: 30}}</span>
+<span class="sd">        model = narrow_joint_limits(model, attributes.get(&quot;joint_limits&quot;, {}))</span>
+
+<span class="sd">    Position, velocity and acceleration are checked on their own. A joint the model has no bound for accepts any value, and a min</span>
+<span class="sd">    equal to max locks a joint where it stands.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        model (KinematicModel): The model to narrow. It is not modified.</span>
+<span class="sd">        limits (Mapping[str, Mapping[str, float]]): For each joint id, any of ``min``, ``max``, ``max_velocity`` and</span>
+<span class="sd">            ``max_acceleration``.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If a value would widen a limit the model already holds, since a widened limit is the one that reaches hardware,</span>
+<span class="sd">            and also if a joint is not in the model, a joint is a mimic joint, a value is not a finite number, a speed is negative</span>
+<span class="sd">            or a min ends up above its max. The error names the joint.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        KinematicModel: A copy of the model with the narrowed limits.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">KinematicModel</span><span class="p">()</span>
+    <span class="n">out</span><span class="o">.</span><span class="n">CopyFrom</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+    <span class="n">joints</span> <span class="o">=</span> <span class="p">{</span><span class="n">joint</span><span class="o">.</span><span class="n">id</span><span class="p">:</span> <span class="n">joint</span> <span class="k">for</span> <span class="n">joint</span> <span class="ow">in</span> <span class="n">out</span><span class="o">.</span><span class="n">joints</span><span class="p">}</span>
+    <span class="c1"># ids in order, so the joint an error names does not change from one run to the next</span>
+    <span class="k">for</span> <span class="nb">id</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">limits</span><span class="p">):</span>
+        <span class="n">request</span> <span class="o">=</span> <span class="n">limits</span><span class="p">[</span><span class="nb">id</span><span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;joint &quot;</span><span class="si">{</span><span class="nb">id</span><span class="si">}</span><span class="s1">&quot;: limits have to be a mapping, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">request</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">field</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">request</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">field</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_LIMIT_FIELDS</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;joint &quot;</span><span class="si">{</span><span class="nb">id</span><span class="si">}</span><span class="s1">&quot;: unknown limit &quot;</span><span class="si">{</span><span class="n">field</span><span class="si">}</span><span class="s1">&quot;, expected one of </span><span class="si">{</span><span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_LIMIT_FIELDS</span><span class="p">)</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;joint &quot;</span><span class="si">{</span><span class="nb">id</span><span class="si">}</span><span class="s1">&quot;: </span><span class="si">{</span><span class="n">field</span><span class="si">}</span><span class="s1"> must be a finite number, got </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;max_velocity&quot;</span><span class="p">,</span> <span class="s2">&quot;max_acceleration&quot;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;joint &quot;</span><span class="si">{</span><span class="nb">id</span><span class="si">}</span><span class="s1">&quot;: </span><span class="si">{</span><span class="n">field</span><span class="si">}</span><span class="s1"> cannot be negative, got </span><span class="si">{</span><span class="n">request</span><span class="p">[</span><span class="n">field</span><span class="p">]</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">joint</span> <span class="o">=</span> <span class="n">joints</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">joint</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;no joint &quot;</span><span class="si">{</span><span class="nb">id</span><span class="si">}</span><span class="s1">&quot; in model &quot;</span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">&quot;&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">joint</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">&quot;mimic&quot;</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;joint &quot;</span><span class="si">{</span><span class="nb">id</span><span class="si">}</span><span class="s1">&quot; is a mimic joint and cannot carry limits, it takes them from the joint it mimics&#39;</span><span class="p">)</span>
+
+        <span class="c1"># a bound that has been through radians and back no longer lands on the degrees it started from, so we accept a value up to</span>
+        <span class="c1"># the bound as the error prints it as well as the bound itself. That way neither a value copied out of a message nor the</span>
+        <span class="c1"># model&#39;s own limit handed back is refused.</span>
+        <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">_LIMIT_FIELDS</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">field</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">request</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">joint</span><span class="o">.</span><span class="n">limits</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="n">field</span><span class="p">):</span>
+                <span class="k">continue</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="n">request</span><span class="p">[</span><span class="n">field</span><span class="p">]</span>
+            <span class="n">exact</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">joint</span><span class="o">.</span><span class="n">limits</span><span class="p">,</span> <span class="n">field</span><span class="p">)</span>
+            <span class="n">bound</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">exact</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">field</span> <span class="o">==</span> <span class="s2">&quot;min&quot;</span> <span class="ow">and</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="nb">min</span><span class="p">(</span><span class="n">exact</span><span class="p">,</span> <span class="n">bound</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;joint &quot;</span><span class="si">{</span><span class="nb">id</span><span class="si">}</span><span class="s1">&quot;: min </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s1"> is below the model</span><span class="se">\&#39;</span><span class="s1">s min </span><span class="si">{</span><span class="n">bound</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">field</span> <span class="o">!=</span> <span class="s2">&quot;min&quot;</span> <span class="ow">and</span> <span class="n">value</span> <span class="o">&gt;</span> <span class="nb">max</span><span class="p">(</span><span class="n">exact</span><span class="p">,</span> <span class="n">bound</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;joint &quot;</span><span class="si">{</span><span class="nb">id</span><span class="si">}</span><span class="s1">&quot;: </span><span class="si">{</span><span class="n">field</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s1"> is above the model</span><span class="se">\&#39;</span><span class="s1">s </span><span class="si">{</span><span class="n">field</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">bound</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">field</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">request</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="nb">setattr</span><span class="p">(</span><span class="n">joint</span><span class="o">.</span><span class="n">limits</span><span class="p">,</span> <span class="n">field</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">joint</span><span class="o">.</span><span class="n">limits</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">&quot;min&quot;</span><span class="p">)</span> <span class="ow">and</span> <span class="n">joint</span><span class="o">.</span><span class="n">limits</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">&quot;max&quot;</span><span class="p">)</span> <span class="ow">and</span> <span class="n">joint</span><span class="o">.</span><span class="n">limits</span><span class="o">.</span><span class="n">min</span> <span class="o">&gt;</span> <span class="n">joint</span><span class="o">.</span><span class="n">limits</span><span class="o">.</span><span class="n">max</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;joint &quot;</span><span class="si">{</span><span class="nb">id</span><span class="si">}</span><span class="s1">&quot;: min </span><span class="si">{</span><span class="n">joint</span><span class="o">.</span><span class="n">limits</span><span class="o">.</span><span class="n">min</span><span class="si">}</span><span class="s1"> is above max </span><span class="si">{</span><span class="n">joint</span><span class="o">.</span><span class="n">limits</span><span class="o">.</span><span class="n">max</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="c1"># a continuous joint is a revolute joint with neither bound, so it stops being one as soon as it has either</span>
+        <span class="k">if</span> <span class="n">joint</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="n">JointType</span><span class="o">.</span><span class="n">JOINT_TYPE_CONTINUOUS</span> <span class="ow">and</span> <span class="p">(</span><span class="n">joint</span><span class="o">.</span><span class="n">limits</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">&quot;min&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">joint</span><span class="o">.</span><span class="n">limits</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">&quot;max&quot;</span><span class="p">)):</span>
+            <span class="n">joint</span><span class="o">.</span><span class="n">type</span> <span class="o">=</span> <span class="n">JointType</span><span class="o">.</span><span class="n">JOINT_TYPE_REVOLUTE</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_NotWritable</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+    <span class="k">pass</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_sva_file</span><span class="p">(</span><span class="n">model</span><span class="p">:</span> <span class="n">KinematicModel</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bytes</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Write the model as the SVA JSON file a client that predates the message reads from the deprecated bytes fields. Visual geometry</span>
+<span class="sd">    is left out, since that file never had a place for it. Returns None for a model the file cannot describe, which is a joint with</span>
+<span class="sd">    no position bound, a collision mesh without its bytes, a point cloud geometry or a joint with no type.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">doc</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">model</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;kinematic_param_type&quot;</span><span class="p">:</span> <span class="s2">&quot;SVA&quot;</span><span class="p">}</span>
+        <span class="n">doc</span><span class="p">[</span><span class="s2">&quot;links&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">_sva_link</span><span class="p">(</span><span class="n">link</span><span class="p">)</span> <span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">links</span><span class="p">]</span>
+        <span class="n">doc</span><span class="p">[</span><span class="s2">&quot;joints&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">_sva_joint</span><span class="p">(</span><span class="n">joint</span><span class="p">)</span> <span class="k">for</span> <span class="n">joint</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">joints</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">output_frames</span><span class="p">:</span>
+            <span class="n">doc</span><span class="p">[</span><span class="s2">&quot;output_frames&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">output_frames</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">allow_nan</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span>
+    <span class="k">except</span> <span class="p">(</span><span class="n">_NotWritable</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_sva_vector</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="n">v</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">v</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="s2">&quot;z&quot;</span><span class="p">:</span> <span class="n">v</span><span class="o">.</span><span class="n">z</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_sva_link</span><span class="p">(</span><span class="n">link</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+    <span class="n">out</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">link</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="s2">&quot;translation&quot;</span><span class="p">:</span> <span class="n">_sva_vector</span><span class="p">(</span><span class="n">link</span><span class="o">.</span><span class="n">pose</span><span class="o">.</span><span class="n">translation</span><span class="p">)}</span>
+    <span class="k">if</span> <span class="n">link</span><span class="o">.</span><span class="n">parent</span><span class="p">:</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">&quot;parent&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">link</span><span class="o">.</span><span class="n">parent</span>
+    <span class="c1"># the file keeps whichever representation the model has and takes degrees only for an orientation vector</span>
+    <span class="n">which</span> <span class="o">=</span> <span class="n">link</span><span class="o">.</span><span class="n">pose</span><span class="o">.</span><span class="n">WhichOneof</span><span class="p">(</span><span class="s2">&quot;orientation&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">which</span> <span class="o">==</span> <span class="s2">&quot;quaternion&quot;</span><span class="p">:</span>
+        <span class="n">q</span> <span class="o">=</span> <span class="n">link</span><span class="o">.</span><span class="n">pose</span><span class="o">.</span><span class="n">quaternion</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">&quot;orientation&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;quaternion&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;W&quot;</span><span class="p">:</span> <span class="n">q</span><span class="o">.</span><span class="n">w</span><span class="p">,</span> <span class="s2">&quot;X&quot;</span><span class="p">:</span> <span class="n">q</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="s2">&quot;Y&quot;</span><span class="p">:</span> <span class="n">q</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="s2">&quot;Z&quot;</span><span class="p">:</span> <span class="n">q</span><span class="o">.</span><span class="n">z</span><span class="p">}}</span>
+    <span class="k">elif</span> <span class="n">which</span> <span class="o">==</span> <span class="s2">&quot;orientation_vector&quot;</span><span class="p">:</span>
+        <span class="n">ov</span> <span class="o">=</span> <span class="n">link</span><span class="o">.</span><span class="n">pose</span><span class="o">.</span><span class="n">orientation_vector</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">&quot;orientation&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;ov_degrees&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;th&quot;</span><span class="p">:</span> <span class="n">ov</span><span class="o">.</span><span class="n">theta</span><span class="p">,</span> <span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="n">ov</span><span class="o">.</span><span class="n">o_x</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">ov</span><span class="o">.</span><span class="n">o_y</span><span class="p">,</span> <span class="s2">&quot;z&quot;</span><span class="p">:</span> <span class="n">ov</span><span class="o">.</span><span class="n">o_z</span><span class="p">}}</span>
+    <span class="k">elif</span> <span class="n">which</span> <span class="o">==</span> <span class="s2">&quot;euler_angles&quot;</span><span class="p">:</span>
+        <span class="n">e</span> <span class="o">=</span> <span class="n">link</span><span class="o">.</span><span class="n">pose</span><span class="o">.</span><span class="n">euler_angles</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;roll&quot;</span><span class="p">:</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">roll</span><span class="p">),</span> <span class="s2">&quot;pitch&quot;</span><span class="p">:</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">pitch</span><span class="p">),</span> <span class="s2">&quot;yaw&quot;</span><span class="p">:</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">yaw</span><span class="p">)}</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">&quot;orientation&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;euler_angles&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="n">value</span><span class="p">}</span>
+    <span class="k">elif</span> <span class="n">which</span> <span class="o">==</span> <span class="s2">&quot;axis_angles&quot;</span><span class="p">:</span>
+        <span class="n">aa</span> <span class="o">=</span> <span class="n">link</span><span class="o">.</span><span class="n">pose</span><span class="o">.</span><span class="n">axis_angles</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">&quot;orientation&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;axis_angles&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;th&quot;</span><span class="p">:</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">aa</span><span class="o">.</span><span class="n">theta</span><span class="p">),</span> <span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="n">aa</span><span class="o">.</span><span class="n">rx</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">aa</span><span class="o">.</span><span class="n">ry</span><span class="p">,</span> <span class="s2">&quot;z&quot;</span><span class="p">:</span> <span class="n">aa</span><span class="o">.</span><span class="n">rz</span><span class="p">}}</span>
+    <span class="n">geometries</span> <span class="o">=</span> <span class="p">[</span><span class="n">_sva_geometry</span><span class="p">(</span><span class="n">g</span><span class="p">)</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">link</span><span class="o">.</span><span class="n">collision</span><span class="p">]</span>
+    <span class="c1"># the first geometry stays under the key a reader that knows only one geometry per link looks at</span>
+    <span class="k">if</span> <span class="n">geometries</span><span class="p">:</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">&quot;geometry&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">geometries</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">geometries</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">&quot;geometries&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">geometries</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_sva_joint</span><span class="p">(</span><span class="n">joint</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="n">joint</span><span class="o">.</span><span class="n">type</span> <span class="ow">in</span> <span class="p">(</span><span class="n">JointType</span><span class="o">.</span><span class="n">JOINT_TYPE_REVOLUTE</span><span class="p">,</span> <span class="n">JointType</span><span class="o">.</span><span class="n">JOINT_TYPE_CONTINUOUS</span><span class="p">):</span>
+        <span class="n">joint_type</span> <span class="o">=</span> <span class="s2">&quot;revolute&quot;</span>
+    <span class="k">elif</span> <span class="n">joint</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="n">JointType</span><span class="o">.</span><span class="n">JOINT_TYPE_PRISMATIC</span><span class="p">:</span>
+        <span class="n">joint_type</span> <span class="o">=</span> <span class="s2">&quot;prismatic&quot;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">_NotWritable</span><span class="p">()</span>
+    <span class="n">out</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="n">joint</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="n">joint_type</span><span class="p">,</span> <span class="s2">&quot;parent&quot;</span><span class="p">:</span> <span class="n">joint</span><span class="o">.</span><span class="n">parent</span><span class="p">,</span> <span class="s2">&quot;axis&quot;</span><span class="p">:</span> <span class="n">_sva_vector</span><span class="p">(</span><span class="n">joint</span><span class="o">.</span><span class="n">axis</span><span class="p">)}</span>
+    <span class="k">if</span> <span class="n">joint</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">&quot;mimic&quot;</span><span class="p">):</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">&quot;mimic&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;joint&quot;</span><span class="p">:</span> <span class="n">joint</span><span class="o">.</span><span class="n">mimic</span><span class="o">.</span><span class="n">joint</span><span class="p">,</span> <span class="s2">&quot;multiplier&quot;</span><span class="p">:</span> <span class="n">joint</span><span class="o">.</span><span class="n">mimic</span><span class="o">.</span><span class="n">multiplier</span><span class="p">,</span> <span class="s2">&quot;offset&quot;</span><span class="p">:</span> <span class="n">joint</span><span class="o">.</span><span class="n">mimic</span><span class="o">.</span><span class="n">offset</span><span class="p">}</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># JSON has no infinity, so a joint with a bound left out cannot be written</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">joint</span><span class="o">.</span><span class="n">limits</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">&quot;min&quot;</span><span class="p">)</span> <span class="ow">and</span> <span class="n">joint</span><span class="o">.</span><span class="n">limits</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">&quot;max&quot;</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="n">_NotWritable</span><span class="p">()</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">&quot;min&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">joint</span><span class="o">.</span><span class="n">limits</span><span class="o">.</span><span class="n">min</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">&quot;max&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">joint</span><span class="o">.</span><span class="n">limits</span><span class="o">.</span><span class="n">max</span>
+        <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;max_velocity&quot;</span><span class="p">,</span> <span class="s2">&quot;max_acceleration&quot;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">joint</span><span class="o">.</span><span class="n">limits</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="n">field</span><span class="p">):</span>
+                <span class="n">out</span><span class="p">[</span><span class="n">field</span><span class="p">]</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">joint</span><span class="o">.</span><span class="n">limits</span><span class="p">,</span> <span class="n">field</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">joint</span><span class="o">.</span><span class="n">HasField</span><span class="p">(</span><span class="s2">&quot;geometry&quot;</span><span class="p">):</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">&quot;geometry&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">_sva_geometry</span><span class="p">(</span><span class="n">joint</span><span class="o">.</span><span class="n">geometry</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_sva_geometry</span><span class="p">(</span><span class="n">geometry</span><span class="p">:</span> <span class="n">Geometry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+    <span class="n">out</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">which</span> <span class="o">=</span> <span class="n">geometry</span><span class="o">.</span><span class="n">WhichOneof</span><span class="p">(</span><span class="s2">&quot;geometry_type&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">which</span> <span class="o">==</span> <span class="s2">&quot;box&quot;</span><span class="p">:</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="s2">&quot;box&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">_sva_vector</span><span class="p">(</span><span class="n">geometry</span><span class="o">.</span><span class="n">box</span><span class="o">.</span><span class="n">dims_mm</span><span class="p">))</span>
+    <span class="k">elif</span> <span class="n">which</span> <span class="o">==</span> <span class="s2">&quot;sphere&quot;</span><span class="p">:</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="s2">&quot;sphere&quot;</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="n">geometry</span><span class="o">.</span><span class="n">sphere</span><span class="o">.</span><span class="n">radius_mm</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">which</span> <span class="o">==</span> <span class="s2">&quot;capsule&quot;</span><span class="p">:</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="s2">&quot;capsule&quot;</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="n">geometry</span><span class="o">.</span><span class="n">capsule</span><span class="o">.</span><span class="n">radius_mm</span><span class="p">,</span> <span class="n">l</span><span class="o">=</span><span class="n">geometry</span><span class="o">.</span><span class="n">capsule</span><span class="o">.</span><span class="n">length_mm</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">which</span> <span class="o">==</span> <span class="s2">&quot;mesh&quot;</span> <span class="ow">and</span> <span class="n">geometry</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">mesh</span><span class="p">:</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="s2">&quot;mesh&quot;</span><span class="p">,</span> <span class="n">mesh_data</span><span class="o">=</span><span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="n">geometry</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">mesh</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(),</span> <span class="n">mesh_content_type</span><span class="o">=</span><span class="n">geometry</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">content_type</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">geometry</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">original_file_source_path_diagnostic</span><span class="p">:</span>
+            <span class="n">out</span><span class="p">[</span><span class="s2">&quot;mesh_file_path&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">geometry</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">original_file_source_path_diagnostic</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">_NotWritable</span><span class="p">()</span>
+    <span class="n">center</span> <span class="o">=</span> <span class="n">geometry</span><span class="o">.</span><span class="n">center</span>
+    <span class="n">out</span><span class="p">[</span><span class="s2">&quot;translation&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">_sva_vector</span><span class="p">(</span><span class="n">center</span><span class="p">)</span>
+    <span class="c1"># an unset orientation and the identity both read as no orientation</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">center</span><span class="o">.</span><span class="n">o_x</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">center</span><span class="o">.</span><span class="n">o_y</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">center</span><span class="o">.</span><span class="n">o_z</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">center</span><span class="o">.</span><span class="n">theta</span> <span class="o">==</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">&quot;orientation&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;ov_degrees&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;th&quot;</span><span class="p">:</span> <span class="n">center</span><span class="o">.</span><span class="n">theta</span><span class="p">,</span> <span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="n">center</span><span class="o">.</span><span class="n">o_x</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">center</span><span class="o">.</span><span class="n">o_y</span><span class="p">,</span> <span class="s2">&quot;z&quot;</span><span class="p">:</span> <span class="n">center</span><span class="o">.</span><span class="n">o_z</span><span class="p">}}</span>
+    <span class="k">if</span> <span class="n">geometry</span><span class="o">.</span><span class="n">label</span><span class="p">:</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">&quot;label&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">geometry</span><span class="o">.</span><span class="n">label</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_drop_mesh_bytes</span><span class="p">(</span><span class="n">geometries</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">geometry</span> <span class="ow">in</span> <span class="n">geometries</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">geometry</span><span class="o">.</span><span class="n">WhichOneof</span><span class="p">(</span><span class="s2">&quot;geometry_type&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;mesh&quot;</span><span class="p">:</span>
+            <span class="n">geometry</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">ClearField</span><span class="p">(</span><span class="s2">&quot;mesh&quot;</span><span class="p">)</span>
+
+
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">kinematics_response</span><span class="p">(</span><span class="n">resource</span><span class="p">,</span> <span class="n">request</span><span class="p">:</span> <span class="n">GetKinematicsRequest</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GetKinematicsResponse</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Build the GetKinematics reply for an arm, gantry or gripper, which is shared by their three servers.</span>
+
+<span class="sd">    A request that asks for either mesh role comes from a client that reads the typed model, so its reply carries the model alone,</span>
+<span class="sd">    with bytes only for the roles asked for and every other mesh reduced to its path and content type. A request with no flags may</span>
+<span class="sd">    come from a client that predates them, so it gets the deprecated file fields beside the model, with every mesh whole. The file</span>
+<span class="sd">    is what the resource returns from get_kinematics when it still implements it, and otherwise it is written from the model.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">collision</span><span class="p">,</span> <span class="n">visual</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">include_collision_meshes</span><span class="p">,</span> <span class="n">request</span><span class="o">.</span><span class="n">include_visual_meshes</span>
+    <span class="n">extra</span> <span class="o">=</span> <span class="n">struct_to_dict</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">extra</span><span class="p">)</span>
+    <span class="n">model</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">KinematicModel</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">served</span> <span class="o">=</span> <span class="k">await</span> <span class="n">resource</span><span class="o">.</span><span class="n">get_kinematic_model</span><span class="p">(</span>
+            <span class="n">include_collision_meshes</span><span class="o">=</span><span class="n">collision</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">visual</span><span class="p">,</span>
+            <span class="n">include_visual_meshes</span><span class="o">=</span><span class="n">visual</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">collision</span><span class="p">,</span>
+            <span class="n">extra</span><span class="o">=</span><span class="n">extra</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">except</span> <span class="p">(</span><span class="n">MethodNotImplementedError</span><span class="p">,</span> <span class="n">NotSupportedError</span><span class="p">):</span>
+        <span class="c1"># a resource that forwards to an arm on a machine that predates the model has none to give, and still has the file</span>
+        <span class="k">pass</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># we work on a copy, since a resource is free to hand out the one model it holds, and name it for the resource, since that is</span>
+        <span class="c1"># what every client addresses it by</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">KinematicModel</span><span class="p">()</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">CopyFrom</span><span class="p">(</span><span class="n">served</span><span class="p">)</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">name</span>
+
+    <span class="k">if</span> <span class="n">model</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="n">collision</span> <span class="ow">or</span> <span class="n">visual</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">links</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">collision</span><span class="p">:</span>
+                <span class="n">_drop_mesh_bytes</span><span class="p">(</span><span class="n">link</span><span class="o">.</span><span class="n">collision</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">visual</span><span class="p">:</span>
+                <span class="n">_drop_mesh_bytes</span><span class="p">(</span><span class="n">link</span><span class="o">.</span><span class="n">visual</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">collision</span><span class="p">:</span>
+            <span class="n">_drop_mesh_bytes</span><span class="p">(</span><span class="n">joint</span><span class="o">.</span><span class="n">geometry</span> <span class="k">for</span> <span class="n">joint</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">joints</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">GetKinematicsResponse</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">)</span>
+
+    <span class="nb">format</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">meshes</span> <span class="o">=</span> <span class="n">KinematicsFileFormat</span><span class="o">.</span><span class="n">KINEMATICS_FILE_FORMAT_UNSPECIFIED</span><span class="p">,</span> <span class="sa">b</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="p">{}</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">kinematics</span> <span class="o">=</span> <span class="k">await</span> <span class="n">resource</span><span class="o">.</span><span class="n">get_kinematics</span><span class="p">(</span>
+            <span class="n">include_collision_meshes</span><span class="o">=</span><span class="n">collision</span><span class="p">,</span>
+            <span class="n">include_visual_meshes</span><span class="o">=</span><span class="n">visual</span><span class="p">,</span>
+            <span class="n">extra</span><span class="o">=</span><span class="n">extra</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">except</span> <span class="p">(</span><span class="n">MethodNotImplementedError</span><span class="p">,</span> <span class="n">NotSupportedError</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">model</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span>
+        <span class="n">file</span> <span class="o">=</span> <span class="n">_sva_file</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">file</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="nb">format</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">KinematicsFileFormat</span><span class="o">.</span><span class="n">KINEMATICS_FILE_FORMAT_SVA</span><span class="p">,</span> <span class="n">file</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">format</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">kinematics</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">kinematics</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">kinematics</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="n">meshes</span> <span class="o">=</span> <span class="n">kinematics</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">model</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">kinematics</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="n">model</span> <span class="o">=</span> <span class="n">kinematics</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">GetKinematicsResponse</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="nb">format</span><span class="p">,</span> <span class="n">kinematics_data</span><span class="o">=</span><span class="n">data</span><span class="p">,</span> <span class="n">meshes_by_urdf_filepath</span><span class="o">=</span><span class="n">meshes</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">)</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022-2024, Viam Inc.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

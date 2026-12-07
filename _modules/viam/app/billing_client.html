@@ -128,7 +128,7 @@
 
 <span class="sd">        async def connect() -&gt; ViamClient:</span>
 <span class="sd">            # Replace &lt;API-KEY&gt; with your API key and &lt;API-KEY-ID&gt; with your API key ID</span>
-<span class="sd">            dial_options = DialOptions.with_api_key(&lt;API-KEY&gt;, &lt;API-KEY-ID&gt;)</span>
+<span class="sd">            dial_options = DialOptions.with_api_key(&quot;&lt;API-KEY&gt;&quot;, &quot;&lt;API-KEY-ID&gt;&quot;)</span>
 <span class="sd">            return await ViamClient.create_from_dial_options(dial_options)</span>
 
 
@@ -166,7 +166,7 @@
 
 <span class="sd">        ::</span>
 
-<span class="sd">           usage = await billing_client.get_current_month_usage(&lt;ORG-ID&gt;)</span>
+<span class="sd">           usage = await billing_client.get_current_month_usage(&quot;&lt;ORG-ID&gt;&quot;)</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            org_id (str): the ID of the organization to request usage data for</span>
@@ -187,7 +187,7 @@
 
 <span class="sd">        ::</span>
 
-<span class="sd">            await billing_client.get_invoice_pdf(&lt;INVOICE-ID&gt;, &lt;ORG-ID&gt;, &quot;invoice.pdf&quot;)</span>
+<span class="sd">            await billing_client.get_invoice_pdf(&quot;&lt;INVOICE-ID&gt;&quot;, &quot;&lt;ORG-ID&gt;&quot;, &quot;invoice.pdf&quot;)</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            invoice_id (str): the ID of the invoice being requested</span>
@@ -211,7 +211,7 @@
 
 <span class="sd">        ::</span>
 
-<span class="sd">            summary = await billing_client.get_invoices_summary(&lt;ORG-ID&gt;)</span>
+<span class="sd">            summary = await billing_client.get_invoices_summary(&quot;&lt;ORG-ID&gt;&quot;)</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            org_id (str): the ID of the organization to request data for</span>
@@ -265,11 +265,11 @@
 <span class="sd">        ::</span>
 
 <span class="sd">            invoice_id = await billing_client.charge_organization(</span>
-<span class="sd">                &lt;ORG-ID-TO-CHARGE&gt;,</span>
+<span class="sd">                &quot;&lt;ORG-ID-TO-CHARGE&gt;&quot;,</span>
 <span class="sd">                9.99,</span>
 <span class="sd">                0.70,</span>
 <span class="sd">                &quot;A charge with tax.&quot;,</span>
-<span class="sd">                &lt;ORG-ID-FOR-BRANDING&gt;,</span>
+<span class="sd">                &quot;&lt;ORG-ID-FOR-BRANDING&gt;&quot;,</span>
 <span class="sd">                True,</span>
 <span class="sd">            )</span>
 

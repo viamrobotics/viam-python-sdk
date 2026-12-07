@@ -101,7 +101,7 @@ Module Contents
       :type:  bool
 
 
-.. py:class:: Request(*, stream: Global___Stream | None = ..., headers: Global___RequestHeaders | None = ..., message: Global___RequestMessage | None = ..., rst_stream: bool = ...)
+.. py:class:: Request(*, stream: Global___Stream | None = ..., headers: Global___RequestHeaders | None = ..., message: Global___RequestMessage | None = ..., rst_stream: bool = ..., api_token: str = ...)
 
    Bases: :py:obj:`google.protobuf.message.Message`
 
@@ -114,6 +114,13 @@ Module Contents
 
    .. py:attribute:: rst_stream
       :type:  bool
+
+
+   .. py:attribute:: api_token
+      :type:  str
+
+      api_token lets a client authenticate with the answerer over the PeerConnection when
+      the signaling server could not authenticate it. In the form `<api-key-id>:<api-key>`.
 
 
    .. py:method:: stream() -> Global___Stream

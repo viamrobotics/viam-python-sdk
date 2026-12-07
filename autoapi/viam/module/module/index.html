@@ -64,6 +64,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#classes">Classes</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#module-contents">Module Contents</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="#viam.module.module.NO_MODULE_PARENT"><code class="docutils literal notranslate"><span class="pre">NO_MODULE_PARENT</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="#viam.module.module.MODULE_ADDRESS_ENV_VAR"><code class="docutils literal notranslate"><span class="pre">MODULE_ADDRESS_ENV_VAR</span></code></a></li>
 <li class="toctree-l5"><a class="reference internal" href="#viam.module.module.Module"><code class="docutils literal notranslate"><span class="pre">Module</span></code></a><ul>
 <li class="toctree-l6"><a class="reference internal" href="#viam.module.module.Module.parent"><code class="docutils literal notranslate"><span class="pre">Module.parent</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="#viam.module.module.Module.server"><code class="docutils literal notranslate"><span class="pre">Module.server</span></code></a></li>
@@ -135,6 +136,9 @@
 <tr class="row-odd"><td><p><a class="reference internal" href="#viam.module.module.NO_MODULE_PARENT" title="viam.module.module.NO_MODULE_PARENT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NO_MODULE_PARENT</span></code></a></p></td>
 <td><p></p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.module.module.MODULE_ADDRESS_ENV_VAR" title="viam.module.module.MODULE_ADDRESS_ENV_VAR"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MODULE_ADDRESS_ENV_VAR</span></code></a></p></td>
+<td><p></p></td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -153,6 +157,11 @@
 <dl class="py data">
 <dt class="sig sig-object py" id="viam.module.module.NO_MODULE_PARENT">
 <span class="sig-prename descclassname"><span class="pre">viam.module.module.</span></span><span class="sig-name descname"><span class="pre">NO_MODULE_PARENT</span></span><a class="headerlink" href="#viam.module.module.NO_MODULE_PARENT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="viam.module.module.MODULE_ADDRESS_ENV_VAR">
+<span class="sig-prename descclassname"><span class="pre">viam.module.module.</span></span><span class="sig-name descname"><span class="pre">MODULE_ADDRESS_ENV_VAR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'VIAM_MODULE_ADDRESS'</span></span><a class="headerlink" href="#viam.module.module.MODULE_ADDRESS_ENV_VAR" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py class">
@@ -177,12 +186,13 @@
 <dt class="sig sig-object py" id="viam.module.module.Module.from_args">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_args</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Self</span></span></span><a class="reference internal" href="../../../../_modules/viam/module/module.html#Module.from_args"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.module.module.Module.from_args" title="Link to this definition"></a></dt>
 <dd><p>Create a new Module with the args provided in the command line. The first argument after the command must be
-the socket path. If the second argument after the command is “–log-level=debug”, the Module’s logger will be
+the socket path, unless the <code class="docutils literal notranslate"><span class="pre">VIAM_MODULE_ADDRESS</span></code> environment variable is set, in which case it takes
+precedence. If the second argument after the command is “–log-level=debug”, the Module’s logger will be
 DEBUG level. Otherwise, it will be INFO level. See LogLevel documentation in the RDK for more information on how
 to start modules with a “log-level” commandline argument.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>Exception</strong> – If there is no socket path provided in the command line argument</p>
+<dd class="field-odd"><p><strong>Exception</strong> – If there is no socket path provided in the command line argument or environment</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>a new Module instance</p>

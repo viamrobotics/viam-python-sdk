@@ -42,7 +42,7 @@ Module Contents
 
        async def connect() -> ViamClient:
            # Replace <API-KEY> with your API key and <API-KEY-ID> with your API key ID
-           dial_options = DialOptions.with_api_key(<API-KEY>, <API-KEY-ID>)
+           dial_options = DialOptions.with_api_key("<API-KEY>", "<API-KEY-ID>")
            return await ViamClient.create_from_dial_options(dial_options)
 
 
@@ -66,7 +66,7 @@ Module Contents
 
       ::
 
-         usage = await billing_client.get_current_month_usage(<ORG-ID>)
+         usage = await billing_client.get_current_month_usage("<ORG-ID>")
 
       :param org_id: the ID of the organization to request usage data for
       :type org_id: str
@@ -86,7 +86,7 @@ Module Contents
 
       ::
 
-          await billing_client.get_invoice_pdf(<INVOICE-ID>, <ORG-ID>, "invoice.pdf")
+          await billing_client.get_invoice_pdf("<INVOICE-ID>", "<ORG-ID>", "invoice.pdf")
 
       :param invoice_id: the ID of the invoice being requested
       :type invoice_id: str
@@ -107,7 +107,7 @@ Module Contents
 
       ::
 
-          summary = await billing_client.get_invoices_summary(<ORG-ID>)
+          summary = await billing_client.get_invoices_summary("<ORG-ID>")
 
       :param org_id: the ID of the organization to request data for
       :type org_id: str
@@ -151,11 +151,11 @@ Module Contents
       ::
 
           invoice_id = await billing_client.charge_organization(
-              <ORG-ID-TO-CHARGE>,
+              "<ORG-ID-TO-CHARGE>",
               9.99,
               0.70,
               "A charge with tax.",
-              <ORG-ID-FOR-BRANDING>,
+              "<ORG-ID-FOR-BRANDING>",
               True,
           )
 

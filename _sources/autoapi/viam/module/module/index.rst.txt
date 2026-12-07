@@ -10,6 +10,7 @@ Attributes
 .. autoapisummary::
 
    viam.module.module.NO_MODULE_PARENT
+   viam.module.module.MODULE_ADDRESS_ENV_VAR
 
 
 Classes
@@ -24,6 +25,10 @@ Module Contents
 ---------------
 
 .. py:data:: NO_MODULE_PARENT
+
+.. py:data:: MODULE_ADDRESS_ENV_VAR
+   :value: 'VIAM_MODULE_ADDRESS'
+
 
 .. py:class:: Module(address: str, *, log_level: int = logging.INFO, tcp_mode: bool = False)
 
@@ -46,11 +51,12 @@ Module Contents
 
 
       Create a new Module with the args provided in the command line. The first argument after the command must be
-      the socket path. If the second argument after the command is "--log-level=debug", the Module's logger will be
+      the socket path, unless the ``VIAM_MODULE_ADDRESS`` environment variable is set, in which case it takes
+      precedence. If the second argument after the command is "--log-level=debug", the Module's logger will be
       DEBUG level. Otherwise, it will be INFO level. See LogLevel documentation in the RDK for more information on how
       to start modules with a "log-level" commandline argument.
 
-      :raises Exception: If there is no socket path provided in the command line argument
+      :raises Exception: If there is no socket path provided in the command line argument or environment
 
       :returns: a new Module instance
       :rtype: Module

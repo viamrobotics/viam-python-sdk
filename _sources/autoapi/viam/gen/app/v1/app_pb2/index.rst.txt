@@ -9489,7 +9489,7 @@ Module Contents
    :canonical: UpdateMLTrainingMetadata
 
 
-.. py:class:: Model(*, api: str = ..., model: str = ..., markdown_documentation: str | None = ..., description: str | None = ..., supported_hardware: collections.abc.Iterable[str] | None = ...)
+.. py:class:: Model(*, api: str = ..., model: str = ..., markdown_documentation: str | None = ..., description: str | None = ..., supported_hardware: collections.abc.Iterable[str] | None = ..., apis: collections.abc.Iterable[str] | None = ...)
 
    Bases: :py:obj:`google.protobuf.message.Message`
 
@@ -9528,6 +9528,13 @@ Module Contents
    .. py:method:: supported_hardware() -> google.protobuf.internal.containers.RepeatedScalarFieldContainer[str]
 
       A list of supported hardware names
+
+
+
+   .. py:method:: apis() -> google.protobuf.internal.containers.RepeatedScalarFieldContainer[str]
+
+      The full set of co-equal APIs this model serves. The `api` field is always one of these and is
+      retained for tooling that predates `apis`; new code should read `apis`.
 
 
 

@@ -107,8 +107,11 @@
 <li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.AgentInfo.version"><code class="docutils literal notranslate"><span class="pre">AgentInfo.version</span></code></a></li>
 <li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.AgentInfo.git_revision"><code class="docutils literal notranslate"><span class="pre">AgentInfo.git_revision</span></code></a></li>
 <li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.AgentInfo.platform"><code class="docutils literal notranslate"><span class="pre">AgentInfo.platform</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.AgentInfo.reconfigure_blocked"><code class="docutils literal notranslate"><span class="pre">AgentInfo.reconfigure_blocked</span></code></a></li>
 <li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.AgentInfo.ips"><code class="docutils literal notranslate"><span class="pre">AgentInfo.ips()</span></code></a></li>
 <li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.AgentInfo.platform_tags"><code class="docutils literal notranslate"><span class="pre">AgentInfo.platform_tags()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.AgentInfo.module_versions"><code class="docutils literal notranslate"><span class="pre">AgentInfo.module_versions()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.AgentInfo.viam_server_uptime"><code class="docutils literal notranslate"><span class="pre">AgentInfo.viam_server_uptime()</span></code></a></li>
 <li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.AgentInfo.HasField"><code class="docutils literal notranslate"><span class="pre">AgentInfo.HasField()</span></code></a></li>
 <li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.AgentInfo.WhichOneof"><code class="docutils literal notranslate"><span class="pre">AgentInfo.WhichOneof()</span></code></a></li>
 </ul>
@@ -189,6 +192,12 @@
 <li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.ExternalAuthConfig.HasField"><code class="docutils literal notranslate"><span class="pre">ExternalAuthConfig.HasField()</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l7"><a class="reference internal" href="#viam.proto.app.robot.FollowPartRef"><code class="docutils literal notranslate"><span class="pre">FollowPartRef</span></code></a><ul>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.FollowPartRef.address"><code class="docutils literal notranslate"><span class="pre">FollowPartRef.address</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.FollowPartRef.auth"><code class="docutils literal notranslate"><span class="pre">FollowPartRef.auth()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.FollowPartRef.HasField"><code class="docutils literal notranslate"><span class="pre">FollowPartRef.HasField()</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l7"><a class="reference internal" href="#viam.proto.app.robot.Frame"><code class="docutils literal notranslate"><span class="pre">Frame</span></code></a><ul>
 <li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.Frame.parent"><code class="docutils literal notranslate"><span class="pre">Frame.parent</span></code></a></li>
 <li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.Frame.translation"><code class="docutils literal notranslate"><span class="pre">Frame.translation()</span></code></a></li>
@@ -235,6 +244,7 @@
 <li class="toctree-l7"><a class="reference internal" href="#viam.proto.app.robot.MaintenanceConfig"><code class="docutils literal notranslate"><span class="pre">MaintenanceConfig</span></code></a><ul>
 <li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.MaintenanceConfig.maintenance_allowed_key"><code class="docutils literal notranslate"><span class="pre">MaintenanceConfig.maintenance_allowed_key</span></code></a></li>
 <li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.MaintenanceConfig.sensor_name"><code class="docutils literal notranslate"><span class="pre">MaintenanceConfig.sensor_name()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.MaintenanceConfig.follow_part"><code class="docutils literal notranslate"><span class="pre">MaintenanceConfig.follow_part()</span></code></a></li>
 <li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.MaintenanceConfig.HasField"><code class="docutils literal notranslate"><span class="pre">MaintenanceConfig.HasField()</span></code></a></li>
 </ul>
 </li>
@@ -254,6 +264,17 @@
 <li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.ModuleConfig.status"><code class="docutils literal notranslate"><span class="pre">ModuleConfig.status()</span></code></a></li>
 <li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.ModuleConfig.first_run_timeout"><code class="docutils literal notranslate"><span class="pre">ModuleConfig.first_run_timeout()</span></code></a></li>
 <li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.ModuleConfig.HasField"><code class="docutils literal notranslate"><span class="pre">ModuleConfig.HasField()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l7"><a class="reference internal" href="#viam.proto.app.robot.ModuleVersionInfo"><code class="docutils literal notranslate"><span class="pre">ModuleVersionInfo</span></code></a><ul>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.ModuleVersionInfo.module_id"><code class="docutils literal notranslate"><span class="pre">ModuleVersionInfo.module_id</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.ModuleVersionInfo.module_name"><code class="docutils literal notranslate"><span class="pre">ModuleVersionInfo.module_name</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.ModuleVersionInfo.running_version"><code class="docutils literal notranslate"><span class="pre">ModuleVersionInfo.running_version</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.ModuleVersionInfo.state"><code class="docutils literal notranslate"><span class="pre">ModuleVersionInfo.state</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.ModuleVersionInfo.consecutive_failures"><code class="docutils literal notranslate"><span class="pre">ModuleVersionInfo.consecutive_failures</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.ModuleVersionInfo.ready_count"><code class="docutils literal notranslate"><span class="pre">ModuleVersionInfo.ready_count</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.ModuleVersionInfo.running_for"><code class="docutils literal notranslate"><span class="pre">ModuleVersionInfo.running_for()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.ModuleVersionInfo.HasField"><code class="docutils literal notranslate"><span class="pre">ModuleVersionInfo.HasField()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l7"><a class="reference internal" href="#viam.proto.app.robot.NeedsRestartRequest"><code class="docutils literal notranslate"><span class="pre">NeedsRestartRequest</span></code></a><ul>
@@ -456,8 +477,9 @@
 </ul>
 </li>
 <li class="toctree-l7"><a class="reference internal" href="#viam.proto.app.robot.UserPermission"><code class="docutils literal notranslate"><span class="pre">UserPermission</span></code></a><ul>
-<li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.UserPermission.user"><code class="docutils literal notranslate"><span class="pre">UserPermission.user()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.UserPermission.users"><code class="docutils literal notranslate"><span class="pre">UserPermission.users()</span></code></a></li>
 <li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.UserPermission.permissions"><code class="docutils literal notranslate"><span class="pre">UserPermission.permissions()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.UserPermission.user"><code class="docutils literal notranslate"><span class="pre">UserPermission.user()</span></code></a></li>
 <li class="toctree-l8"><a class="reference internal" href="#viam.proto.app.robot.UserPermission.HasField"><code class="docutils literal notranslate"><span class="pre">UserPermission.HasField()</span></code></a></li>
 </ul>
 </li>
@@ -566,35 +588,41 @@ Do not edit manually!</p>
 <tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.app.robot.ExternalAuthConfig" title="viam.proto.app.robot.ExternalAuthConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExternalAuthConfig</span></code></a></p></td>
 <td><p>ExternalAuthConfig describes how a viam managed robot can accept</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.app.robot.Frame" title="viam.proto.app.robot.Frame"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Frame</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.app.robot.FollowPartRef" title="viam.proto.app.robot.FollowPartRef"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FollowPartRef</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.app.robot.JobConfig" title="viam.proto.app.robot.JobConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JobConfig</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.app.robot.Frame" title="viam.proto.app.robot.Frame"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Frame</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.app.robot.JWKSFile" title="viam.proto.app.robot.JWKSFile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JWKSFile</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.app.robot.JobConfig" title="viam.proto.app.robot.JobConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JobConfig</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.app.robot.LocationSecret" title="viam.proto.app.robot.LocationSecret"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LocationSecret</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.app.robot.JWKSFile" title="viam.proto.app.robot.JWKSFile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JWKSFile</span></code></a></p></td>
+<td><p>Abstract base class for protocol messages.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.app.robot.LocationSecret" title="viam.proto.app.robot.LocationSecret"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LocationSecret</span></code></a></p></td>
 <td><p>Valid location secret that can be used for authentication to the robot.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.app.robot.LogConfiguration" title="viam.proto.app.robot.LogConfiguration"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LogConfiguration</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.app.robot.LogConfiguration" title="viam.proto.app.robot.LogConfiguration"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LogConfiguration</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.app.robot.LogPatternConfig" title="viam.proto.app.robot.LogPatternConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LogPatternConfig</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.app.robot.LogPatternConfig" title="viam.proto.app.robot.LogPatternConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LogPatternConfig</span></code></a></p></td>
 <td><p>LogPatternConfig allows you to specify a 2-tuple consisting</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.app.robot.LogRequest" title="viam.proto.app.robot.LogRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LogRequest</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.app.robot.LogRequest" title="viam.proto.app.robot.LogRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LogRequest</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.app.robot.LogResponse" title="viam.proto.app.robot.LogResponse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LogResponse</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.app.robot.LogResponse" title="viam.proto.app.robot.LogResponse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LogResponse</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.app.robot.MaintenanceConfig" title="viam.proto.app.robot.MaintenanceConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MaintenanceConfig</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.app.robot.MaintenanceConfig" title="viam.proto.app.robot.MaintenanceConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MaintenanceConfig</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.app.robot.ModuleConfig" title="viam.proto.app.robot.ModuleConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ModuleConfig</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.app.robot.ModuleConfig" title="viam.proto.app.robot.ModuleConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ModuleConfig</span></code></a></p></td>
 <td><p>ModuleConfig is the configuration for a module.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.app.robot.ModuleVersionInfo" title="viam.proto.app.robot.ModuleVersionInfo"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ModuleVersionInfo</span></code></a></p></td>
+<td><p>Abstract base class for protocol messages.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.app.robot.NeedsRestartRequest" title="viam.proto.app.robot.NeedsRestartRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NeedsRestartRequest</span></code></a></p></td>
 <td><p>Abstract base class for protocol messages.</p></td>
@@ -648,7 +676,7 @@ Do not edit manually!</p>
 <td><p>A User describes a single user that a set of Permissions applies to.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.app.robot.UserPermission" title="viam.proto.app.robot.UserPermission"><code class="xref py py-obj docutils literal notranslate"><span class="pre">UserPermission</span></code></a></p></td>
-<td><p>A UserPermission describes a User and the permissions granted to</p></td>
+<td><p>A UserPermission describes the Users a set of permissions is granted to.</p></td>
 </tr>
 </tbody>
 </table>
@@ -759,7 +787,7 @@ inheritance.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="viam.proto.app.robot.AgentInfo">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.app.robot.</span></span><span class="sig-name descname"><span class="pre">AgentInfo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">host</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">os</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ips</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">git_revision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">platform</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">platform_tags</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.app.robot.AgentInfo" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.app.robot.</span></span><span class="sig-name descname"><span class="pre">AgentInfo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">host</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">os</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ips</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">git_revision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">platform</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">platform_tags</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">module_versions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/app/v1/robot_pb2/index.html#viam.gen.app.v1.robot_pb2.Global___ModuleVersionInfo" title="viam.gen.app.v1.robot_pb2.Global___ModuleVersionInfo"><span class="pre">Global___ModuleVersionInfo</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">viam_server_uptime</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">google.protobuf.duration_pb2.Duration</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reconfigure_blocked</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.app.robot.AgentInfo" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">google.protobuf.message.Message</span></code></p>
 <p>Abstract base class for protocol messages.</p>
 <p>Protocol message classes are almost always generated by the protocol
@@ -793,6 +821,13 @@ shown below.</p>
 <dd><p>The platform the RDK is running on. For example linux/amd64</p>
 </dd></dl>
 
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.app.robot.AgentInfo.reconfigure_blocked">
+<span class="sig-name descname"><span class="pre">reconfigure_blocked</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#viam.proto.app.robot.AgentInfo.reconfigure_blocked" title="Link to this definition"></a></dt>
+<dd><p>true while a pending reconfigure is being held back by the maintenance sensor;
+false once that reconfigure is applied (or when nothing is pending)</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="viam.proto.app.robot.AgentInfo.ips">
 <span class="sig-name descname"><span class="pre">ips</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.internal.containers.RepeatedScalarFieldContainer</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#viam.proto.app.robot.AgentInfo.ips" title="Link to this definition"></a></dt>
@@ -803,6 +838,19 @@ shown below.</p>
 <dt class="sig sig-object py" id="viam.proto.app.robot.AgentInfo.platform_tags">
 <span class="sig-name descname"><span class="pre">platform_tags</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.internal.containers.RepeatedScalarFieldContainer</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#viam.proto.app.robot.AgentInfo.platform_tags" title="Link to this definition"></a></dt>
 <dd><p>Optional tags to further constrain which artifact is returned for modules.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.app.robot.AgentInfo.module_versions">
+<span class="sig-name descname"><span class="pre">module_versions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.internal.containers.RepeatedCompositeFieldContainer</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/app/v1/robot_pb2/index.html#viam.gen.app.v1.robot_pb2.Global___ModuleVersionInfo" title="viam.gen.app.v1.robot_pb2.Global___ModuleVersionInfo"><span class="pre">Global___ModuleVersionInfo</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#viam.proto.app.robot.AgentInfo.module_versions" title="Link to this definition"></a></dt>
+<dd><p>modules in the applied config (registry and local) with their running version and status</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.app.robot.AgentInfo.viam_server_uptime">
+<span class="sig-name descname"><span class="pre">viam_server_uptime</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.duration_pb2.Duration</span></span></span><a class="headerlink" href="#viam.proto.app.robot.AgentInfo.viam_server_uptime" title="Link to this definition"></a></dt>
+<dd><p>how long this viam-server process has been running, measured with a monotonic clock;
+app anchors it to the time the request is received</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1333,6 +1381,49 @@ be raised.</p>
 </dd></dl>
 
 <dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.app.robot.FollowPartRef">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.app.robot.</span></span><span class="sig-name descname"><span class="pre">FollowPartRef</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">address</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auth</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../../gen/app/v1/robot_pb2/index.html#viam.gen.app.v1.robot_pb2.Global___RemoteAuth" title="viam.gen.app.v1.robot_pb2.Global___RemoteAuth"><span class="pre">Global___RemoteAuth</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.app.robot.FollowPartRef" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">google.protobuf.message.Message</span></code></p>
+<p>Abstract base class for protocol messages.</p>
+<p>Protocol message classes are almost always generated by the protocol
+compiler.  These generated types subclass Message and implement the methods
+shown below.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.app.robot.FollowPartRef.address">
+<span class="sig-name descname"><span class="pre">address</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#viam.proto.app.robot.FollowPartRef.address" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.app.robot.FollowPartRef.auth">
+<span class="sig-name descname"><span class="pre">auth</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../../gen/app/v1/robot_pb2/index.html#viam.gen.app.v1.robot_pb2.Global___RemoteAuth" title="viam.gen.app.v1.robot_pb2.Global___RemoteAuth"><span class="pre">Global___RemoteAuth</span></a></span></span><a class="headerlink" href="#viam.proto.app.robot.FollowPartRef.auth" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.app.robot.FollowPartRef.HasField">
+<span class="sig-name descname"><span class="pre">HasField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_HasFieldArgType</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#viam.proto.app.robot.FollowPartRef.HasField" title="Link to this definition"></a></dt>
+<dd><p>Checks if a certain field is set for the message.</p>
+<p>For a oneof group, checks if any field inside is set. Note that if the
+field_name is not defined in the message descriptor, <code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code> will
+be raised.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>field_name</strong> (<em>str</em>) – The name of the field to check for presence.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether a value has been set for the named field.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – if the <cite>field_name</cite> is not a member of this message.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="viam.proto.app.robot.Frame">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.app.robot.</span></span><span class="sig-name descname"><span class="pre">Frame</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">translation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../../gen/app/v1/robot_pb2/index.html#viam.gen.app.v1.robot_pb2.Global___Translation" title="viam.gen.app.v1.robot_pb2.Global___Translation"><span class="pre">Global___Translation</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">orientation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../../gen/app/v1/robot_pb2/index.html#viam.gen.app.v1.robot_pb2.Global___Orientation" title="viam.gen.app.v1.robot_pb2.Global___Orientation"><span class="pre">Global___Orientation</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geometry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.Geometry" title="viam.gen.common.v1.common_pb2.Geometry"><span class="pre">common.v1.common_pb2.Geometry</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.app.robot.Frame" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">google.protobuf.message.Message</span></code></p>
@@ -1580,7 +1671,7 @@ shown below.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="viam.proto.app.robot.MaintenanceConfig">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.app.robot.</span></span><span class="sig-name descname"><span class="pre">MaintenanceConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">sensor_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.ResourceName" title="viam.gen.common.v1.common_pb2.ResourceName"><span class="pre">common.v1.common_pb2.ResourceName</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maintenance_allowed_key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.app.robot.MaintenanceConfig" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.app.robot.</span></span><span class="sig-name descname"><span class="pre">MaintenanceConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">sensor_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.ResourceName" title="viam.gen.common.v1.common_pb2.ResourceName"><span class="pre">common.v1.common_pb2.ResourceName</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maintenance_allowed_key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">follow_part</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../../gen/app/v1/robot_pb2/index.html#viam.gen.app.v1.robot_pb2.Global___FollowPartRef" title="viam.gen.app.v1.robot_pb2.Global___FollowPartRef"><span class="pre">Global___FollowPartRef</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.app.robot.MaintenanceConfig" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">google.protobuf.message.Message</span></code></p>
 <p>Abstract base class for protocol messages.</p>
 <p>Protocol message classes are almost always generated by the protocol
@@ -1594,6 +1685,11 @@ shown below.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="viam.proto.app.robot.MaintenanceConfig.sensor_name">
 <span class="sig-name descname"><span class="pre">sensor_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.ResourceName" title="viam.gen.common.v1.common_pb2.ResourceName"><span class="pre">common.v1.common_pb2.ResourceName</span></a></span></span><a class="headerlink" href="#viam.proto.app.robot.MaintenanceConfig.sensor_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.app.robot.MaintenanceConfig.follow_part">
+<span class="sig-name descname"><span class="pre">follow_part</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../../gen/app/v1/robot_pb2/index.html#viam.gen.app.v1.robot_pb2.Global___FollowPartRef" title="viam.gen.app.v1.robot_pb2.Global___FollowPartRef"><span class="pre">Global___FollowPartRef</span></a></span></span><a class="headerlink" href="#viam.proto.app.robot.MaintenanceConfig.follow_part" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -1702,6 +1798,88 @@ shown below.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="viam.proto.app.robot.ModuleConfig.HasField">
 <span class="sig-name descname"><span class="pre">HasField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_HasFieldArgType</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#viam.proto.app.robot.ModuleConfig.HasField" title="Link to this definition"></a></dt>
+<dd><p>Checks if a certain field is set for the message.</p>
+<p>For a oneof group, checks if any field inside is set. Note that if the
+field_name is not defined in the message descriptor, <code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code> will
+be raised.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>field_name</strong> (<em>str</em>) – The name of the field to check for presence.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether a value has been set for the named field.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – if the <cite>field_name</cite> is not a member of this message.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.app.robot.ModuleVersionInfo">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.app.robot.</span></span><span class="sig-name descname"><span class="pre">ModuleVersionInfo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">module_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">module_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">running_version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">running_for</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">google.protobuf.duration_pb2.Duration</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">robot.v1.robot_pb2.ModuleStatus.State.ValueType</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">consecutive_failures</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ready_count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.app.robot.ModuleVersionInfo" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">google.protobuf.message.Message</span></code></p>
+<p>Abstract base class for protocol messages.</p>
+<p>Protocol message classes are almost always generated by the protocol
+compiler.  These generated types subclass Message and implement the methods
+shown below.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.app.robot.ModuleVersionInfo.module_id">
+<span class="sig-name descname"><span class="pre">module_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#viam.proto.app.robot.ModuleVersionInfo.module_id" title="Link to this definition"></a></dt>
+<dd><p>realsense” (empty for local modules)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>registry module ID, e.g. “viam</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.app.robot.ModuleVersionInfo.module_name">
+<span class="sig-name descname"><span class="pre">module_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#viam.proto.app.robot.ModuleVersionInfo.module_name" title="Link to this definition"></a></dt>
+<dd><p>module name from the machine config; unique within the part</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.app.robot.ModuleVersionInfo.running_version">
+<span class="sig-name descname"><span class="pre">running_version</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#viam.proto.app.robot.ModuleVersionInfo.running_version" title="Link to this definition"></a></dt>
+<dd><p>version currently running (“local” for local modules; empty if not running or unknown)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.app.robot.ModuleVersionInfo.state">
+<span class="sig-name descname"><span class="pre">state</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">robot.v1.robot_pb2.ModuleStatus.State.ValueType</span></span><a class="headerlink" href="#viam.proto.app.robot.ModuleVersionInfo.state" title="Link to this definition"></a></dt>
+<dd><p>current lifecycle state of the module process</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.app.robot.ModuleVersionInfo.consecutive_failures">
+<span class="sig-name descname"><span class="pre">consecutive_failures</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#viam.proto.app.robot.ModuleVersionInfo.consecutive_failures" title="Link to this definition"></a></dt>
+<dd><p>failures since the module was last ready</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.app.robot.ModuleVersionInfo.ready_count">
+<span class="sig-name descname"><span class="pre">ready_count</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#viam.proto.app.robot.ModuleVersionInfo.ready_count" title="Link to this definition"></a></dt>
+<dd><p>times the module has become ready since viam-server started, including the first start;
+only goes up, and resets when viam-server restarts</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.app.robot.ModuleVersionInfo.running_for">
+<span class="sig-name descname"><span class="pre">running_for</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.duration_pb2.Duration</span></span></span><a class="headerlink" href="#viam.proto.app.robot.ModuleVersionInfo.running_for" title="Link to this definition"></a></dt>
+<dd><p>how long the running version has been ready, measured with a monotonic clock; app anchors it
+to the time the request is received (unset if not running)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.app.robot.ModuleVersionInfo.HasField">
+<span class="sig-name descname"><span class="pre">HasField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_HasFieldArgType</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#viam.proto.app.robot.ModuleVersionInfo.HasField" title="Link to this definition"></a></dt>
 <dd><p>Checks if a certain field is set for the message.</p>
 <p>For a oneof group, checks if any field inside is set. Note that if the
 field_name is not defined in the message descriptor, <code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code> will
@@ -2876,21 +3054,31 @@ type is “app-user-id”, and empty if type is “default”.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="viam.proto.app.robot.UserPermission">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.app.robot.</span></span><span class="sig-name descname"><span class="pre">UserPermission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">user</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../../gen/app/v1/robot_pb2/index.html#viam.gen.app.v1.robot_pb2.Global___User" title="viam.gen.app.v1.robot_pb2.Global___User"><span class="pre">Global___User</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">permissions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/app/v1/robot_pb2/index.html#viam.gen.app.v1.robot_pb2.Global___Permission" title="viam.gen.app.v1.robot_pb2.Global___Permission"><span class="pre">Global___Permission</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.app.robot.UserPermission" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.app.robot.</span></span><span class="sig-name descname"><span class="pre">UserPermission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">users</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/app/v1/robot_pb2/index.html#viam.gen.app.v1.robot_pb2.Global___User" title="viam.gen.app.v1.robot_pb2.Global___User"><span class="pre">Global___User</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">permissions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/app/v1/robot_pb2/index.html#viam.gen.app.v1.robot_pb2.Global___Permission" title="viam.gen.app.v1.robot_pb2.Global___Permission"><span class="pre">Global___Permission</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../../gen/app/v1/robot_pb2/index.html#viam.gen.app.v1.robot_pb2.Global___User" title="viam.gen.app.v1.robot_pb2.Global___User"><span class="pre">Global___User</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.app.robot.UserPermission" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">google.protobuf.message.Message</span></code></p>
-<p>A UserPermission describes a User and the permissions granted to
-that user.</p>
+<p>A UserPermission describes the Users a set of permissions is granted to.</p>
 <dl class="py method">
-<dt class="sig sig-object py" id="viam.proto.app.robot.UserPermission.user">
-<span class="sig-name descname"><span class="pre">user</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../../gen/app/v1/robot_pb2/index.html#viam.gen.app.v1.robot_pb2.Global___User" title="viam.gen.app.v1.robot_pb2.Global___User"><span class="pre">Global___User</span></a></span></span><a class="headerlink" href="#viam.proto.app.robot.UserPermission.user" title="Link to this definition"></a></dt>
-<dd><p>user is the User this UserPermission applies to. A User can only be
-listed in a single UserPermission for a set of UserPermissions.</p>
+<dt class="sig sig-object py" id="viam.proto.app.robot.UserPermission.users">
+<span class="sig-name descname"><span class="pre">users</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.internal.containers.RepeatedCompositeFieldContainer</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/app/v1/robot_pb2/index.html#viam.gen.app.v1.robot_pb2.Global___User" title="viam.gen.app.v1.robot_pb2.Global___User"><span class="pre">Global___User</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#viam.proto.app.robot.UserPermission.users" title="Link to this definition"></a></dt>
+<dd><p>users are the Users these permissions apply to. A User can be listed in
+only one UserPermission for a set of UserPermissions, counting both users
+and user.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="viam.proto.app.robot.UserPermission.permissions">
 <span class="sig-name descname"><span class="pre">permissions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.internal.containers.RepeatedCompositeFieldContainer</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/app/v1/robot_pb2/index.html#viam.gen.app.v1.robot_pb2.Global___Permission" title="viam.gen.app.v1.robot_pb2.Global___Permission"><span class="pre">Global___Permission</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#viam.proto.app.robot.UserPermission.permissions" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>permissions are the methods these Users may invoke, by resource. A User
+named here with no permissions may invoke nothing.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.app.robot.UserPermission.user">
+<span class="sig-name descname"><span class="pre">user</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../../gen/app/v1/robot_pb2/index.html#viam.gen.app.v1.robot_pb2.Global___User" title="viam.gen.app.v1.robot_pb2.Global___User"><span class="pre">Global___User</span></a></span></span><a class="headerlink" href="#viam.proto.app.robot.UserPermission.user" title="Link to this definition"></a></dt>
+<dd><p>user is a single User these permissions apply to. Superseded by users:
+prefer users in new writers, and expect readers to ignore user when users
+is set.</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="viam.proto.app.robot.UserPermission.HasField">

@@ -82,6 +82,8 @@
 <li class="toctree-l8"><a class="reference internal" href="#viam.components.power_sensor.client.PowerSensorClient.get_current"><code class="docutils literal notranslate"><span class="pre">PowerSensorClient.get_current()</span></code></a></li>
 <li class="toctree-l8"><a class="reference internal" href="#viam.components.power_sensor.client.PowerSensorClient.get_power"><code class="docutils literal notranslate"><span class="pre">PowerSensorClient.get_power()</span></code></a></li>
 <li class="toctree-l8"><a class="reference internal" href="#viam.components.power_sensor.client.PowerSensorClient.get_readings"><code class="docutils literal notranslate"><span class="pre">PowerSensorClient.get_readings()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.components.power_sensor.client.PowerSensorClient.get_battery_percent"><code class="docutils literal notranslate"><span class="pre">PowerSensorClient.get_battery_percent()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.components.power_sensor.client.PowerSensorClient.get_properties"><code class="docutils literal notranslate"><span class="pre">PowerSensorClient.get_properties()</span></code></a></li>
 <li class="toctree-l8"><a class="reference internal" href="#viam.components.power_sensor.client.PowerSensorClient.do_command"><code class="docutils literal notranslate"><span class="pre">PowerSensorClient.do_command()</span></code></a></li>
 <li class="toctree-l8"><a class="reference internal" href="#viam.components.power_sensor.client.PowerSensorClient.get_status"><code class="docutils literal notranslate"><span class="pre">PowerSensorClient.get_status()</span></code></a></li>
 <li class="toctree-l8"><a class="reference internal" href="#viam.components.power_sensor.client.PowerSensorClient.from_robot"><code class="docutils literal notranslate"><span class="pre">PowerSensorClient.from_robot()</span></code></a></li>
@@ -267,6 +269,50 @@ amperes (float), is_ac (bool), and power in watts (float).</p>
 </dd>
 </dl>
 <p>For more information, see <a class="reference external" href="https://docs.viam.com/reference/apis/components/power-sensor/#getreadings">Power Sensor component</a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.components.power_sensor.client.PowerSensorClient.get_battery_percent">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_battery_percent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">bool</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../../_modules/viam/components/power_sensor/client.html#PowerSensorClient.get_battery_percent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.components.power_sensor.client.PowerSensorClient.get_battery_percent" title="Link to this definition"></a></dt>
+<dd><p>Return the remaining battery charge, from 0 to 100, and whether the battery is charging.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">my_power_sensor</span> <span class="o">=</span> <span class="n">PowerSensor</span><span class="o">.</span><span class="n">from_robot</span><span class="p">(</span><span class="n">robot</span><span class="o">=</span><span class="n">machine</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;my_power_sensor&#39;</span><span class="p">)</span>
+
+<span class="c1"># Get the remaining battery charge from the power sensor</span>
+<span class="n">percent</span><span class="p">,</span> <span class="n">is_charging</span> <span class="o">=</span> <span class="k">await</span> <span class="n">my_power_sensor</span><span class="o">.</span><span class="n">get_battery_percent</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;The battery charge remaining is&quot;</span><span class="p">,</span> <span class="n">percent</span><span class="p">,</span> <span class="s2">&quot;%&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A float representing the remaining battery charge, from 0 to 100. A bool indicating whether the battery
+is charging; only meaningful when <code class="docutils literal notranslate"><span class="pre">get_properties</span></code> reports <code class="docutils literal notranslate"><span class="pre">is_charging_supported</span></code>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tuple[float, bool]</p>
+</dd>
+</dl>
+<p>For more information, see <a class="reference external" href="https://docs.viam.com/reference/apis/components/power-sensor/#getbatterypercent">Power Sensor component</a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.components.power_sensor.client.PowerSensorClient.get_properties">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_properties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../power_sensor/index.html#viam.components.power_sensor.power_sensor.PowerSensor.Properties" title="viam.components.power_sensor.power_sensor.PowerSensor.Properties"><span class="pre">viam.components.power_sensor.power_sensor.PowerSensor.Properties</span></a></span></span><a class="reference internal" href="../../../../../_modules/viam/components/power_sensor/client.html#PowerSensorClient.get_properties"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.components.power_sensor.client.PowerSensorClient.get_properties" title="Link to this definition"></a></dt>
+<dd><p>Return a dictionary of the optional methods this power sensor supports.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">my_power_sensor</span> <span class="o">=</span> <span class="n">PowerSensor</span><span class="o">.</span><span class="n">from_robot</span><span class="p">(</span><span class="n">robot</span><span class="o">=</span><span class="n">machine</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;my_power_sensor&#39;</span><span class="p">)</span>
+
+<span class="c1"># Get whether the power sensor supports GetBatteryPercent.</span>
+<span class="n">properties</span> <span class="o">=</span> <span class="k">await</span> <span class="n">my_power_sensor</span><span class="o">.</span><span class="n">get_properties</span><span class="p">()</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Map of optional properties to supported status.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../index.html#viam.components.power_sensor.PowerSensor.Properties" title="viam.components.power_sensor.PowerSensor.Properties">PowerSensor.Properties</a></p>
+</dd>
+</dl>
+<p>For more information, see <a class="reference external" href="https://docs.viam.com/reference/apis/components/power-sensor/#getproperties">Power Sensor component</a>.</p>
 </dd></dl>
 
 <dl class="py method">

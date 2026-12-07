@@ -116,6 +116,50 @@ Module Contents
 
 
 
+   .. py:method:: get_battery_percent(*, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs) -> Tuple[float, bool]
+      :async:
+
+
+      Return the remaining battery charge, from 0 to 100, and whether the battery is charging.
+
+      ::
+
+          my_power_sensor = PowerSensor.from_robot(robot=machine, name='my_power_sensor')
+
+          # Get the remaining battery charge from the power sensor
+          percent, is_charging = await my_power_sensor.get_battery_percent()
+          print("The battery charge remaining is", percent, "%")
+
+      :returns: A float representing the remaining battery charge, from 0 to 100. A bool indicating whether the battery
+                is charging; only meaningful when ``get_properties`` reports ``is_charging_supported``.
+      :rtype: Tuple[float, bool]
+
+      For more information, see `Power Sensor component
+      <https://docs.viam.com/reference/apis/components/power-sensor/#getbatterypercent>`_.
+
+
+
+   .. py:method:: get_properties(*, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs) -> viam.components.power_sensor.power_sensor.PowerSensor.Properties
+      :async:
+
+
+      Return a dictionary of the optional methods this power sensor supports.
+
+      ::
+
+          my_power_sensor = PowerSensor.from_robot(robot=machine, name='my_power_sensor')
+
+          # Get whether the power sensor supports GetBatteryPercent.
+          properties = await my_power_sensor.get_properties()
+
+      :returns: Map of optional properties to supported status.
+      :rtype: PowerSensor.Properties
+
+      For more information, see `Power Sensor component
+      <https://docs.viam.com/reference/apis/components/power-sensor/#getproperties>`_.
+
+
+
    .. py:method:: do_command(command: Mapping[str, viam.utils.ValueTypes], *, timeout: Optional[float] = None, **kwargs) -> Mapping[str, viam.utils.ValueTypes]
       :async:
 

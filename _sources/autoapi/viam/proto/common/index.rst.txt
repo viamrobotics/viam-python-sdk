@@ -19,6 +19,7 @@ Classes
    viam.proto.common.AudioInfo
    viam.proto.common.AxisAngles
    viam.proto.common.Capsule
+   viam.proto.common.Cylinder
    viam.proto.common.DoCommandRequest
    viam.proto.common.DoCommandResponse
    viam.proto.common.EulerAngles
@@ -150,6 +151,25 @@ Package Contents
 
    .. py:attribute:: length_mm
       :type:  float
+
+
+.. py:class:: Cylinder(*, radius_mm: float = ..., length_mm: float = ...)
+
+   Bases: :py:obj:`google.protobuf.message.Message`
+
+
+   Cylinder is a solid right circular cylinder, flat end caps included, whose axis is the local Z
+   axis of the geometry's center pose.
+
+
+   .. py:attribute:: radius_mm
+      :type:  float
+
+
+   .. py:attribute:: length_mm
+      :type:  float
+
+      Full end-to-end length along the cylinder's axis.
 
 
 .. py:class:: DoCommandRequest(*, name: str = ..., command: google.protobuf.struct_pb2.Struct | None = ...)
@@ -293,7 +313,7 @@ Package Contents
 
 
 
-.. py:class:: Geometry(*, center: Global___Pose | None = ..., sphere: Global___Sphere | None = ..., box: Global___RectangularPrism | None = ..., capsule: Global___Capsule | None = ..., mesh: Global___Mesh | None = ..., pointcloud: Global___PointCloud | None = ..., label: str = ...)
+.. py:class:: Geometry(*, center: Global___Pose | None = ..., sphere: Global___Sphere | None = ..., box: Global___RectangularPrism | None = ..., capsule: Global___Capsule | None = ..., mesh: Global___Mesh | None = ..., pointcloud: Global___PointCloud | None = ..., cylinder: Global___Cylinder | None = ..., label: str = ...)
 
    Bases: :py:obj:`google.protobuf.message.Message`
 
@@ -326,6 +346,9 @@ Package Contents
 
 
    .. py:method:: pointcloud() -> Global___PointCloud
+
+
+   .. py:method:: cylinder() -> Global___Cylinder
 
 
    .. py:method:: HasField(field_name: _HasFieldArgType) -> bool

@@ -265,7 +265,7 @@ Module Contents
    AnswerRequestHeartbeatStage is sent periodically to verify liveness of answerer.
 
 
-.. py:class:: AnswerRequestInitStage(*, sdp: str = ..., optional_config: Global___WebRTCConfig | None = ..., deadline: google.protobuf.timestamp_pb2.Timestamp | None = ..., caller_auth_entity: str = ..., caller_auth_metadata: collections.abc.Mapping[str, str] | None = ...)
+.. py:class:: AnswerRequestInitStage(*, sdp: str = ..., optional_config: Global___WebRTCConfig | None = ..., deadline: google.protobuf.timestamp_pb2.Timestamp | None = ..., caller_auth_entity: str = ..., caller_auth_metadata: collections.abc.Mapping[str, str] | None = ..., must_auth_caller: bool = ...)
 
    Bases: :py:obj:`google.protobuf.message.Message`
 
@@ -306,6 +306,14 @@ Module Contents
       from the caller's auth token by the signaling server. Only the caller's identity is
       forwarded to the answerer, not its bearer token. Empty when the caller was
       unauthenticated.
+
+
+   .. py:attribute:: must_auth_caller
+      :type:  bool
+
+      a warning from the signaling server that the signaling server
+      could not auth the caller. if this flag is true, the answerer
+      must auth the caller itself
 
 
    .. py:method:: optional_config() -> Global___WebRTCConfig
@@ -486,7 +494,7 @@ Module Contents
 
 
 
-.. py:class:: AnswerResponseInitStage(*, sdp: str = ...)
+.. py:class:: AnswerResponseInitStage(*, sdp: str = ..., can_auth_callers: bool = ...)
 
    Bases: :py:obj:`google.protobuf.message.Message`
 
@@ -497,6 +505,13 @@ Module Contents
 
    .. py:attribute:: sdp
       :type:  str
+
+
+   .. py:attribute:: can_auth_callers
+      :type:  bool
+
+      can_auth_callers tells the signaling server that this answerer can authenticate
+      callers itself, so it may receive callers the signaling server could not authenticate.
 
 
 .. py:class:: AnswerResponseUpdateStage(*, candidate: Global___ICECandidate | None = ...)
@@ -601,7 +616,7 @@ Module Contents
 
 
 
-.. py:class:: CallResponseInitStage(*, sdp: str = ...)
+.. py:class:: CallResponseInitStage(*, sdp: str = ..., must_auth_against_answerer: bool = ...)
 
    Bases: :py:obj:`google.protobuf.message.Message`
 
@@ -612,6 +627,13 @@ Module Contents
 
    .. py:attribute:: sdp
       :type:  str
+
+
+   .. py:attribute:: must_auth_against_answerer
+      :type:  bool
+
+      must_auth_against_answerer tells the caller that the signaling server could not
+      authenticate it, so it must authenticate with the answerer over the PeerConnection.
 
 
 .. py:class:: CallResponseUpdateStage(*, candidate: Global___ICECandidate | None = ...)

@@ -49,6 +49,11 @@ Package Contents
       The API of the Resource
 
 
+   .. py:type:: Properties
+      :canonical: GetPropertiesResponse
+
+
+
    .. py:method:: get_voltage(*, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs) -> Tuple[float, bool]
       :abstractmethod:
 
@@ -139,6 +144,54 @@ Package Contents
       :rtype: Mapping[str, Any]
 
       For more information, see `Power Sensor component <https://docs.viam.com/reference/apis/components/power-sensor/#getreadings>`_.
+
+
+
+   .. py:method:: get_battery_percent(*, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs) -> Tuple[float, bool]
+      :abstractmethod:
+
+      :async:
+
+
+      Return the remaining battery charge, from 0 to 100, and whether the battery is charging.
+
+      ::
+
+          my_power_sensor = PowerSensor.from_robot(robot=machine, name='my_power_sensor')
+
+          # Get the remaining battery charge from the power sensor
+          percent, is_charging = await my_power_sensor.get_battery_percent()
+          print("The battery charge remaining is", percent, "%")
+
+      :returns: A float representing the remaining battery charge, from 0 to 100. A bool indicating whether the battery
+                is charging; only meaningful when ``get_properties`` reports ``is_charging_supported``.
+      :rtype: Tuple[float, bool]
+
+      For more information, see `Power Sensor component
+      <https://docs.viam.com/reference/apis/components/power-sensor/#getbatterypercent>`_.
+
+
+
+   .. py:method:: get_properties(*, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs) -> Properties
+      :abstractmethod:
+
+      :async:
+
+
+      Return a dictionary of the optional methods this power sensor supports.
+
+      ::
+
+          my_power_sensor = PowerSensor.from_robot(robot=machine, name='my_power_sensor')
+
+          # Get whether the power sensor supports GetBatteryPercent.
+          properties = await my_power_sensor.get_properties()
+
+      :returns: Map of optional properties to supported status.
+      :rtype: PowerSensor.Properties
+
+      For more information, see `Power Sensor component
+      <https://docs.viam.com/reference/apis/components/power-sensor/#getproperties>`_.
 
 
 
