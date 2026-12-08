@@ -1,0 +1,510 @@
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
+
+import pytest
+from grpclib.testing import ChannelFor
+
+from viam.components.arm import Arm
+from viam.components.camera import Camera
+from viam.components.camera.client import CameraClient
+from viam.components.camera.service import CameraRPCService
+from viam.components.gripper import Gripper
+from viam.components.motor import Motor
+from viam.components.motor.client import MotorClient
+from viam.components.movement_sensor import MovementSensor
+from viam.components.movement_sensor.client import MovementSensorClient
+from viam.components.movement_sensor.service import MovementSensorRPCService
+from viam.components.sensor import Sensor
+from viam.components.sensor.client import SensorClient
+from viam.components.sensor.service import SensorRPCService
+from viam.errors import DuplicateResourceError, ResourceNotFoundError, ValidationError
+from viam.media.video import NamedImage
+from viam.module import Module
+from viam.proto.app.robot import ComponentConfig
+from viam.proto.common import GeoPoint, Orientation, ResourceName, ResponseMetadata, Vector3
+from viam.proto.module import AddResourceRequest, ReadyRequest, ReconfigureResourceRequest, RemoveResourceRequest
+from viam.resource import MultiAPIResource, apis_of, as_type, compose, named_from_provider
+from viam.resource.easy_resource import EasyResource
+from viam.resource.manager import ResourceManager
+from viam.resource.multi_api import colliding_methods
+from viam.resource.registry import Registry, ResourceCreatorRegistration
+from viam.resource.types import Model, ModelFamily
+from viam.robot.client import RobotClient
+from viam.robot.service import RobotService
+from viam.utils import SensorReading
+
+CAM_SENSOR_MODEL = Model(ModelFamily("acme", "demo"), "camsensor")
+CAM_IMU_MODEL = Model(ModelFamily("acme", "demo"), "camimu")
+
+CAMERA_PROPERTIES = Camera.Properties(supports_pcd=True, mime_types=["image/jpeg"])
+IMU_PROPERTIES = MovementSensor.Properties(
+    linear_velocity_supported=False,
+    angular_velocity_supported=True,
+    orientation_supported=False,
+    position_supported=False,
+    compass_heading_supported=False,
+    linear_acceleration_supported=True,
+)
+
+
+class CamSensor(Sensor, Camera):
+    """One class serving two APIs that share no conflicting methods."""
+
+    def __init__(self, name: str):
+        super().__init__(name)
+        self.closed = 0
+        self.stopped = 0
+
+    async def get_readings(
+        self, *, extra: Optional[Mapping[str, Any]] = None, timeout: Optional[float] = None, **kwargs
+    ) -> Mapping[str, SensorReading]:
+        return {"temperature": 21.5}
+
+    async def get_images(
+        self,
+        *,
+        filter_source_names: Optional[Sequence[str]] = None,
+        extra: Optional[Dict[str, Any]] = None,
+        timeout: Optional[float] = None,
+        **kwargs,
+    ) -> Tuple[Sequence[NamedImage], ResponseMetadata]:
+        return [], ResponseMetadata()
+
+    async def get_point_cloud(
+        self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs
+    ) -> Tuple[bytes, str]:
+        return b"", "pointcloud/pcd"
+
+    async def get_properties(self, *, timeout: Optional[float] = None, **kwargs) -> Camera.Properties:
+        return CAMERA_PROPERTIES
+
+    def stop(self):
+        self.stopped += 1
+
+    async def close(self):
+        self.closed += 1
+
+
+class Device:
+    """The shared state behind a camera and a movement sensor, which both define get_properties."""
+
+    def __init__(self, name: str):
+        self.name = name
+        self.closed = 0
+
+    async def close(self):
+        self.closed += 1
+
+
+class CameraSide(Camera):
+    def __init__(self, device: Device):
+        super().__init__(device.name)
+        self.device = device
+
+    async def get_images(
+        self,
+        *,
+        filter_source_names: Optional[Sequence[str]] = None,
+        extra: Optional[Dict[str, Any]] = None,
+        timeout: Optional[float] = None,
+        **kwargs,
+    ) -> Tuple[Sequence[NamedImage], ResponseMetadata]:
+        return [], ResponseMetadata()
+
+    async def get_point_cloud(
+        self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs
+    ) -> Tuple[bytes, str]:
+        return b"", "pointcloud/pcd"
+
+    async def get_properties(self, *, timeout: Optional[float] = None, **kwargs) -> Camera.Properties:
+        return CAMERA_PROPERTIES
+
+    async def close(self):
+        await self.device.close()
+
+
+class MovementSensorSide(MovementSensor):
+    def __init__(self, device: Device):
+        super().__init__(device.name)
+        self.device = device
+
+    async def get_position(
+        self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs
+    ) -> Tuple[GeoPoint, float]:
+        return GeoPoint(), 0
+
+    async def get_linear_velocity(self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs) -> Vector3:
+        return Vector3()
+
+    async def get_angular_velocity(self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs) -> Vector3:
+        return Vector3()
+
+    async def get_linear_acceleration(
+        self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs
+    ) -> Vector3:
+        return Vector3()
+
+    async def get_compass_heading(self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs) -> float:
+        return 0
+
+    async def get_orientation(self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs) -> Orientation:
+        return Orientation()
+
+    async def get_properties(
+        self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs
+    ) -> MovementSensor.Properties:
+        return IMU_PROPERTIES
+
+    async def get_accuracy(
+        self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs
+    ) -> MovementSensor.Accuracy:
+        return MovementSensor.Accuracy()
+
+    async def close(self):
+        await self.device.close()
+
+
+def new_cam_sensor(config: ComponentConfig, dependencies: Mapping[ResourceName, Any]) -> CamSensor:
+    return CamSensor(config.name)
+
+
+def new_cam_imu(config: ComponentConfig, dependencies: Mapping[ResourceName, Any]) -> MultiAPIResource:
+    device = Device(config.name)
+    return compose({Camera: CameraSide(device), MovementSensor: MovementSensorSide(device)})
+
+
+def config(name: str, model: Model, api: str) -> ComponentConfig:
+    return ComponentConfig(name=name, model=str(model), api=api)
+
+
+@pytest.fixture
+def registry(monkeypatch):
+    "let a test register models without leaking them into other tests"
+    monkeypatch.setattr(Registry, "_RESOURCES", dict(Registry._RESOURCES))
+    monkeypatch.setattr(Registry, "_MULTI_API_MODELS", dict(Registry._MULTI_API_MODELS))
+
+
+@pytest.fixture
+async def module(registry):
+    Registry.register_multi_api([Sensor.API, Camera.API], CAM_SENSOR_MODEL, ResourceCreatorRegistration(new_cam_sensor))
+    Registry.register_multi_api([Camera.API, MovementSensor.API], CAM_IMU_MODEL, ResourceCreatorRegistration(new_cam_imu))
+    module = Module("some_fake_address")
+    yield module
+    await module.stop()
+
+
+class TestRegistry:
+    def test_registers_under_every_api(self, registry):
+        registration = ResourceCreatorRegistration(new_cam_sensor)
+        Registry.register_multi_api([Sensor.API, Camera.API], CAM_SENSOR_MODEL, registration)
+
+        assert Registry.lookup_resource_creator(Sensor.API, CAM_SENSOR_MODEL) is new_cam_sensor
+        assert Registry.lookup_resource_creator(Camera.API, CAM_SENSOR_MODEL) is new_cam_sensor
+        assert Registry.apis_for_model(CAM_SENSOR_MODEL) == [Camera.API, Sensor.API]
+
+    def test_single_api_is_an_ordinary_registration(self, registry):
+        Registry.register_multi_api([Sensor.API, Sensor.API], CAM_SENSOR_MODEL, ResourceCreatorRegistration(new_cam_sensor))
+
+        assert Registry.lookup_resource_creator(Sensor.API, CAM_SENSOR_MODEL) is new_cam_sensor
+        assert Registry.apis_for_model(CAM_SENSOR_MODEL) == []
+
+    def test_requires_an_api(self, registry):
+        with pytest.raises(ValueError):
+            Registry.register_multi_api([], CAM_SENSOR_MODEL, ResourceCreatorRegistration(new_cam_sensor))
+
+    def test_rejects_two_kinematic_apis(self, registry):
+        with pytest.raises(ValueError, match="kinematic"):
+            Registry.register_multi_api([Arm.API, Gripper.API], CAM_SENSOR_MODEL, ResourceCreatorRegistration(new_cam_sensor))
+        assert Registry.apis_for_model(CAM_SENSOR_MODEL) == []
+
+    def test_duplicate_registers_nothing(self, registry):
+        Registry.register_resource_creator(Camera.API, CAM_SENSOR_MODEL, ResourceCreatorRegistration(new_cam_sensor))
+        with pytest.raises(DuplicateResourceError):
+            Registry.register_multi_api([Sensor.API, Camera.API], CAM_SENSOR_MODEL, ResourceCreatorRegistration(new_cam_sensor))
+
+        assert f"{Sensor.API}/{CAM_SENSOR_MODEL}" not in Registry.REGISTERED_RESOURCE_CREATORS()
+        assert Registry.apis_for_model(CAM_SENSOR_MODEL) == []
+
+
+class TestCollidingMethods:
+    def test_no_collision(self):
+        assert colliding_methods([Sensor, Camera]) == {}
+        # get_readings is the same call on both
+        assert colliding_methods([Sensor, MovementSensor]) == {}
+
+    def test_collision(self):
+        assert colliding_methods([Camera, MovementSensor]) == {"get_properties": [Camera, MovementSensor]}
+        assert set(colliding_methods([Motor, MovementSensor]).keys()) == {"get_position", "get_properties"}
+
+
+class TestCompose:
+    def test_compose(self):
+        device = Device("combo")
+        camera, imu = CameraSide(device), MovementSensorSide(device)
+        resource = compose({Camera: camera, MovementSensor.API: imu})
+
+        assert resource.name == "combo"
+        assert resource.apis == [Camera.API, MovementSensor.API]
+        assert resource.resource_for_api(Camera.API) is camera
+        assert resource.resource_for_api(MovementSensor.API) is imu
+        assert resource.resource_for_api(Sensor.API) is None
+
+    def test_rejects_bad_input(self):
+        device = Device("combo")
+        with pytest.raises(ValueError):
+            compose({})
+        with pytest.raises(TypeError):
+            compose({Camera: MovementSensorSide(device)})
+        with pytest.raises(ValueError, match="different names"):
+            compose({Camera: CameraSide(device), MovementSensor: MovementSensorSide(Device("other"))})
+        with pytest.raises(ValueError, match="more than one"):
+            compose({Camera: CameraSide(device), Camera.API: CameraSide(device)})
+
+    async def test_close_closes_each_object_once(self):
+        cam_sensor = CamSensor("combo")
+        resource = MultiAPIResource("combo", {Sensor.API: cam_sensor, Camera.API: cam_sensor})
+        assert resource.subresources == [cam_sensor]
+        await resource.close()
+        assert cam_sensor.closed == 1
+
+
+class TestHelpers:
+    def test_apis_of(self):
+        assert apis_of(CamSensor("combo")) == [Camera.API, Sensor.API]
+        assert apis_of(CameraSide(Device("cam"))) == [Camera.API]
+        device = Device("combo")
+        assert apis_of(compose({Camera: CameraSide(device), MovementSensor: MovementSensorSide(device)})) == [
+            Camera.API,
+            MovementSensor.API,
+        ]
+
+    def test_as_type(self):
+        cam_sensor = CamSensor("combo")
+        assert as_type(cam_sensor, Camera) is cam_sensor
+        assert as_type(cam_sensor, Sensor) is cam_sensor
+        with pytest.raises(TypeError):
+            as_type(cam_sensor, Motor)
+
+        device = Device("combo")
+        camera, imu = CameraSide(device), MovementSensorSide(device)
+        resource = compose({Camera: camera, MovementSensor: imu})
+        assert as_type(resource, Camera) is camera
+        assert as_type(resource, MovementSensor) is imu
+        with pytest.raises(TypeError):
+            as_type(resource, Sensor)
+
+    def test_named_from_dependencies(self):
+        cam_sensor = CamSensor("combo")
+        other = CameraSide(Device("cam"))
+        dependencies = {
+            Sensor.get_resource_name("combo"): cam_sensor,
+            Camera.get_resource_name("combo"): cam_sensor,
+            Camera.get_resource_name("cam"): other,
+        }
+
+        assert named_from_provider(dependencies, "cam") is other
+        combo = named_from_provider(dependencies, "combo")
+        assert isinstance(combo, MultiAPIResource)
+        assert apis_of(combo) == [Camera.API, Sensor.API]
+        assert as_type(combo, Sensor) is cam_sensor
+        with pytest.raises(ResourceNotFoundError):
+            named_from_provider(dependencies, "missing")
+
+    async def test_named_from_robot(self):
+        service = RobotService(ResourceManager([CamSensor("combo"), CameraSide(Device("cam"))]))
+        async with ChannelFor([service, SensorRPCService(service.manager), CameraRPCService(service.manager)]) as channel:
+            async with await RobotClient.with_channel(channel, RobotClient.Options()) as machine:
+                cam = named_from_provider(machine, "cam")
+                assert isinstance(cam, CameraClient)
+                assert apis_of(cam) == [Camera.API]
+
+                combo = named_from_provider(machine, "combo")
+                assert isinstance(combo, MultiAPIResource)
+                assert apis_of(combo) == [Camera.API, Sensor.API]
+
+                sensor = as_type(combo, Sensor)
+                assert isinstance(sensor, SensorClient)
+                assert await sensor.get_readings() == {"temperature": 21.5}
+                camera = as_type(combo, Camera)
+                assert isinstance(camera, CameraClient)
+                assert (await camera.get_properties()).supports_pcd is True
+
+                # the per-API getters return the same clients
+                assert Sensor.from_robot(machine, "combo") is sensor
+                assert Camera.from_robot(machine, "combo") is camera
+
+                # an API the name is not served under still gives a client; the failure comes from calling it
+                motor = as_type(combo, Motor)
+                assert isinstance(motor, MotorClient)
+                assert motor.name == "combo"
+                motor = as_type(cam, Motor)
+                assert isinstance(motor, MotorClient)
+
+                with pytest.raises(ResourceNotFoundError):
+                    named_from_provider(machine, "missing")
+
+
+class TestResourceManager:
+    def test_registers_each_api(self):
+        device = Device("combo")
+        camera, imu = CameraSide(device), MovementSensorSide(device)
+        manager = ResourceManager()
+        resource = compose({Camera: camera, MovementSensor: imu})
+        manager.register(resource)  # type: ignore
+
+        assert manager.get_resource(Camera, Camera.get_resource_name("combo")) is camera
+        assert manager.get_resource(MovementSensor, MovementSensor.get_resource_name("combo")) is imu
+        assert manager.owner_of(Camera.get_resource_name("combo")) is resource
+        assert manager.owner_of(MovementSensor.get_resource_name("combo")) is resource
+
+    def test_rejects_object_that_does_not_implement_its_api(self):
+        device = Device("combo")
+        manager = ResourceManager()
+        with pytest.raises(TypeError):
+            manager.register(MultiAPIResource("combo", {Camera.API: MovementSensorSide(device)}))  # type: ignore
+        assert manager.resources == {}
+
+    async def test_remove_removes_every_name_and_closes_once(self):
+        cam_sensor = CamSensor("combo")
+        manager = ResourceManager([cam_sensor])
+        assert set(manager.resources.keys()) == {Sensor.get_resource_name("combo"), Camera.get_resource_name("combo")}
+
+        await manager.remove_resource(Camera.get_resource_name("combo"))
+        assert manager.resources == {}
+        assert cam_sensor.closed == 1
+
+        # the name is free again
+        manager.register(CamSensor("combo"))
+
+    async def test_close_closes_once(self):
+        cam_sensor = CamSensor("combo")
+        manager = ResourceManager([cam_sensor, CameraSide(Device("cam"))])
+        await manager.close()
+        assert manager.resources == {}
+        assert cam_sensor.closed == 1
+
+
+class TestModule:
+    async def test_add_resource_serves_every_api(self, module: Module):
+        # viam-server sends one request, with the API from the config
+        await module.add_resource(AddResourceRequest(config=config("combo", CAM_SENSOR_MODEL, "rdk:component:camera")))
+
+        assert set(module.server.resources.keys()) == {Sensor.get_resource_name("combo"), Camera.get_resource_name("combo")}
+        async with ChannelFor([SensorRPCService(module.server), CameraRPCService(module.server)]) as channel:
+            assert await SensorClient("combo", channel).get_readings() == {"temperature": 21.5}
+            assert (await CameraClient("combo", channel).get_properties()).supports_pcd is True
+
+    async def test_add_composed_resource(self, module: Module):
+        await module.add_resource(AddResourceRequest(config=config("combo", CAM_IMU_MODEL, "rdk:component:movement_sensor")))
+
+        async with ChannelFor([MovementSensorRPCService(module.server), CameraRPCService(module.server)]) as channel:
+            # each API answers get_properties with its own type
+            assert (await CameraClient("combo", channel).get_properties()).supports_pcd is True
+            assert (await MovementSensorClient("combo", channel).get_properties()).angular_velocity_supported is True
+
+    async def test_reconfigure_resource(self, module: Module):
+        await module.add_resource(AddResourceRequest(config=config("combo", CAM_SENSOR_MODEL, "rdk:component:camera")))
+        first = module.server.get_resource(CamSensor, Sensor.get_resource_name("combo"))
+
+        await module.reconfigure_resource(ReconfigureResourceRequest(config=config("combo", CAM_SENSOR_MODEL, "rdk:component:camera")))
+
+        second = module.server.get_resource(CamSensor, Sensor.get_resource_name("combo"))
+        assert second is not first
+        assert module.server.get_resource(CamSensor, Camera.get_resource_name("combo")) is second
+        assert (first.stopped, first.closed) == (1, 1)
+        assert (second.stopped, second.closed) == (0, 0)
+
+    async def test_remove_resource(self, module: Module):
+        await module.add_resource(AddResourceRequest(config=config("combo", CAM_SENSOR_MODEL, "rdk:component:camera")))
+        cam_sensor = module.server.get_resource(CamSensor, Sensor.get_resource_name("combo"))
+
+        await module.remove_resource(RemoveResourceRequest(name="rdk:component:camera/combo"))
+
+        assert module.server.resources == {}
+        assert (cam_sensor.stopped, cam_sensor.closed) == (1, 1)
+
+    async def test_remove_composed_resource(self, module: Module):
+        await module.add_resource(AddResourceRequest(config=config("combo", CAM_IMU_MODEL, "rdk:component:camera")))
+        device = module.server.get_resource(CameraSide, Camera.get_resource_name("combo")).device
+
+        await module.remove_resource(RemoveResourceRequest(name="rdk:component:camera/combo"))
+
+        assert module.server.resources == {}
+        # each object behind the resource is closed once, and both of these close the shared device
+        assert device.closed == 2
+
+    async def test_ready_lists_the_model_under_every_api(self, module: Module, monkeypatch):
+        monkeypatch.setattr("viam.module.module.NO_MODULE_PARENT", True)
+        response = await module.ready(ReadyRequest(parent_address="some_fake_address"))
+
+        models_by_api: Dict[str, List[str]] = {
+            handler.subtype.subtype.subtype: list(handler.models) for handler in response.handlermap.handlers
+        }
+        assert str(CAM_SENSOR_MODEL) in models_by_api["sensor"]
+        assert str(CAM_SENSOR_MODEL) in models_by_api["camera"]
+        assert str(CAM_IMU_MODEL) in models_by_api["camera"]
+        assert str(CAM_IMU_MODEL) in models_by_api["movement_sensor"]
+
+    async def test_rejects_model_registered_separately_under_several_apis(self, registry):
+        model = Model(ModelFamily("acme", "demo"), "undeclared")
+        Registry.register_resource_creator(Sensor.API, model, ResourceCreatorRegistration(new_cam_sensor))
+        Registry.register_resource_creator(Camera.API, model, ResourceCreatorRegistration(new_cam_sensor))
+        module = Module("some_fake_address")
+
+        with pytest.raises(ValidationError, match="register_multi_api"):
+            await module.add_resource(AddResourceRequest(config=config("combo", model, "rdk:component:camera")))
+        assert module.server.resources == {}
+
+    async def test_rejects_resource_that_does_not_implement_a_declared_api(self, registry):
+        model = Model(ModelFamily("acme", "demo"), "notamotor")
+        Registry.register_multi_api([Sensor.API, Motor.API], model, ResourceCreatorRegistration(new_cam_sensor))
+        module = Module("some_fake_address")
+
+        with pytest.raises(TypeError, match="does not implement declared API rdk:component:motor"):
+            await module.add_resource(AddResourceRequest(config=config("combo", model, "rdk:component:sensor")))
+        assert module.server.resources == {}
+
+    async def test_rejects_one_class_for_apis_with_a_colliding_method(self, registry):
+        class CamImu(CameraSide, MovementSensorSide):
+            def __init__(self, name: str):
+                Camera.__init__(self, name)
+                self.device = Device(name)
+
+        model = Model(ModelFamily("acme", "demo"), "collides")
+        Registry.register_multi_api(
+            [Camera.API, MovementSensor.API], model, ResourceCreatorRegistration(lambda config, dependencies: CamImu(config.name))
+        )
+        module = Module("some_fake_address")
+
+        with pytest.raises(TypeError, match="get_properties.*compose"):
+            await module.add_resource(AddResourceRequest(config=config("combo", model, "rdk:component:camera")))
+        assert module.server.resources == {}
+
+    async def test_rejects_composed_resource_missing_a_declared_api(self, registry):
+        model = Model(ModelFamily("acme", "demo"), "halfcomposed")
+        Registry.register_multi_api(
+            [Camera.API, MovementSensor.API],
+            model,
+            ResourceCreatorRegistration(lambda config, dependencies: compose({Camera: CameraSide(Device(config.name))})),  # type: ignore
+        )
+        module = Module("some_fake_address")
+
+        with pytest.raises(TypeError, match="does not implement declared API rdk:component:movement_sensor"):
+            await module.add_resource(AddResourceRequest(config=config("combo", model, "rdk:component:camera")))
+
+
+class TestEasyResource:
+    def test_registers_every_inherited_api(self, registry):
+        class EasyCamSensor(CamSensor, EasyResource):
+            MODEL = "acme:demo:easycamsensor"
+
+        assert Registry.apis_for_model(EasyCamSensor.MODEL) == [Camera.API, Sensor.API]
+        assert Registry.lookup_resource_creator(Sensor.API, EasyCamSensor.MODEL) == EasyCamSensor.new
+        assert Registry.lookup_resource_creator(Camera.API, EasyCamSensor.MODEL) == EasyCamSensor.new
+
+    def test_rejects_apis_with_a_colliding_method(self, registry):
+        with pytest.raises(TypeError, match="get_properties.*compose"):
+
+            class EasyCamImu(CameraSide, MovementSensorSide, EasyResource):
+                MODEL = "acme:demo:easycamimu"
+
+        assert Registry.apis_for_model(Model.from_string("acme:demo:easycamimu")) == []
