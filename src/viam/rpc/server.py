@@ -1,10 +1,12 @@
 import sys
+import weakref
 from typing import TYPE_CHECKING, Callable, List, Optional
 
 from grpclib import GRPCError, Status
 from grpclib._typing import IServable
 from grpclib.const import Handler
 from grpclib.events import RecvRequest, listen
+from grpclib.protocol import H2Protocol
 from grpclib.reflection.service import ServerReflection
 from grpclib.server import Server as GRPCServer
 from grpclib.server import Stream
@@ -25,6 +27,30 @@ if TYPE_CHECKING:
     from viam.module.service import ModuleRPCService
 
 LOGGER = logging.getLogger(__name__)
+
+
+class _GRPCServer(GRPCServer):
+    """A grpclib server that also drops open client connections on close.
+
+    Since Python 3.12, asyncio's ``Server.wait_closed()`` waits for every accepted connection to close, not just the
+    listener. viam-server keeps its connection to a module open until after the module has exited (or been killed),
+    so without this a module ignores SIGTERM until it is SIGKILLed.
+    """
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._protocols: "weakref.WeakSet[H2Protocol]" = weakref.WeakSet()
+
+    def _protocol_factory(self) -> H2Protocol:
+        protocol = super()._protocol_factory()
+        self._protocols.add(protocol)
+        return protocol
+
+    def close(self) -> None:
+        super().close()
+        for protocol in self._protocols:
+            if hasattr(protocol, "connection"):
+                protocol.connection.close()
 
 
 class Server(ResourceManager):
@@ -54,7 +80,7 @@ class Server(ResourceManager):
         services = ServerReflection.extend(services)
         services = _patch_mappings(services)
 
-        self._server = GRPCServer(services)
+        self._server = _GRPCServer(services)
 
     async def _grpc_recvrequest_handler(self, event: RecvRequest):
         host = None

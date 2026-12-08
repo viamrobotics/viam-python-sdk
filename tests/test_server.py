@@ -1,3 +1,7 @@
+import asyncio
+import os
+import tempfile
+
 import pytest
 from grpclib import Status
 from grpclib.testing import ChannelFor
@@ -8,7 +12,7 @@ from viam.errors import GRPCError, ViamGRPCError
 from viam.gen.component.arm.v1.arm_grpc import ArmServiceStub
 from viam.gen.component.arm.v1.arm_pb2 import IsMovingRequest, IsMovingResponse
 from viam.resource.manager import ResourceManager
-from viam.rpc.server import _grpc_error_wrapper, _patch_mappings
+from viam.rpc.server import Server, _grpc_error_wrapper, _patch_mappings
 
 
 async def raise_exception():
@@ -79,3 +83,20 @@ class TestServer:
                 await client.IsMoving(request)
         assert e_info.value.args[0] == Status.INTERNAL
         assert e_info.value.args[1] == "this is a fake ViamGRPCError"
+
+    async def test_serve_returns_on_close_with_open_client(self):
+        # viam-server keeps its connection to a module open until after the module exits, and since Python 3.12
+        # asyncio's Server.wait_closed() waits for every client connection, so close() must drop them.
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "s.sock")
+            server = Server([])
+            serve = asyncio.create_task(server.serve(path=path, log_level=None))
+            while not os.path.exists(path):
+                await asyncio.sleep(0.01)
+            _, writer = await asyncio.open_unix_connection(path)
+            await asyncio.sleep(0.1)
+            server._server.close()  # what grpclib's graceful_exit does on SIGTERM
+            try:
+                await asyncio.wait_for(serve, timeout=2)
+            finally:
+                writer.close()
