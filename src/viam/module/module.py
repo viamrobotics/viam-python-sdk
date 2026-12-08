@@ -195,11 +195,32 @@ class Module:
         raise ValueError("Dependency does not describe a component nor a service")
 
     async def _get_dependencies(self, dependencies: Sequence[str]) -> Mapping[ResourceName, ResourceBase]:
+        names = [resource_name_from_string(dep) for dep in dependencies]
         deps: Mapping[ResourceName, ResourceBase] = {}
-        for dep in dependencies:
-            rn = resource_name_from_string(dep)
-            deps[rn] = await self._get_resource(rn)
+        skipped: Mapping[ResourceName, ResourceNotFoundError] = {}
+        for rn in names:
+            try:
+                deps[rn] = await self._get_resource(rn)
+            except ResourceNotFoundError as e:
+                # viam-server lists a dependency that serves several APIs once per API. This module may have no client
+                # for one of them (a custom API, say), and the resource does not need it to use the others.
+                listed_under_another_api = any(other.name == rn.name and other != rn for other in names)
+                if listed_under_another_api and not self._has_client_for(rn):
+                    skipped[rn] = e
+                    continue
+                raise
+        for rn, error in skipped.items():
+            if not any(found.name == rn.name for found in deps):
+                raise error
+            self.logger.debug(f"Skipping dependency {rn.name} under {API.from_resource_name(rn)}: no client for that API")
         return deps
+
+    def _has_client_for(self, name: ResourceName) -> bool:
+        try:
+            Registry.lookup_api(API.from_resource_name(name))
+            return True
+        except ResourceNotFoundError:
+            return False
 
     async def start(self):
         """Start the module service and gRPC server"""

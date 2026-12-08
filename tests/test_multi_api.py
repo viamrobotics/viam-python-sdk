@@ -34,6 +34,8 @@ from viam.robot.client import RobotClient
 from viam.robot.service import RobotService
 from viam.utils import SensorReading
 
+from .test_robot import service as robot_service  # noqa: F401
+
 CAM_SENSOR_MODEL = Model(ModelFamily("acme", "demo"), "camsensor")
 CAM_IMU_MODEL = Model(ModelFamily("acme", "demo"), "camimu")
 
@@ -614,6 +616,28 @@ class TestModule:
 
         with pytest.raises(TypeError, match="does not implement declared API rdk:component:movement_sensor"):
             await module.add_resource(AddResourceRequest(config=config("combo", model, "rdk:component:camera")))
+
+    async def test_dependency_serving_an_api_without_a_client(self, robot_service: RobotService):  # noqa: F811
+        # viam-server lists a dependency that serves several APIs once per API
+        module = Module("some_fake_address")
+        async with ChannelFor([robot_service]) as channel:
+            module.parent = await RobotClient.with_channel(channel, RobotClient.Options())
+
+            dependencies = await module._get_dependencies(["rdk:component:arm/arm1", "acme:component:gizmo-without-a-client/arm1"])
+            assert [API.from_resource_name(rn) for rn in dependencies] == [Arm.API]
+
+            # a dependency this module cannot reach under any API is still an error
+            with pytest.raises(ResourceNotFoundError):
+                await module._get_dependencies(["acme:component:gizmo-without-a-client/arm1"])
+            with pytest.raises(ResourceNotFoundError):
+                await module._get_dependencies(
+                    ["acme:component:gizmo-without-a-client/arm1", "acme:component:another-without-a-client/arm1"]
+                )
+            # and so is a missing resource under an API it does have a client for
+            with pytest.raises(ResourceNotFoundError):
+                await module._get_dependencies(["rdk:component:arm/arm1", "rdk:component:camera/arm1"])
+
+            await module.parent.close()
 
 
 class TestEasyResource:
