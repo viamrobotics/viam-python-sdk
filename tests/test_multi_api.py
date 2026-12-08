@@ -287,6 +287,19 @@ class TestCompose:
         await resource.close()
         assert cam_sensor.closed == 1
 
+    async def test_close_closes_every_object_when_one_fails(self):
+        class FailingCamera(CameraSide):
+            async def close(self):
+                raise RuntimeError("camera close failed")
+
+        device = Device("combo")
+        resource = compose({Camera: FailingCamera(device), MovementSensor: MovementSensorSide(device)})
+
+        with pytest.raises(RuntimeError, match="camera close failed"):
+            await resource.close()
+        # the movement sensor side was still closed
+        assert device.closed == 1
+
 
 class TestHelpers:
     def test_apis_of(self):

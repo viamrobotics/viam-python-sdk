@@ -11,6 +11,7 @@ from grpclib.client import Channel
 from typing_extensions import Self
 
 from viam.errors import ResourceNotFoundError
+from viam.logging import getLogger
 from viam.proto.common import ResourceName
 
 from .base import ResourceBase
@@ -21,6 +22,8 @@ if TYPE_CHECKING:
     from viam.utils import ValueTypes
 
     from .types import Model
+
+LOGGER = getLogger(__name__)
 
 ResourceT = TypeVar("ResourceT", bound=ResourceBase)
 
@@ -99,9 +102,21 @@ class MultiAPIResource(ResourceBase):
         return await self.subresources[0].get_status(timeout=timeout, **kwargs)
 
     async def close(self):
-        """Close each distinct object behind this resource once."""
+        """Close each distinct object behind this resource once.
+
+        Every object is closed even if an earlier one fails. The first error is raised once all have been tried.
+        """
+        first_error: Optional[Exception] = None
         for sub in self.subresources:
-            await sub.close()
+            try:
+                await sub.close()
+            except Exception as e:
+                if first_error is None:
+                    first_error = e
+                else:
+                    LOGGER.error(f"Error while closing {self.name}", exc_info=e)
+        if first_error is not None:
+            raise first_error
 
     def __repr__(self) -> str:
         return f"<MultiAPIResource {self.name} [{', '.join(str(api) for api in self.apis)}]>"
