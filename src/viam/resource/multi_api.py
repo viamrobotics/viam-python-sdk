@@ -242,7 +242,7 @@ def named_from_provider(provider: Union["RobotClient", Mapping[ResourceName, Res
         ResourceBase: The resource
     """
     if isinstance(provider, Mapping):
-        found = {rn: res for rn, res in provider.items() if rn.name == name}
+        found = resources_with_name(provider, name)
     else:
         found = provider._resources_by_name(name)
     if not found:
@@ -250,8 +250,24 @@ def named_from_provider(provider: Union["RobotClient", Mapping[ResourceName, Res
     if len(found) == 1:
         return next(iter(found.values()))
 
+    # Use the name the resources are actually served under, which for a remote includes its prefix.
+    full_name = next(iter(found)).name
     channel = next((ch for ch in (getattr(res, "channel", None) for res in found.values()) if isinstance(ch, Channel)), None)
-    return MultiAPIResource(name, {API.from_resource_name(rn): res for rn, res in found.items()}, channel=channel)
+    return MultiAPIResource(full_name, {API.from_resource_name(rn): res for rn, res in found.items()}, channel=channel)
+
+
+def resources_with_name(resources: Mapping[ResourceName, ResourceBase], name: str) -> Dict[ResourceName, ResourceBase]:
+    """Get every resource with the given name, one per API the name is served under.
+
+    If nothing has that exact name, a remote resource is matched by its short name (``arm`` for ``remote:arm``),
+    as long as the short name belongs to a single resource.
+    """
+    found = {rn: res for rn, res in resources.items() if rn.name == name}
+    if not found:
+        short = {rn: res for rn, res in resources.items() if rn.name.split(":")[-1] == name}
+        if len({rn.name for rn in short}) == 1:
+            found = short
+    return found
 
 
 def colliding_methods(resource_types: Sequence[type]) -> Dict[str, List[type]]:

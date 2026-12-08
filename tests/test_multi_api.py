@@ -330,6 +330,25 @@ class TestHelpers:
         with pytest.raises(ResourceNotFoundError):
             named_from_provider(dependencies, "missing")
 
+    def test_named_from_provider_matches_a_remote_by_short_name(self):
+        cam_sensor = CamSensor("remote:combo")
+        dependencies = {
+            Sensor.get_resource_name("remote:combo"): cam_sensor,
+            Camera.get_resource_name("remote:combo"): cam_sensor,
+            Camera.get_resource_name("other:cam"): CameraSide(Device("other:cam")),
+            Camera.get_resource_name("another:cam"): CameraSide(Device("another:cam")),
+        }
+
+        combo = named_from_provider(dependencies, "combo")
+        assert isinstance(combo, MultiAPIResource)
+        # the resource keeps the name it is served under, so a client built from it addresses the remote
+        assert combo.name == "remote:combo"
+        assert apis_of(combo) == [Camera.API, Sensor.API]
+
+        # a short name shared by two remotes is ambiguous
+        with pytest.raises(ResourceNotFoundError):
+            named_from_provider(dependencies, "cam")
+
     async def test_named_from_robot(self):
         service = RobotService(ResourceManager([CamSensor("combo"), CameraSide(Device("cam"))]))
         async with ChannelFor([service, SensorRPCService(service.manager), CameraRPCService(service.manager)]) as channel:

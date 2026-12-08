@@ -52,6 +52,7 @@ from viam.proto.robot import (
 )
 from viam.resource.base import ResourceBase
 from viam.resource.manager import ResourceManager
+from viam.resource.multi_api import resources_with_name
 from viam.resource.registry import Registry
 from viam.resource.rpc_client_base import (
     ReconfigurableResourceRPCClientBase,
@@ -353,18 +354,9 @@ class RobotClient:
             self._resource_names = resource_names
 
     def _resources_by_name(self, name: str) -> Dict[ResourceName, ResourceBase]:
-        """Get every resource client with the given name, one per API the name is served under.
-
-        If nothing has that exact name, a remote resource is matched by its short name (``arm`` for ``remote:arm``),
-        as long as the short name belongs to a single resource.
-        """
+        """Get every resource client with the given name, one per API the name is served under."""
         with self._lock:
-            found = {rn: res for rn, res in self._manager.resources.items() if rn.name == name}
-            if not found:
-                short = {rn: res for rn, res in self._manager.resources.items() if rn.name.split(":")[-1] == name}
-                if len({rn.name for rn in short}) == 1:
-                    found = short
-            return found
+            return resources_with_name(self._manager.resources, name)
 
     async def _create_or_reset_client(self, resourceName: ResourceName):
         if resourceName in self._manager.resources:
