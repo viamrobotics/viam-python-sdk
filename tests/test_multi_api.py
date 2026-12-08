@@ -547,6 +547,34 @@ class TestModule:
         with pytest.raises(TypeError, match="does not implement declared API rdk:component:movement_sensor"):
             await module.add_resource(AddResourceRequest(config=config("combo", model, "rdk:component:camera")))
 
+    async def test_rejection_is_reported_when_the_creator_returns_nothing(self, registry):
+        model = Model(ModelFamily("acme", "demo"), "returnsnone")
+        Registry.register_multi_api(
+            [Sensor.API, Camera.API],
+            model,
+            ResourceCreatorRegistration(lambda config, dependencies: None),  # type: ignore
+        )
+        module = Module("some_fake_address")
+
+        with pytest.raises(TypeError, match="does not implement declared API"):
+            await module.add_resource(AddResourceRequest(config=config("combo", model, "rdk:component:sensor")))
+
+    async def test_rejection_is_reported_when_closing_the_rejected_resource_fails(self, registry):
+        class FailingCamera(CameraSide):
+            async def close(self):
+                raise RuntimeError("camera close failed")
+
+        model = Model(ModelFamily("acme", "demo"), "failingclose")
+        Registry.register_multi_api(
+            [Camera.API, MovementSensor.API],
+            model,
+            ResourceCreatorRegistration(lambda config, dependencies: compose({Camera: FailingCamera(Device(config.name))})),  # type: ignore
+        )
+        module = Module("some_fake_address")
+
+        with pytest.raises(TypeError, match="does not implement declared API rdk:component:movement_sensor"):
+            await module.add_resource(AddResourceRequest(config=config("combo", model, "rdk:component:camera")))
+
 
 class TestEasyResource:
     def test_registers_every_inherited_api(self, registry):

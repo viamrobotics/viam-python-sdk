@@ -4,7 +4,7 @@ import logging as pylogging
 import os
 import sys
 from collections.abc import Iterable
-from inspect import iscoroutinefunction
+from inspect import isawaitable, iscoroutinefunction
 from threading import Lock
 from typing import List, Mapping, Optional, Sequence, Tuple
 
@@ -254,6 +254,18 @@ class Module:
                 else:
                     sub.stop()
 
+    async def _close_rejected_resource(self, resource: object):
+        """Close whatever a creator returned after it was rejected, without hiding the error that rejected it."""
+        close = getattr(resource, "close", None)
+        if not callable(close):
+            return
+        try:
+            result = close()
+            if isawaitable(result):
+                await result
+        except Exception as e:
+            self.logger.warning("Could not close a resource that failed to be added", exc_info=e)
+
     async def add_resource(self, request: AddResourceRequest, *, deadline: Optional[Deadline] = None):
         dependencies = await self._get_dependencies(request.dependencies)
         config: ComponentConfig = request.config
@@ -275,7 +287,7 @@ class Module:
                     update_log_level(sub.logger, config.log_configuration.level.upper())
                 self.server.register(resource)
             except Exception:
-                await resource.close()
+                await self._close_rejected_resource(resource)
                 raise
             return
 
