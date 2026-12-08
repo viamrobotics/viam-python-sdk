@@ -193,7 +193,7 @@ def apis_of(res: ResourceBase) -> List[API]:
     return sorted(apis, key=str)
 
 
-def as_type(res: ResourceBase, of_type: Type[ResourceT]) -> ResourceT:
+def as_type(res: ResourceBase, api: Type[ResourceT]) -> ResourceT:
     """Get a resource as one of the APIs it serves.
 
     When ``res`` came from a machine connection and does not list the API, this still returns a client for it.
@@ -207,32 +207,32 @@ def as_type(res: ResourceBase, of_type: Type[ResourceT]) -> ResourceT:
 
     Args:
         res (ResourceBase): The resource
-        of_type (Type[ResourceT]): The resource class of the API to get, for example ``Camera``
+        api (Type[ResourceT]): The resource class of the API to get, for example ``Camera``
 
     Raises:
         TypeError: Raised if the resource does not serve the API and is not connected to a machine
 
     Returns:
-        ResourceT: The resource as ``of_type``
+        ResourceT: The resource as ``api``
     """
-    api = of_type.API
+    served_api = api.API
     if isinstance(res, MultiAPIResource):
-        sub = res.resource_for_api(api)
+        sub = res.resource_for_api(served_api)
         if sub is not None:
-            if not isinstance(sub, of_type):
-                raise TypeError(f"Resource {res.name!r} serves {api} with a {type(sub).__name__}, which is not a {of_type.__name__}")
+            if not isinstance(sub, api):
+                raise TypeError(f"Resource {res.name!r} serves {served_api} with a {type(sub).__name__}, which is not a {api.__name__}")
             return sub
         channel = res._channel
     else:
-        if isinstance(res, of_type):
+        if isinstance(res, api):
             return res
         channel = getattr(res, "channel", None)
 
     if isinstance(channel, Channel):
         from .registry import Registry
 
-        return Registry.lookup_api(api).create_rpc_client(res.name, channel)  # type: ignore
-    raise TypeError(f"Resource {res.name!r} does not serve {api}")
+        return Registry.lookup_api(served_api).create_rpc_client(res.name, channel)  # type: ignore
+    raise TypeError(f"Resource {res.name!r} does not serve {served_api}")
 
 
 def named_from_provider(provider: Union["RobotClient", Mapping[ResourceName, ResourceBase]], name: str) -> ResourceBase:

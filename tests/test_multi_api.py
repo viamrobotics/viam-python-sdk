@@ -342,7 +342,7 @@ class TestHelpers:
     def test_as_type(self):
         cam_sensor = CamSensor("combo")
         assert as_type(cam_sensor, Camera) is cam_sensor
-        assert as_type(cam_sensor, Sensor) is cam_sensor
+        assert as_type(cam_sensor, api=Sensor) is cam_sensor
         with pytest.raises(TypeError):
             as_type(cam_sensor, Motor)
 
