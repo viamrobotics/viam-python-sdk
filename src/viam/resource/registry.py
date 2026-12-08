@@ -188,7 +188,8 @@ class Registry:
                 # viam-server builds a model advertised under several APIs once, so an API registered outside this set
                 # would never be served.
                 for key in cls._RESOURCES:
-                    other_api, other_model = key.split("/")
+                    # split on the first "/" only: an API never contains one, but a model name can
+                    other_api, _, other_model = key.partition("/")
                     if other_model == str(model) and other_api not in [str(api) for api in unique_apis]:
                         raise ValueError(
                             f"Model {model} is already registered under {other_api}; "

@@ -238,7 +238,7 @@ class Module:
         viam-server treats a model advertised under more than one API as one resource and asks for it to be built once,
         so the other APIs of a model registered separately would never be served.
         """
-        registered = [key for key in Registry.REGISTERED_RESOURCE_CREATORS().keys() if key.split("/")[1] == str(model)]
+        registered = [key for key in Registry.REGISTERED_RESOURCE_CREATORS().keys() if key.partition("/")[2] == str(model)]
         if len(registered) > 1 and len(Registry.apis_for_model(model)) < 2:
             raise ValidationError(
                 f"Model {model} is registered under multiple APIs but was not declared as one resource; "

@@ -241,6 +241,18 @@ class TestRegistry:
 
         assert f"{Motor.API}/{CAM_SENSOR_MODEL}" not in Registry.REGISTERED_RESOURCE_CREATORS()
 
+    def test_model_name_with_a_slash(self, registry):
+        slashed = Model(ModelFamily("acme", "demo"), "left/right")
+        Registry.register_resource_creator(Motor.API, slashed, ResourceCreatorRegistration(new_cam_sensor))
+
+        # an unrelated model can still be registered with several APIs
+        Registry.register_multi_api([Sensor.API, Camera.API], CAM_SENSOR_MODEL, ResourceCreatorRegistration(new_cam_sensor))
+        assert Registry.apis_for_model(CAM_SENSOR_MODEL) == [Camera.API, Sensor.API]
+
+        # and the slashed model itself is still checked
+        with pytest.raises(ValueError, match="already registered under rdk:component:motor"):
+            Registry.register_multi_api([Sensor.API, Camera.API], slashed, ResourceCreatorRegistration(new_cam_sensor))
+
 
 class TestCollidingMethods:
     def test_no_collision(self):
