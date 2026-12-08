@@ -352,6 +352,20 @@ class RobotClient:
 
             self._resource_names = resource_names
 
+    def _resources_by_name(self, name: str) -> Dict[ResourceName, ResourceBase]:
+        """Get every resource client with the given name, one per API the name is served under.
+
+        If nothing has that exact name, a remote resource is matched by its short name (``arm`` for ``remote:arm``),
+        as long as the short name belongs to a single resource.
+        """
+        with self._lock:
+            found = {rn: res for rn, res in self._manager.resources.items() if rn.name == name}
+            if not found:
+                short = {rn: res for rn, res in self._manager.resources.items() if rn.name.split(":")[-1] == name}
+                if len({rn.name for rn in short}) == 1:
+                    found = short
+            return found
+
     async def _create_or_reset_client(self, resourceName: ResourceName):
         if resourceName in self._manager.resources:
             res = self._manager.get_resource(ResourceBase, resourceName)
