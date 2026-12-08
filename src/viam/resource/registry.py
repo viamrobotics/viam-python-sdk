@@ -137,13 +137,20 @@ class Registry:
 
             class CamSensor(Sensor, Camera):
                 MODEL = Model(ModelFamily("acme", "camera"), "imu")
+
+                @classmethod
+                def new(cls, config, dependencies):
+                    return cls(config.name)
+
                 ...
 
             Registry.register_multi_api(
                 [Sensor.API, Camera.API],
                 CamSensor.MODEL,
-                ResourceCreatorRegistration(CamSensor.new, CamSensor.validate_config),
+                ResourceCreatorRegistration(CamSensor.new),
             )
+
+        A class that uses the ``EasyResource`` mixin is registered when it is defined, so it does not call this.
 
         Args:
             apis (Sequence[API]): The APIs the model serves
