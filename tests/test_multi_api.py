@@ -23,6 +23,7 @@ from viam.proto.app.robot import ComponentConfig
 from viam.proto.common import GeoPoint, Orientation, ResourceName, ResponseMetadata, Vector3
 from viam.proto.module import AddResourceRequest, ReadyRequest, ReconfigureResourceRequest, RemoveResourceRequest
 from viam.resource import MultiAPIResource, apis_of, as_type, compose, named_from_provider
+from viam.resource.base import ResourceBase
 from viam.resource.easy_resource import EasyResource
 from viam.resource.manager import ResourceManager
 from viam.resource.multi_api import colliding_methods
@@ -263,6 +264,11 @@ class TestCompose:
         assert resource.resource_for_api(MovementSensor.API) is imu
         assert resource.resource_for_api(Sensor.API) is None
 
+        # it is a resource in its own right, under the first of its APIs
+        assert isinstance(resource, ResourceBase)
+        assert resource.API == Camera.API
+        assert resource.logger is camera.logger
+
     def test_rejects_bad_input(self):
         device = Device("combo")
         with pytest.raises(ValueError):
@@ -343,6 +349,9 @@ class TestHelpers:
                 assert isinstance(camera, CameraClient)
                 assert (await camera.get_properties()).supports_pcd is True
 
+                assert MultiAPIResource.from_robot(machine, "combo").apis == [Camera.API, Sensor.API]
+                assert MultiAPIResource.from_robot(machine, "cam").apis == [Camera.API]
+
                 # the per-API getters return the same clients
                 assert Sensor.from_robot(machine, "combo") is sensor
                 assert Camera.from_robot(machine, "combo") is camera
@@ -364,7 +373,7 @@ class TestResourceManager:
         camera, imu = CameraSide(device), MovementSensorSide(device)
         manager = ResourceManager()
         resource = compose({Camera: camera, MovementSensor: imu})
-        manager.register(resource)  # type: ignore
+        manager.register(resource)
 
         assert manager.get_resource(Camera, Camera.get_resource_name("combo")) is camera
         assert manager.get_resource(MovementSensor, MovementSensor.get_resource_name("combo")) is imu
@@ -375,7 +384,7 @@ class TestResourceManager:
         device = Device("combo")
         manager = ResourceManager()
         with pytest.raises(TypeError):
-            manager.register(MultiAPIResource("combo", {Camera.API: MovementSensorSide(device)}))  # type: ignore
+            manager.register(MultiAPIResource("combo", {Camera.API: MovementSensorSide(device)}))
         assert manager.resources == {}
 
     async def test_remove_removes_every_name_and_closes_once(self):

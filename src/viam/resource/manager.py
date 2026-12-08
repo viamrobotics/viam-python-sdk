@@ -1,5 +1,5 @@
 from threading import RLock
-from typing import Dict, List, Tuple, Type, TypeVar, Union
+from typing import Dict, List, Tuple, Type, TypeVar
 
 from viam.logging import getLogger
 from viam.proto.common import ResourceName
@@ -23,7 +23,7 @@ class ResourceManager:
     resources: Dict[ResourceName, ResourceBase]
     _short_to_long_name: Dict[str, List[ResourceName]]
     _groups: Dict[ResourceName, Tuple[ResourceName, ...]]
-    _owners: Dict[ResourceName, Union[ResourceBase, MultiAPIResource]]
+    _owners: Dict[ResourceName, ResourceBase]
     _lock: RLock
 
     def __init__(self, components: List[ResourceBase] = []) -> None:
@@ -35,7 +35,7 @@ class ResourceManager:
         for component in components:
             self.register(component)
 
-    def register(self, resource: Union[ResourceBase, MultiAPIResource]):
+    def register(self, resource: ResourceBase):
         """
         Register a new resource with the registry.
         Resources may not have the same name.
@@ -50,7 +50,7 @@ class ResourceManager:
             TypeError: Raised if a ``MultiAPIResource`` serves an API with an object that does not implement it
 
         Args:
-            resource (ResourceBase | MultiAPIResource): The resource to register
+            resource (ResourceBase): The resource to register
         """
         rnames: Dict[ResourceName, ResourceBase] = {}
         if isinstance(resource, MultiAPIResource):
@@ -116,7 +116,7 @@ class ResourceManager:
                 return self.get_resource(of_type, self._short_to_long_name[name.name][0])
             raise ResourceNotFoundError(name.subtype, name.name)
 
-    def owner_of(self, name: ResourceName) -> Union[ResourceBase, MultiAPIResource]:
+    def owner_of(self, name: ResourceName) -> ResourceBase:
         """Get the resource that was registered under the given name.
 
         For a resource serving a single API this is the resource itself. For one serving several APIs, any of its
@@ -129,7 +129,7 @@ class ResourceManager:
             ResourceNotFoundError: Raised if no resource is registered under that name
 
         Returns:
-            ResourceBase | MultiAPIResource: The resource as it was registered
+            ResourceBase: The resource as it was registered
         """
         with self._lock:
             owner = self._owners.get(name, self.resources.get(name))

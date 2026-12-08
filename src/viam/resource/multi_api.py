@@ -8,6 +8,7 @@ import inspect
 from typing import TYPE_CHECKING, Dict, List, Mapping, Optional, Sequence, Type, TypeVar, Union
 
 from grpclib.client import Channel
+from typing_extensions import Self
 
 from viam.errors import ResourceNotFoundError
 from viam.proto.common import ResourceName
@@ -16,8 +17,6 @@ from .base import ResourceBase
 from .types import API
 
 if TYPE_CHECKING:
-    from logging import Logger
-
     from viam.robot.client import RobotClient
     from viam.utils import ValueTypes
 
@@ -33,17 +32,17 @@ _KINEMATIC_APIS = frozenset({"rdk:component:arm", "rdk:component:gantry", "rdk:c
 _NON_API_METHODS = frozenset({"from_robot", "get_resource_name"})
 
 
-class MultiAPIResource:
+class MultiAPIResource(ResourceBase):
     """A single resource that serves more than one API.
 
     It maps each API it serves to the object that implements that API. For a class that inherits every API, each
     API maps to the same object. For a resource built with ``compose``, each API maps to its own object.
 
     Use ``as_type`` to get the object for one API, and ``apis_of`` to list the APIs.
-    """
 
-    name: str
-    """The name of the resource"""
+    Its own ``API`` is the first of the APIs it serves, sorted by their string form. ``do_command`` and ``get_status``
+    go to the object serving that API.
+    """
 
     def __init__(self, name: str, by_api: Mapping[API, ResourceBase], *, channel: Optional[Channel] = None):
         if not by_api:
@@ -51,6 +50,25 @@ class MultiAPIResource:
         self.name = name
         self._by_api: Dict[API, ResourceBase] = dict(sorted(by_api.items(), key=lambda item: str(item[0])))
         self._channel = channel
+        # ResourceBase declares API per class, but the APIs of a multi-API resource are only known per instance.
+        self.API = next(iter(self._by_api))  # pyright: ignore [reportAttributeAccessIssue]
+        self.logger = self.subresources[0].logger
+
+    @classmethod
+    def from_robot(cls, robot: "RobotClient", name: str) -> Self:
+        """Get the resource named ``name`` from the provided robot, under every API the robot serves it with.
+
+        Args:
+            robot (RobotClient): The robot
+            name (str): The name of the resource
+
+        Returns:
+            Self: The resource, if it exists on the robot
+        """
+        resource = named_from_provider(robot, name)
+        if not isinstance(resource, cls):
+            resource = cls(name, {api: resource for api in apis_of(resource)}, channel=getattr(resource, "channel", None))
+        return resource
 
     @property
     def apis(self) -> List[API]:
@@ -65,11 +83,6 @@ class MultiAPIResource:
             if not any(sub is seen for seen in distinct):
                 distinct.append(sub)
         return distinct
-
-    @property
-    def logger(self) -> "Logger":
-        """The logger of the object serving the first API."""
-        return self.subresources[0].logger
 
     def resource_for_api(self, api: API) -> Optional[ResourceBase]:
         """Get the object that serves ``api``, or ``None`` if this resource does not serve it."""
@@ -139,7 +152,7 @@ def compose(subs: Mapping[Union[Type[ResourceBase], API], ResourceBase]) -> Mult
     return MultiAPIResource(name, by_api)
 
 
-def apis_of(res: Union[ResourceBase, MultiAPIResource]) -> List[API]:
+def apis_of(res: ResourceBase) -> List[API]:
     """Get the APIs a resource serves, sorted by their string form. This is a best-effort report.
 
     ::
@@ -149,7 +162,7 @@ def apis_of(res: Union[ResourceBase, MultiAPIResource]) -> List[API]:
             print(api)
 
     Args:
-        res (ResourceBase | MultiAPIResource): The resource
+        res (ResourceBase): The resource
 
     Returns:
         List[API]: The APIs the resource serves
@@ -164,7 +177,7 @@ def apis_of(res: Union[ResourceBase, MultiAPIResource]) -> List[API]:
     return sorted(apis, key=str)
 
 
-def as_type(res: Union[ResourceBase, MultiAPIResource], of_type: Type[ResourceT]) -> ResourceT:
+def as_type(res: ResourceBase, of_type: Type[ResourceT]) -> ResourceT:
     """Get a resource as one of the APIs it serves.
 
     When ``res`` came from a machine connection and does not list the API, this still returns a client for it.
@@ -177,7 +190,7 @@ def as_type(res: Union[ResourceBase, MultiAPIResource], of_type: Type[ResourceT]
         imu = as_type(res, Sensor)
 
     Args:
-        res (ResourceBase | MultiAPIResource): The resource
+        res (ResourceBase): The resource
         of_type (Type[ResourceT]): The resource class of the API to get, for example ``Camera``
 
     Raises:
@@ -206,9 +219,7 @@ def as_type(res: Union[ResourceBase, MultiAPIResource], of_type: Type[ResourceT]
     raise TypeError(f"Resource {res.name!r} does not serve {api}")
 
 
-def named_from_provider(
-    provider: Union["RobotClient", Mapping[ResourceName, ResourceBase]], name: str
-) -> Union[ResourceBase, MultiAPIResource]:
+def named_from_provider(provider: Union["RobotClient", Mapping[ResourceName, ResourceBase]], name: str) -> ResourceBase:
     """Get a resource by name alone, without naming its API.
 
     A name served under one API returns that resource. A name served under several APIs returns one
@@ -228,7 +239,7 @@ def named_from_provider(
         ResourceNotFoundError: Raised if the provider has no resource with that name
 
     Returns:
-        ResourceBase | MultiAPIResource: The resource
+        ResourceBase: The resource
     """
     if isinstance(provider, Mapping):
         found = {rn: res for rn, res in provider.items() if rn.name == name}
@@ -291,13 +302,11 @@ def kinematic_apis(apis: Sequence[API]) -> List[API]:
     return [api for api in apis if str(api) in _KINEMATIC_APIS]
 
 
-def to_multi_api_resource(
-    resource: Union[ResourceBase, MultiAPIResource], apis: Sequence[API], name: str, model: "Model"
-) -> MultiAPIResource:
+def to_multi_api_resource(resource: ResourceBase, apis: Sequence[API], name: str, model: "Model") -> MultiAPIResource:
     """Turn what a model's creator returned into a ``MultiAPIResource`` serving exactly ``apis``.
 
     Args:
-        resource (ResourceBase | MultiAPIResource): What the creator returned: one object that implements every API,
+        resource (ResourceBase): What the creator returned: one object that implements every API,
             or the result of ``compose``
         apis (Sequence[API]): The APIs the model was registered with
         name (str): The configured name of the resource

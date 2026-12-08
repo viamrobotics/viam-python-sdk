@@ -6,7 +6,7 @@ import sys
 from collections.abc import Iterable
 from inspect import iscoroutinefunction
 from threading import Lock
-from typing import List, Mapping, Optional, Sequence, Tuple, Union
+from typing import List, Mapping, Optional, Sequence, Tuple
 
 from grpclib.metadata import Deadline
 from grpclib.utils import _service_name
@@ -245,7 +245,7 @@ class Module:
                 "serve one model under several APIs with Registry.register_multi_api"
             )
 
-    async def _stop_resource(self, resource: Union[ResourceBase, MultiAPIResource]):
+    async def _stop_resource(self, resource: ResourceBase):
         subs = resource.subresources if isinstance(resource, MultiAPIResource) else [resource]
         for sub in subs:
             if isinstance(sub, Stoppable):
@@ -261,7 +261,7 @@ class Module:
         model = Model.from_string(config.model, ignore_errors=True)
         self._validate_multi_api_declaration(model)
         creator = Registry.lookup_resource_creator(api, model)
-        resource: Union[ResourceBase, MultiAPIResource] = creator(config, dependencies)
+        resource = creator(config, dependencies)
         if deadline is not None and deadline.time_remaining() <= 0:
             raise TimeoutError("Deadline expired")
 
