@@ -6,7 +6,7 @@ import sys
 from collections.abc import Iterable
 from inspect import iscoroutinefunction
 from threading import Lock
-from typing import List, Mapping, Optional, Sequence, Tuple
+from typing import List, Mapping, Optional, Sequence, Tuple, Union
 
 from grpclib.metadata import Deadline
 from grpclib.utils import _service_name
@@ -29,6 +29,7 @@ from viam.proto.module import (
 )
 from viam.proto.robot import ResourceRPCSubtype
 from viam.resource.base import ResourceBase
+from viam.resource.multi_api import MultiAPIResource, to_multi_api_resource
 from viam.resource.registry import Registry
 from viam.resource.types import API, RESOURCE_TYPE_COMPONENT, RESOURCE_TYPE_SERVICE, Model, ResourceName, resource_name_from_string
 from viam.robot.client import RobotClient
@@ -121,7 +122,9 @@ class Module:
         for model in models:
             if not hasattr(model, "MODEL"):
                 raise TypeError(f"missing MODEL field on {model}. Resource implementations must define MODEL")
-            module.add_model_from_registry(model.API, model.MODEL)  # pyright: ignore [reportAttributeAccessIssue]
+            # A model registered with several APIs is added under each of them.
+            for api in Registry.apis_for_model(model.MODEL) or [model.API]:  # pyright: ignore [reportAttributeAccessIssue]
+                module.add_model_from_registry(api, model.MODEL)  # pyright: ignore [reportAttributeAccessIssue]
         await module.start()
 
     @classmethod
@@ -229,15 +232,53 @@ class Module:
         with self._lock:
             self._ready = ready
 
+    def _validate_multi_api_declaration(self, model: Model):
+        """Reject a model registered under several APIs without ``Registry.register_multi_api``.
+
+        viam-server treats a model advertised under more than one API as one resource and asks for it to be built once,
+        so the other APIs of a model registered separately would never be served.
+        """
+        registered = [key for key in Registry.REGISTERED_RESOURCE_CREATORS().keys() if key.split("/")[1] == str(model)]
+        if len(registered) > 1 and len(Registry.apis_for_model(model)) < 2:
+            raise ValidationError(
+                f"Model {model} is registered under multiple APIs but was not declared as one resource; "
+                "serve one model under several APIs with Registry.register_multi_api"
+            )
+
+    async def _stop_resource(self, resource: Union[ResourceBase, MultiAPIResource]):
+        subs = resource.subresources if isinstance(resource, MultiAPIResource) else [resource]
+        for sub in subs:
+            if isinstance(sub, Stoppable):
+                if iscoroutinefunction(sub.stop):
+                    await sub.stop()
+                else:
+                    sub.stop()
+
     async def add_resource(self, request: AddResourceRequest, *, deadline: Optional[Deadline] = None):
         dependencies = await self._get_dependencies(request.dependencies)
         config: ComponentConfig = request.config
         api = API.from_string(config.api)
         model = Model.from_string(config.model, ignore_errors=True)
+        self._validate_multi_api_declaration(model)
         creator = Registry.lookup_resource_creator(api, model)
-        resource = creator(config, dependencies)
+        resource: Union[ResourceBase, MultiAPIResource] = creator(config, dependencies)
         if deadline is not None and deadline.time_remaining() <= 0:
             raise TimeoutError("Deadline expired")
+
+        # viam-server asks for a model serving several APIs once, under the API in its config. Build it once and serve
+        # it under every API it was registered with.
+        apis = Registry.apis_for_model(model)
+        if len(apis) > 1:
+            try:
+                resource = to_multi_api_resource(resource, apis, config.name, model)
+                for sub in resource.subresources:
+                    update_log_level(sub.logger, config.log_configuration.level.upper())
+                self.server.register(resource)
+            except Exception:
+                await resource.close()
+                raise
+            return
+
         update_log_level(resource.logger, config.log_configuration.level.upper())
         self.server.register(resource)
 
@@ -246,27 +287,19 @@ class Module:
         api = API.from_string(config.api)
         name = config.name
         rn = ResourceName(namespace=api.namespace, type=api.resource_type, subtype=api.resource_subtype, name=name)
-        resource = self.server.get_resource(ResourceBase, rn)
-        if isinstance(resource, Stoppable):
-            if iscoroutinefunction(resource.stop):
-                await resource.stop()
-            else:
-                resource.stop()
+        resource = self.server.owner_of(rn)
+        await self._stop_resource(resource)
         add_request = AddResourceRequest(config=request.config, dependencies=request.dependencies)
         await self.server.remove_resource(rn)
         await self.add_resource(add_request)
 
     async def remove_resource(self, request: RemoveResourceRequest):
         rn = resource_name_from_string(request.name)
-        resource = self.server.get_resource(ResourceBase, rn)
-        if isinstance(resource, Stoppable):
-            try:
-                if iscoroutinefunction(resource.stop):
-                    await resource.stop()
-                else:
-                    resource.stop()
-            except Exception as e:
-                self.logger.warning(f"Could not remove resource named {resource.name}", exc_info=e)
+        resource = self.server.owner_of(rn)
+        try:
+            await self._stop_resource(resource)
+        except Exception as e:
+            self.logger.warning(f"Could not remove resource named {resource.name}", exc_info=e)
         await self.server.remove_resource(rn)
 
     async def ready(self, request: ReadyRequest) -> ReadyResponse:
