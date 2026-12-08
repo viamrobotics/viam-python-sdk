@@ -27,6 +27,7 @@ def _is_local(address: str) -> bool:
 EXAMPLES = [
     {"dir": "complex_module", "entry": "src/main.py", "client": "client.py"},
     {"dir": "easy_resource", "entry": "main.py"},
+    {"dir": "multi_api_module", "entry": "main.py"},
     {"dir": "optionaldepsmodule", "entry": "module.py"},
     {"dir": "simple_module", "entry": "src/main.py", "client": "client.py"},
     {"dir": "stubbed_model", "entry": "main.py"},
