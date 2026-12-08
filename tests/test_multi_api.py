@@ -7,6 +7,7 @@ from viam.components.arm import Arm
 from viam.components.camera import Camera
 from viam.components.camera.client import CameraClient
 from viam.components.camera.service import CameraRPCService
+from viam.components.component_base import ComponentBase
 from viam.components.gripper import Gripper
 from viam.components.motor import Motor
 from viam.components.motor.client import MotorClient
@@ -28,7 +29,7 @@ from viam.resource.easy_resource import EasyResource
 from viam.resource.manager import ResourceManager
 from viam.resource.multi_api import colliding_methods
 from viam.resource.registry import Registry, ResourceCreatorRegistration
-from viam.resource.types import Model, ModelFamily
+from viam.resource.types import API, Model, ModelFamily
 from viam.robot.client import RobotClient
 from viam.robot.service import RobotService
 from viam.utils import SensorReading
@@ -250,6 +251,33 @@ class TestCollidingMethods:
     def test_collision(self):
         assert colliding_methods([Camera, MovementSensor]) == {"get_properties": [Camera, MovementSensor]}
         assert set(colliding_methods([Motor, MovementSensor]).keys()) == {"get_position", "get_properties"}
+
+    def test_string_annotations(self):
+        # what a custom API looks like when its module uses ``from __future__ import annotations``
+        class Thermometer(ComponentBase):
+            API = API("acme", "component", "thermometer")
+
+            class Properties:
+                pass
+
+            async def get_readings(
+                self, *, extra: "Optional[Mapping[str, Any]]" = None, timeout: "Optional[float]" = None, **kwargs
+            ) -> "Mapping[str, SensorReading]": ...
+
+            async def get_properties(self) -> "Properties": ...
+
+        class Barometer(ComponentBase):
+            API = API("acme", "component", "barometer")
+
+            class Properties:
+                pass
+
+            async def get_properties(self) -> "Properties": ...
+
+        # the same return type as Sensor.get_readings, spelled as a string
+        assert colliding_methods([Sensor, Thermometer]) == {}
+        # the same text, but each names its own Properties class
+        assert colliding_methods([Thermometer, Barometer]) == {"get_properties": [Thermometer, Barometer]}
 
 
 class TestCompose:

@@ -5,7 +5,8 @@ This module holds the handle that represents such a resource, and the helpers fo
 """
 
 import inspect
-from typing import TYPE_CHECKING, Dict, List, Mapping, Optional, Sequence, Type, TypeVar, Union
+import sys
+from typing import TYPE_CHECKING, Any, Dict, List, Mapping, Optional, Sequence, Tuple, Type, TypeVar, Union
 
 from grpclib.client import Channel
 from typing_extensions import Self
@@ -296,7 +297,7 @@ def colliding_methods(resource_types: Sequence[type]) -> Dict[str, List[type]]:
     Returns:
         Dict[str, List[type]]: The classes that disagree, keyed by method name. Empty if there are none.
     """
-    definitions: Dict[str, Dict[type, str]] = {}
+    definitions: Dict[str, Dict[type, Tuple[Any, Any]]] = {}
     for resource_type in resource_types:
         for klass in resource_type.mro():
             # A class that every given type inherits (for example ComponentBase) defines the method once for all of them.
@@ -308,24 +309,35 @@ def colliding_methods(resource_types: Sequence[type]) -> Dict[str, List[type]]:
                 # Every resource shares the ResourceBase methods (do_command, get_status, close) by contract.
                 if method_name in _NON_API_METHODS or method_name in ResourceBase.__dict__:
                     continue
-                definitions.setdefault(method_name, {}).setdefault(resource_type, _call_shape(method))
+                definitions.setdefault(method_name, {}).setdefault(resource_type, _call_shape(method, klass))
 
     collisions: Dict[str, List[type]] = {}
     for method_name, by_type in definitions.items():
-        if len(set(by_type.values())) > 1:
+        shapes = list(by_type.values())
+        if any(shape != shapes[0] for shape in shapes[1:]):
             collisions[method_name] = list(by_type.keys())
     return collisions
 
 
-def _call_shape(method) -> str:
+def _call_shape(method, owner: type) -> Tuple[Any, Any]:
     """Describe how a method is called and what it returns, ignoring parameter annotations and defaults.
 
     ``extra: Dict[str, Any]`` and ``extra: Mapping[str, Any]`` are the same call, but a different parameter list
     or a different return type is not.
     """
     signature = inspect.signature(method)
-    parameters = [(parameter.name, parameter.kind.name) for parameter in signature.parameters.values()]
-    return f"{parameters} -> {signature.return_annotation!r}"
+    parameters = tuple((parameter.name, parameter.kind.name) for parameter in signature.parameters.values())
+    returns = signature.return_annotation
+    if isinstance(returns, str):
+        # A string annotation (for example under ``from __future__ import annotations``) names its type relative to the
+        # module and class that define the method. Resolve it there, so the same text in two classes is not taken for
+        # the same type, and a type spelled as a string still matches the same type spelled directly.
+        module = sys.modules.get(method.__module__)
+        try:
+            returns = eval(returns, dict(vars(module)) if module else {}, dict(vars(owner)))
+        except Exception:
+            pass
+    return parameters, returns
 
 
 def kinematic_apis(apis: Sequence[API]) -> List[API]:
