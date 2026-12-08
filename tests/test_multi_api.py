@@ -224,6 +224,21 @@ class TestRegistry:
         assert f"{Sensor.API}/{CAM_SENSOR_MODEL}" not in Registry.REGISTERED_RESOURCE_CREATORS()
         assert Registry.apis_for_model(CAM_SENSOR_MODEL) == []
 
+    def test_rejects_model_already_registered_under_another_api(self, registry):
+        Registry.register_resource_creator(Motor.API, CAM_SENSOR_MODEL, ResourceCreatorRegistration(new_cam_sensor))
+        with pytest.raises(ValueError, match="already registered under rdk:component:motor"):
+            Registry.register_multi_api([Sensor.API, Camera.API], CAM_SENSOR_MODEL, ResourceCreatorRegistration(new_cam_sensor))
+
+        assert f"{Sensor.API}/{CAM_SENSOR_MODEL}" not in Registry.REGISTERED_RESOURCE_CREATORS()
+        assert Registry.apis_for_model(CAM_SENSOR_MODEL) == []
+
+    def test_rejects_another_api_after_multi_api_registration(self, registry):
+        Registry.register_multi_api([Sensor.API, Camera.API], CAM_SENSOR_MODEL, ResourceCreatorRegistration(new_cam_sensor))
+        with pytest.raises(ValueError, match="cannot also be registered separately under rdk:component:motor"):
+            Registry.register_resource_creator(Motor.API, CAM_SENSOR_MODEL, ResourceCreatorRegistration(new_cam_sensor))
+
+        assert f"{Motor.API}/{CAM_SENSOR_MODEL}" not in Registry.REGISTERED_RESOURCE_CREATORS()
+
 
 class TestCollidingMethods:
     def test_no_collision(self):

@@ -106,12 +106,19 @@ class Registry:
 
         Raises:
             DuplicateResourceError: Raised if the API and Model pairing is already registered
+            ValueError: Raised if the Model was registered with ``register_multi_api`` for a set of APIs that does not include this one
             ValidationError: Raised if registration does not have creator
         """
         key = f"{api}/{model}"
         with cls._lock:
             if key in cls._RESOURCES:
                 raise DuplicateResourceError(key)
+            multi_api = cls._MULTI_API_MODELS.get(str(model))
+            if multi_api is not None and api not in multi_api:
+                raise ValueError(
+                    f"Model {model} is registered as one resource serving {', '.join(str(a) for a in multi_api)}; "
+                    f"it cannot also be registered separately under {api}"
+                )
 
             if registration.creator:
                 cls._RESOURCES[key] = registration
@@ -144,7 +151,8 @@ class Registry:
             registration (ResourceCreatorRegistration): The registration functions of the model
 
         Raises:
-            ValueError: Raised if ``apis`` is empty or holds more than one of arm, gantry and gripper
+            ValueError: Raised if ``apis`` is empty, holds more than one of arm, gantry and gripper, or the Model is
+                already registered under an API outside ``apis``
             DuplicateResourceError: Raised if the Model is already registered for one of the APIs
             ValidationError: Raised if registration does not have creator
         """
@@ -169,6 +177,16 @@ class Registry:
                 key = f"{api}/{model}"
                 if key in cls._RESOURCES:
                     raise DuplicateResourceError(key)
+            if len(unique_apis) > 1:
+                # viam-server builds a model advertised under several APIs once, so an API registered outside this set
+                # would never be served.
+                for key in cls._RESOURCES:
+                    other_api, other_model = key.split("/")
+                    if other_model == str(model) and other_api not in [str(api) for api in unique_apis]:
+                        raise ValueError(
+                            f"Model {model} is already registered under {other_api}; "
+                            "register every API it serves in one register_multi_api call"
+                        )
             for api in unique_apis:
                 cls._RESOURCES[f"{api}/{model}"] = registration
             if len(unique_apis) > 1:
