@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from threading import Lock
-from typing import TYPE_CHECKING, Callable, ClassVar, Dict, Generic, Mapping, Type, TypeVar
+from typing import TYPE_CHECKING, Callable, ClassVar, Dict, Generic, List, Mapping, Sequence, Type, TypeVar
 
 from grpclib.client import Channel
 
@@ -72,6 +72,7 @@ class Registry:
 
     _APIS: ClassVar[Dict["API", ResourceRegistration]] = {}
     _RESOURCES: ClassVar[Dict[str, ResourceCreatorRegistration]] = {}
+    _MULTI_API_MODELS: ClassVar[Dict[str, List["API"]]] = {}
     _lock: ClassVar[Lock] = Lock()
 
     @classmethod
@@ -116,6 +117,76 @@ class Registry:
                 cls._RESOURCES[key] = registration
             else:
                 raise ValidationError("A creator function was not provided")
+
+    @classmethod
+    def register_multi_api(cls, apis: Sequence["API"], model: "Model", registration: ResourceCreatorRegistration):
+        """Register one ``Model`` that serves one or more APIs as a single resource.
+
+        The resource is created once and served under every API in ``apis``. The creator returns either one object
+        that implements every API, or the result of ``viam.resource.compose`` when two of the APIs define the same
+        method differently.
+
+        ::
+
+            class CamSensor(Sensor, Camera):
+                MODEL = Model(ModelFamily("acme", "camera"), "imu")
+                ...
+
+            Registry.register_multi_api(
+                [Sensor.API, Camera.API],
+                CamSensor.MODEL,
+                ResourceCreatorRegistration(CamSensor.new, CamSensor.validate_config),
+            )
+
+        Args:
+            apis (Sequence[API]): The APIs the model serves
+            model (Model): The Model of the resource
+            registration (ResourceCreatorRegistration): The registration functions of the model
+
+        Raises:
+            ValueError: Raised if ``apis`` is empty or holds more than one of arm, gantry and gripper
+            DuplicateResourceError: Raised if the Model is already registered for one of the APIs
+            ValidationError: Raised if registration does not have creator
+        """
+        from .multi_api import kinematic_apis
+
+        unique_apis: List["API"] = []
+        for api in apis:
+            if api not in unique_apis:
+                unique_apis.append(api)
+        if not unique_apis:
+            raise ValueError(f"register_multi_api requires at least one API for model {model}")
+        kinematic = kinematic_apis(unique_apis)
+        if len(kinematic) > 1:
+            raise ValueError(
+                f"Model {model} registers {len(kinematic)} kinematic APIs; a model may serve at most one of arm, gantry and gripper"
+            )
+        if not registration.creator:
+            raise ValidationError("A creator function was not provided")
+
+        with cls._lock:
+            for api in unique_apis:
+                key = f"{api}/{model}"
+                if key in cls._RESOURCES:
+                    raise DuplicateResourceError(key)
+            for api in unique_apis:
+                cls._RESOURCES[f"{api}/{model}"] = registration
+            if len(unique_apis) > 1:
+                cls._MULTI_API_MODELS[str(model)] = sorted(unique_apis, key=str)
+
+    @classmethod
+    def apis_for_model(cls, model: "Model") -> List["API"]:
+        """Get the APIs a ``Model`` was registered with through ``register_multi_api``.
+
+        Args:
+            model (Model): The Model of the resource
+
+        Returns:
+            List[API]: The APIs the model serves as one resource, sorted by their string form. Empty if the model
+            serves a single API.
+        """
+        with cls._lock:
+            return list(cls._MULTI_API_MODELS.get(str(model), []))
 
     @classmethod
     def lookup_api(cls, api: "API") -> ResourceRegistration:
