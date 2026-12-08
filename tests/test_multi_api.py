@@ -641,18 +641,35 @@ class TestModule:
 
 
 class TestEasyResource:
-    def test_registers_every_inherited_api(self, registry):
+    def test_inheriting_two_apis_registers_under_the_first_only(self, registry):
         class EasyCamSensor(CamSensor, EasyResource):
             MODEL = "acme:demo:easycamsensor"
 
-        assert Registry.apis_for_model(EasyCamSensor.MODEL) == [Camera.API, Sensor.API]
-        assert Registry.lookup_resource_creator(Sensor.API, EasyCamSensor.MODEL) == EasyCamSensor.new
-        assert Registry.lookup_resource_creator(Camera.API, EasyCamSensor.MODEL) == EasyCamSensor.new
+        # APIs with a colliding method are no obstacle either, since only one is served
+        class EasyCamImu(CameraSide, MovementSensorSide, EasyResource):
+            MODEL = "acme:demo:easycamimu"
 
-    def test_rejects_apis_with_a_colliding_method(self, registry):
-        with pytest.raises(TypeError, match="get_properties.*compose"):
+        registered = Registry.REGISTERED_RESOURCE_CREATORS()
+        assert {key for key in registered if "easycam" in key} == {
+            f"{Sensor.API}/{EasyCamSensor.MODEL}",
+            f"{Camera.API}/{EasyCamImu.MODEL}",
+        }
+        assert Registry.apis_for_model(EasyCamSensor.MODEL) == []  # type: ignore
+        assert Registry.apis_for_model(EasyCamImu.MODEL) == []  # type: ignore
 
-            class EasyCamImu(CameraSide, MovementSensorSide, EasyResource):
-                MODEL = "acme:demo:easycamimu"
+    async def test_registered_explicitly_serves_every_api(self, registry):
+        class EasyCamSensor(CamSensor, EasyResource, register=False):
+            MODEL = "acme:demo:easycamsensor"
 
-        assert Registry.apis_for_model(Model.from_string("acme:demo:easycamimu")) == []
+        model: Model = EasyCamSensor.MODEL  # type: ignore
+        Registry.register_multi_api(
+            [Sensor.API, Camera.API],
+            model,
+            ResourceCreatorRegistration(EasyCamSensor.new, EasyCamSensor.validate_config),  # type: ignore
+        )
+        assert Registry.apis_for_model(model) == [Camera.API, Sensor.API]
+
+        module = Module("some_fake_address")
+        await module.add_resource(AddResourceRequest(config=config("combo", model, "rdk:component:sensor")))
+        assert set(module.server.resources.keys()) == {Sensor.get_resource_name("combo"), Camera.get_resource_name("combo")}
+        assert isinstance(module.server.get_resource(Camera, Camera.get_resource_name("combo")), EasyCamSensor)
