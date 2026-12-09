@@ -657,19 +657,41 @@ class TestEasyResource:
         assert Registry.apis_for_model(EasyCamSensor.MODEL) == []  # type: ignore
         assert Registry.apis_for_model(EasyCamImu.MODEL) == []  # type: ignore
 
-    async def test_registered_explicitly_serves_every_api(self, registry):
-        class EasyCamSensor(CamSensor, EasyResource, register=False):
+    async def test_multi_api_registers_every_inherited_api(self, registry):
+        class EasyCamSensor(CamSensor, EasyResource, multi_api=True):
             MODEL = "acme:demo:easycamsensor"
 
         model: Model = EasyCamSensor.MODEL  # type: ignore
-        Registry.register_multi_api(
-            [Sensor.API, Camera.API],
-            model,
-            ResourceCreatorRegistration(EasyCamSensor.new, EasyCamSensor.validate_config),  # type: ignore
-        )
         assert Registry.apis_for_model(model) == [Camera.API, Sensor.API]
+        assert Registry.lookup_resource_creator(Sensor.API, model) == EasyCamSensor.new
+        assert Registry.lookup_resource_creator(Camera.API, model) == EasyCamSensor.new
 
         module = Module("some_fake_address")
         await module.add_resource(AddResourceRequest(config=config("combo", model, "rdk:component:sensor")))
         assert set(module.server.resources.keys()) == {Sensor.get_resource_name("combo"), Camera.get_resource_name("combo")}
         assert isinstance(module.server.get_resource(Camera, Camera.get_resource_name("combo")), EasyCamSensor)
+
+    def test_multi_api_is_kept_by_subclasses(self, registry):
+        class Base(CamSensor, EasyResource, register=False, multi_api=True):
+            MODEL = "acme:demo:base"
+
+        class Derived(Base):
+            MODEL = "acme:demo:derived"
+
+        assert Registry.apis_for_model(Derived.MODEL) == [Camera.API, Sensor.API]  # type: ignore
+        assert not any("acme:demo:base" in key for key in Registry.REGISTERED_RESOURCE_CREATORS())
+
+    def test_multi_api_with_one_api_is_an_ordinary_registration(self, registry):
+        class EasyCamera(CameraSide, EasyResource, multi_api=True):
+            MODEL = "acme:demo:easycamera"
+
+        assert Registry.apis_for_model(EasyCamera.MODEL) == []  # type: ignore
+        assert f"{Camera.API}/{EasyCamera.MODEL}" in Registry.REGISTERED_RESOURCE_CREATORS()
+
+    def test_multi_api_rejects_apis_with_a_colliding_method(self, registry):
+        with pytest.raises(TypeError, match="get_properties.*compose"):
+
+            class EasyCamImu(CameraSide, MovementSensorSide, EasyResource, multi_api=True):
+                MODEL = "acme:demo:easycamimu"
+
+        assert not any("easycamimu" in key for key in Registry.REGISTERED_RESOURCE_CREATORS())

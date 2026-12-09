@@ -3,7 +3,7 @@
 A module with two models that each serve more than one API as a single resource.
 
 - ``CameraSensor`` is one class that is both a sensor and a camera. The two APIs share no conflicting methods,
-  so plain inheritance is enough. It is defined with ``register=False`` and registered under both APIs below.
+  so plain inheritance is enough. ``multi_api=True`` registers it under both.
 - ``viam:multi-api-example:camera-imu`` is a camera and a movement sensor. Both APIs define ``get_properties``
   with different return types, so one class cannot be both. Each API gets its own small class that forwards
   to the shared device, and ``compose`` joins them into one resource.
@@ -33,11 +33,11 @@ PIXEL = bytes.fromhex(
 )
 
 
-class CameraSensor(Sensor, Camera, EasyResource, register=False):
+class CameraSensor(Sensor, Camera, EasyResource, multi_api=True):
     """One device that reports readings and images.
 
-    EasyResource on its own registers a model under one API, so this class skips that and is registered under both
-    APIs at the bottom of the file.
+    EasyResource on its own registers a model under the first API it inherits. ``multi_api=True`` registers it under
+    both, as one resource.
     """
 
     MODEL = "viam:multi-api-example:camera-sensor"
@@ -154,12 +154,6 @@ def new_camera_imu(config: ComponentConfig, dependencies: Mapping[ResourceName, 
     device = Device(config.name)
     return compose({Camera: DeviceCamera(device), MovementSensor: DeviceMovementSensor(device)})
 
-
-Registry.register_multi_api(
-    [Sensor.API, Camera.API],
-    CameraSensor.MODEL,
-    ResourceCreatorRegistration(CameraSensor.new, CameraSensor.validate_config),  # pyright: ignore [reportArgumentType]
-)
 
 Registry.register_multi_api(
     [Camera.API, MovementSensor.API],
