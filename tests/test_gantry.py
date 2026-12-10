@@ -5,6 +5,8 @@ from viam.components.gantry.service import GantryRPCService
 from viam.proto.common import (
     DoCommandRequest,
     DoCommandResponse,
+    Get3DModelsRequest,
+    Get3DModelsResponse,
     GetGeometriesRequest,
     GetGeometriesResponse,
     GetKinematicsRequest,
@@ -30,7 +32,7 @@ from viam.resource.manager import ResourceManager
 from viam.utils import dict_to_struct, struct_to_dict
 
 from . import expected_grpc_timeout
-from .mocks.components import GEOMETRIES, MockGantry
+from .mocks.components import GEOMETRIES, MODELS_3D, MockGantry
 
 
 class TestGantry:
@@ -104,6 +106,10 @@ class TestGantry:
     async def test_get_geometries(self):
         geometries = await self.gantry.get_geometries()
         assert geometries == GEOMETRIES
+
+    async def test_get_3d_models(self):
+        models = await self.gantry.get_3d_models()
+        assert models == MODELS_3D
 
 
 class TestService:
@@ -206,6 +212,13 @@ class TestService:
             request = GetGeometriesRequest(name=self.gantry.name)
             response: GetGeometriesResponse = await client.GetGeometries(request)
             assert [geometry for geometry in response.geometries] == GEOMETRIES
+
+    async def test_get_3d_models(self):
+        async with ChannelFor([self.service]) as channel:
+            client = GantryServiceStub(channel)
+            request = Get3DModelsRequest(name=self.gantry.name)
+            response: Get3DModelsResponse = await client.Get3DModels(request)
+            assert dict(response.models) == MODELS_3D
 
 
 class TestClient:
@@ -310,3 +323,9 @@ class TestClient:
             client = GantryClient(self.gantry.name, channel)
             geometries = await client.get_geometries()
             assert geometries == GEOMETRIES
+
+    async def test_get_3d_models(self):
+        async with ChannelFor([self.service]) as channel:
+            client = GantryClient(self.gantry.name, channel)
+            models = await client.get_3d_models()
+            assert models == MODELS_3D

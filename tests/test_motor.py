@@ -7,7 +7,15 @@ from grpclib.testing import ChannelFor
 from viam.components.generic.service import GenericRPCService
 from viam.components.motor import Motor, MotorClient
 from viam.components.motor.service import MotorRPCService
-from viam.proto.common import DoCommandRequest, DoCommandResponse, GetGeometriesRequest, GetStatusRequest, GetStatusResponse
+from viam.proto.common import (
+    DoCommandRequest,
+    DoCommandResponse,
+    Get3DModelsRequest,
+    Get3DModelsResponse,
+    GetGeometriesRequest,
+    GetStatusRequest,
+    GetStatusResponse,
+)
 from viam.proto.component.motor import (
     GetPositionRequest,
     GetPositionResponse,
@@ -31,6 +39,7 @@ from viam.utils import dict_to_struct, struct_to_dict
 
 from . import expected_grpc_timeout
 from .mocks import create_mock_subclass
+from .mocks.components import MODELS_3D
 
 
 @pytest.fixture(scope="function")
@@ -196,6 +205,15 @@ class TestService:
             await client.GetGeometries(request, timeout=DEFAULT_TIMEOUT)
             cast(AsyncMock, motor.get_geometries).assert_called_once_with(extra=DEFAULT_EXTRA, timeout=DEFAULT_TIMEOUT_APPROX)
 
+    async def test_get_3d_models(self, motor: Motor, service: MotorRPCService):
+        cast(AsyncMock, motor.get_3d_models).return_value = MODELS_3D
+        async with ChannelFor([service]) as channel:
+            client = MotorServiceStub(channel)
+            request = Get3DModelsRequest(name=motor.name, extra=DEFAULT_EXTRA_STRUCT)
+            response: Get3DModelsResponse = await client.Get3DModels(request, timeout=DEFAULT_TIMEOUT)
+            assert dict(response.models) == MODELS_3D
+            cast(AsyncMock, motor.get_3d_models).assert_called_once_with(extra=DEFAULT_EXTRA, timeout=DEFAULT_TIMEOUT_APPROX)
+
 
 class TestClient:
     async def test_set_power(self, motor: Motor, service: MotorRPCService):
@@ -321,3 +339,11 @@ class TestClient:
             client = MotorClient(motor.name, channel)
             await client.get_geometries(extra=DEFAULT_EXTRA, timeout=DEFAULT_TIMEOUT, metadata=DEFAULT_METADATA)
             cast(AsyncMock, motor.get_geometries).assert_called_once_with(extra=DEFAULT_EXTRA, timeout=DEFAULT_TIMEOUT_APPROX)
+
+    async def test_get_3d_models(self, motor: Motor, service: MotorRPCService):
+        cast(AsyncMock, motor.get_3d_models).return_value = MODELS_3D
+        async with ChannelFor([service]) as channel:
+            client = MotorClient(motor.name, channel)
+            models = await client.get_3d_models(extra=DEFAULT_EXTRA, timeout=DEFAULT_TIMEOUT, metadata=DEFAULT_METADATA)
+            assert models == MODELS_3D
+            cast(AsyncMock, motor.get_3d_models).assert_called_once_with(extra=DEFAULT_EXTRA, timeout=DEFAULT_TIMEOUT_APPROX)

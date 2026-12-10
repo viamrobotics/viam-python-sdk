@@ -6,7 +6,7 @@ from typing_extensions import Self
 
 from viam.errors import MethodNotImplementedError
 from viam.logging import getLogger
-from viam.proto.common import Geometry
+from viam.proto.common import Geometry, Mesh
 from viam.resource.base import ResourceBase
 
 if TYPE_CHECKING:
@@ -75,3 +75,16 @@ class ComponentBase(abc.ABC, ResourceBase):
             List[Geometry]: The geometries associated with the Component.
         """
         raise MethodNotImplementedError("get_geometries")
+
+    async def get_3d_models(self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None) -> Mapping[str, Mesh]:
+        """
+        Get all 3D models associated with the component, keyed by name.
+
+        ::
+
+            models = await component.get_3d_models()
+
+        Returns:
+            Mapping[str, Mesh]: The 3D models associated with the Component, keyed by name.
+        """
+        raise MethodNotImplementedError("get_3d_models")

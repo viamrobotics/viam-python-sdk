@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Callable, ClassVar, Mapping, Optional, Protoco
 from typing_extensions import Self
 
 from viam.proto.app.robot import ComponentConfig
-from viam.proto.common import GetGeometriesRequest, GetGeometriesResponse, ResourceName
+from viam.proto.common import Get3DModelsRequest, Get3DModelsResponse, GetGeometriesRequest, GetGeometriesResponse, ResourceName
 
 if TYPE_CHECKING:
     from .base import ResourceBase
@@ -205,3 +205,10 @@ class SupportsGetGeometries(Protocol):
     """The SupportsGetGeometries protocol defines the requirements for a resource to call get_geometries."""
 
     async def GetGeometries(self, request: GetGeometriesRequest, *, timeout: Optional[float] = None, **kwargs) -> GetGeometriesResponse: ...
+
+
+@runtime_checkable
+class SupportsGet3DModels(Protocol):
+    """The SupportsGet3DModels protocol defines the requirements for a resource to call get_3d_models."""
+
+    async def Get3DModels(self, request: Get3DModelsRequest, *, timeout: Optional[float] = None, **kwargs) -> Get3DModelsResponse: ...
