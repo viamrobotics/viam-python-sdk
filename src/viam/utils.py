@@ -32,8 +32,8 @@ def primitive_to_value(v: ValueTypes) -> Value:
     - Number
     - Bool
     - String
-    - Dict
-    - List
+    - Dict (any Mapping)
+    - List or tuple
     - Bytes
 
     Args:
@@ -53,7 +53,7 @@ def primitive_to_value(v: ValueTypes) -> Value:
         return Value(number_value=float(v))
     if isinstance(v, str):
         return Value(string_value=v)
-    if isinstance(v, Dict):
+    if isinstance(v, Mapping):
         sv: Dict[str, Value] = {}
         for key, value in v.items():
             if not isinstance(key, str):
@@ -61,7 +61,7 @@ def primitive_to_value(v: ValueTypes) -> Value:
             sv[key] = primitive_to_value(value)
         struct = Struct(fields=sv)
         return Value(struct_value=struct)
-    if isinstance(v, List):
+    if isinstance(v, (list, tuple)):
         lv = []
         for vv in v:
             lv.append(primitive_to_value(vv))
