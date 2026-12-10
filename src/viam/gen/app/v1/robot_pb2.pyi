@@ -499,6 +499,7 @@ class ServiceConfig(_message.Message):
     API_FIELD_NUMBER: _builtins.int
     SERVICE_CONFIGS_FIELD_NUMBER: _builtins.int
     LOG_CONFIGURATION_FIELD_NUMBER: _builtins.int
+    FRAME_FIELD_NUMBER: _builtins.int
     name: _builtins.str
     namespace: _builtins.str
     'deprecated; use api'
@@ -523,13 +524,19 @@ class ServiceConfig(_message.Message):
     def log_configuration(self) -> Global___LogConfiguration:
         ...
 
-    def __init__(self, *, name: _builtins.str=..., namespace: _builtins.str=..., type: _builtins.str=..., attributes: _struct_pb2.Struct | None=..., depends_on: _abc.Iterable[_builtins.str] | None=..., model: _builtins.str=..., api: _builtins.str=..., service_configs: _abc.Iterable[Global___ResourceLevelServiceConfig] | None=..., log_configuration: Global___LogConfiguration | None=...) -> None:
+    @_builtins.property
+    def frame(self) -> Global___Frame:
+        """A composite can serve a component API while configured under a service API, so a service may
+        carry a frame for the frame system, same as a component.
+        """
+
+    def __init__(self, *, name: _builtins.str=..., namespace: _builtins.str=..., type: _builtins.str=..., attributes: _struct_pb2.Struct | None=..., depends_on: _abc.Iterable[_builtins.str] | None=..., model: _builtins.str=..., api: _builtins.str=..., service_configs: _abc.Iterable[Global___ResourceLevelServiceConfig] | None=..., log_configuration: Global___LogConfiguration | None=..., frame: Global___Frame | None=...) -> None:
         ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal['attributes', b'attributes', 'log_configuration', b'log_configuration']
+    _HasFieldArgType: _TypeAlias = _typing.Literal['attributes', b'attributes', 'frame', b'frame', 'log_configuration', b'log_configuration']
 
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool:
         ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal['api', b'api', 'attributes', b'attributes', 'depends_on', b'depends_on', 'log_configuration', b'log_configuration', 'model', b'model', 'name', b'name', 'namespace', b'namespace', 'service_configs', b'service_configs', 'type', b'type']
+    _ClearFieldArgType: _TypeAlias = _typing.Literal['api', b'api', 'attributes', b'attributes', 'depends_on', b'depends_on', 'frame', b'frame', 'log_configuration', b'log_configuration', 'model', b'model', 'name', b'name', 'namespace', b'namespace', 'service_configs', b'service_configs', 'type', b'type']
 
     def ClearField(self, field_name: _ClearFieldArgType) -> None:
         ...

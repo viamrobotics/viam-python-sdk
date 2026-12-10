@@ -4862,6 +4862,49 @@ class MLModelMetadata(_message.Message):
 Global___MLModelMetadata: _TypeAlias = MLModelMetadata
 
 @_typing.final
+class FileVersion(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+    VERSION_FIELD_NUMBER: _builtins.int
+    CREATED_ON_FIELD_NUMBER: _builtins.int
+    version: _builtins.str
+
+    @_builtins.property
+    def created_on(self) -> _timestamp_pb2.Timestamp:
+        ...
+
+    def __init__(self, *, version: _builtins.str=..., created_on: _timestamp_pb2.Timestamp | None=...) -> None:
+        ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal['created_on', b'created_on']
+
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool:
+        ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal['created_on', b'created_on', 'version', b'version']
+
+    def ClearField(self, field_name: _ClearFieldArgType) -> None:
+        ...
+Global___FileVersion: _TypeAlias = FileVersion
+
+@_typing.final
+class FileMetadata(_message.Message):
+    """Metadata of a registry item whose type is PACKAGE_TYPE_ARCHIVE: files to deploy to machines.
+    Each version is an archive package.
+    """
+    DESCRIPTOR: _descriptor.Descriptor
+    VERSIONS_FIELD_NUMBER: _builtins.int
+
+    @_builtins.property
+    def versions(self) -> _containers.RepeatedCompositeFieldContainer[Global___FileVersion]:
+        """A list of package versions for a file registry item"""
+
+    def __init__(self, *, versions: _abc.Iterable[Global___FileVersion] | None=...) -> None:
+        ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal['versions', b'versions']
+
+    def ClearField(self, field_name: _ClearFieldArgType) -> None:
+        ...
+Global___FileMetadata: _TypeAlias = FileMetadata
+
+@_typing.final
 class MLTrainingVersion(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
     VERSION_FIELD_NUMBER: _builtins.int
@@ -5016,6 +5059,7 @@ class RegistryItem(_message.Message):
     MODULE_METADATA_FIELD_NUMBER: _builtins.int
     ML_MODEL_METADATA_FIELD_NUMBER: _builtins.int
     ML_TRAINING_METADATA_FIELD_NUMBER: _builtins.int
+    FILE_METADATA_FIELD_NUMBER: _builtins.int
     CREATED_AT_FIELD_NUMBER: _builtins.int
     UPDATED_AT_FIELD_NUMBER: _builtins.int
     DEPRECATED_STATUS_FIELD_NUMBER: _builtins.int
@@ -5058,6 +5102,10 @@ class RegistryItem(_message.Message):
         ...
 
     @_builtins.property
+    def file_metadata(self) -> Global___FileMetadata:
+        ...
+
+    @_builtins.property
     def created_at(self) -> _timestamp_pb2.Timestamp:
         """When the item was created"""
 
@@ -5075,13 +5123,13 @@ class RegistryItem(_message.Message):
         This is unset when no cost has been configured for the item.
         """
 
-    def __init__(self, *, item_id: _builtins.str=..., organization_id: _builtins.str=..., public_namespace: _builtins.str=..., name: _builtins.str=..., type: _packages_pb2.PackageType.ValueType=..., visibility: Global___Visibility.ValueType=..., url: _builtins.str=..., description: _builtins.str=..., total_robot_usage: _builtins.int=..., total_external_robot_usage: _builtins.int=..., total_organization_usage: _builtins.int=..., total_external_organization_usage: _builtins.int=..., module_metadata: Global___ModuleMetadata | None=..., ml_model_metadata: Global___MLModelMetadata | None=..., ml_training_metadata: Global___MLTrainingMetadata | None=..., created_at: _timestamp_pb2.Timestamp | None=..., updated_at: _timestamp_pb2.Timestamp | None=..., deprecated_status: Global___DeprecatedStatus | None=..., billing: Global___RegistryItemBilling | None=...) -> None:
+    def __init__(self, *, item_id: _builtins.str=..., organization_id: _builtins.str=..., public_namespace: _builtins.str=..., name: _builtins.str=..., type: _packages_pb2.PackageType.ValueType=..., visibility: Global___Visibility.ValueType=..., url: _builtins.str=..., description: _builtins.str=..., total_robot_usage: _builtins.int=..., total_external_robot_usage: _builtins.int=..., total_organization_usage: _builtins.int=..., total_external_organization_usage: _builtins.int=..., module_metadata: Global___ModuleMetadata | None=..., ml_model_metadata: Global___MLModelMetadata | None=..., ml_training_metadata: Global___MLTrainingMetadata | None=..., file_metadata: Global___FileMetadata | None=..., created_at: _timestamp_pb2.Timestamp | None=..., updated_at: _timestamp_pb2.Timestamp | None=..., deprecated_status: Global___DeprecatedStatus | None=..., billing: Global___RegistryItemBilling | None=...) -> None:
         ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal['_billing', b'_billing', '_deprecated_status', b'_deprecated_status', 'billing', b'billing', 'created_at', b'created_at', 'deprecated_status', b'deprecated_status', 'metadata', b'metadata', 'ml_model_metadata', b'ml_model_metadata', 'ml_training_metadata', b'ml_training_metadata', 'module_metadata', b'module_metadata', 'updated_at', b'updated_at']
+    _HasFieldArgType: _TypeAlias = _typing.Literal['_billing', b'_billing', '_deprecated_status', b'_deprecated_status', 'billing', b'billing', 'created_at', b'created_at', 'deprecated_status', b'deprecated_status', 'file_metadata', b'file_metadata', 'metadata', b'metadata', 'ml_model_metadata', b'ml_model_metadata', 'ml_training_metadata', b'ml_training_metadata', 'module_metadata', b'module_metadata', 'updated_at', b'updated_at']
 
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool:
         ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal['_billing', b'_billing', '_deprecated_status', b'_deprecated_status', 'billing', b'billing', 'created_at', b'created_at', 'deprecated_status', b'deprecated_status', 'description', b'description', 'item_id', b'item_id', 'metadata', b'metadata', 'ml_model_metadata', b'ml_model_metadata', 'ml_training_metadata', b'ml_training_metadata', 'module_metadata', b'module_metadata', 'name', b'name', 'organization_id', b'organization_id', 'public_namespace', b'public_namespace', 'total_external_organization_usage', b'total_external_organization_usage', 'total_external_robot_usage', b'total_external_robot_usage', 'total_organization_usage', b'total_organization_usage', 'total_robot_usage', b'total_robot_usage', 'type', b'type', 'updated_at', b'updated_at', 'url', b'url', 'visibility', b'visibility']
+    _ClearFieldArgType: _TypeAlias = _typing.Literal['_billing', b'_billing', '_deprecated_status', b'_deprecated_status', 'billing', b'billing', 'created_at', b'created_at', 'deprecated_status', b'deprecated_status', 'description', b'description', 'file_metadata', b'file_metadata', 'item_id', b'item_id', 'metadata', b'metadata', 'ml_model_metadata', b'ml_model_metadata', 'ml_training_metadata', b'ml_training_metadata', 'module_metadata', b'module_metadata', 'name', b'name', 'organization_id', b'organization_id', 'public_namespace', b'public_namespace', 'total_external_organization_usage', b'total_external_organization_usage', 'total_external_robot_usage', b'total_external_robot_usage', 'total_organization_usage', b'total_organization_usage', 'total_robot_usage', b'total_robot_usage', 'type', b'type', 'updated_at', b'updated_at', 'url', b'url', 'visibility', b'visibility']
 
     def ClearField(self, field_name: _ClearFieldArgType) -> None:
         ...
@@ -5089,7 +5137,7 @@ class RegistryItem(_message.Message):
     _WhichOneofArgType__billing: _TypeAlias = _typing.Literal['_billing', b'_billing']
     _WhichOneofReturnType__deprecated_status: _TypeAlias = _typing.Literal['deprecated_status']
     _WhichOneofArgType__deprecated_status: _TypeAlias = _typing.Literal['_deprecated_status', b'_deprecated_status']
-    _WhichOneofReturnType_metadata: _TypeAlias = _typing.Literal['module_metadata', 'ml_model_metadata', 'ml_training_metadata']
+    _WhichOneofReturnType_metadata: _TypeAlias = _typing.Literal['module_metadata', 'ml_model_metadata', 'ml_training_metadata', 'file_metadata']
     _WhichOneofArgType_metadata: _TypeAlias = _typing.Literal['metadata', b'metadata']
 
     @_typing.overload
@@ -5286,7 +5334,9 @@ class ListRegistryItemsRequest(_message.Message):
 
     @_builtins.property
     def types(self) -> _containers.RepeatedScalarFieldContainer[_packages_pb2.PackageType.ValueType]:
-        ...
+        """The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+        file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+        """
 
     @_builtins.property
     def visibilities(self) -> _containers.RepeatedScalarFieldContainer[Global___Visibility.ValueType]:

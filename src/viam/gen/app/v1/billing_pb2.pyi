@@ -56,7 +56,11 @@ class _UsageCostTypeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_UsageCo
     def USAGE_COST_TYPE_DATA_EGRESS(self) -> _UsageCostType.ValueType:
         ...
     USAGE_COST_TYPE_REMOTE_CONTROL: _UsageCostType.ValueType
-    USAGE_COST_TYPE_STANDARD_COMPUTE: _UsageCostType.ValueType
+
+    @_builtins.property
+    @_deprecated('This enum value has been marked as deprecated using proto enum value options.')
+    def USAGE_COST_TYPE_STANDARD_COMPUTE(self) -> _UsageCostType.ValueType:
+        ...
 
     @_builtins.property
     @_deprecated('This enum value has been marked as deprecated using proto enum value options.')
@@ -91,6 +95,20 @@ class _UsageCostTypeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_UsageCo
     USAGE_COST_TYPE_SIMULATION_COMPUTE: _UsageCostType.ValueType
     USAGE_COST_TYPE_AI_USAGE: _UsageCostType.ValueType
 
+    @_builtins.property
+    @_deprecated('This enum value has been marked as deprecated using proto enum value options.')
+    def USAGE_COST_TYPE_ML_TRAINING_COMPUTE(self) -> _UsageCostType.ValueType:
+        ...
+
+    @_builtins.property
+    @_deprecated('This enum value has been marked as deprecated using proto enum value options.')
+    def USAGE_COST_TYPE_CUSTOM_ML_TRAINING_COMPUTE(self) -> _UsageCostType.ValueType:
+        ...
+    USAGE_COST_TYPE_ML_INFERENCE_COMPUTE: _UsageCostType.ValueType
+    USAGE_COST_TYPE_TABULAR_DATA_QUERY_COMPUTE: _UsageCostType.ValueType
+    USAGE_COST_TYPE_VISION_TRAINING_COMPUTE: _UsageCostType.ValueType
+    USAGE_COST_TYPE_POLICY_TRAINING_COMPUTE: _UsageCostType.ValueType
+
 class UsageCostType(_UsageCostType, metaclass=_UsageCostTypeEnumTypeWrapper):
     ...
 USAGE_COST_TYPE_UNSPECIFIED: UsageCostType.ValueType
@@ -123,6 +141,12 @@ USAGE_COST_TYPE_PIPELINE_SINK_COMPUTE: UsageCostType.ValueType
 USAGE_COST_TYPE_PREMIUM_MODULE: UsageCostType.ValueType
 USAGE_COST_TYPE_SIMULATION_COMPUTE: UsageCostType.ValueType
 USAGE_COST_TYPE_AI_USAGE: UsageCostType.ValueType
+USAGE_COST_TYPE_ML_TRAINING_COMPUTE: UsageCostType.ValueType
+USAGE_COST_TYPE_CUSTOM_ML_TRAINING_COMPUTE: UsageCostType.ValueType
+USAGE_COST_TYPE_ML_INFERENCE_COMPUTE: UsageCostType.ValueType
+USAGE_COST_TYPE_TABULAR_DATA_QUERY_COMPUTE: UsageCostType.ValueType
+USAGE_COST_TYPE_VISION_TRAINING_COMPUTE: UsageCostType.ValueType
+USAGE_COST_TYPE_POLICY_TRAINING_COMPUTE: UsageCostType.ValueType
 Global___UsageCostType: _TypeAlias = UsageCostType
 
 class _SourceType:
