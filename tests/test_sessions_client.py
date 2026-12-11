@@ -1,5 +1,6 @@
 import asyncio
 import socket
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from typing import List
@@ -120,6 +121,27 @@ async def test_sessions_heartbeat_thread_blocked():
     shutdown_signal.set()
     client.reset()
     assert m.heartbeat_count >= 5
+
+
+async def test_lock_released_when_waiting_call_cancelled():
+    async with ChannelFor([]) as channel:
+        client = SessionsClient(channel, "", None)
+
+        # another caller holds the lock (e.g. a slow heartbeat), then lets go
+        client._lock.acquire()
+        threading.Timer(0.2, client._lock.release).start()
+
+        async def call():
+            async with client._acquire_lock_async():
+                pass
+
+        # the waiting call is cancelled, as asyncio.wait_for does on timeout
+        with pytest.raises(asyncio.TimeoutError):
+            await asyncio.wait_for(call(), 0.1)
+
+        # block the loop thread on the lock, as reset() does: the release must not need the loop
+        assert client._lock.acquire(timeout=2)
+        client._lock.release()
 
 
 async def test_sessions_disabled(service: MockRobot):
