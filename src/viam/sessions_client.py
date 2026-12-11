@@ -111,8 +111,14 @@ class SessionsClient:
 
     @asynccontextmanager
     async def _acquire_lock_async(self):
-        loop = asyncio.get_event_loop()
-        await loop.run_in_executor(self._pool, self._lock.acquire)
+        acquired = asyncio.get_running_loop().run_in_executor(self._pool, self._lock.acquire)
+        try:
+            # shield: cancelling the wait must not abandon a thread that is about to take the lock
+            await asyncio.shield(acquired)
+        except asyncio.CancelledError:
+            # the caller gave up, so release the lock once the thread has taken it
+            acquired.add_done_callback(lambda f: f.cancelled() or self._lock.release())
+            raise
         try:
             yield
         finally:
