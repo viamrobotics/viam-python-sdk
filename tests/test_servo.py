@@ -5,6 +5,8 @@ from viam.components.servo.service import ServoRPCService
 from viam.proto.common import (
     DoCommandRequest,
     DoCommandResponse,
+    Get3DModelsRequest,
+    Get3DModelsResponse,
     GetGeometriesRequest,
     GetGeometriesResponse,
     GetStatusRequest,
@@ -23,7 +25,7 @@ from viam.resource.manager import ResourceManager
 from viam.utils import dict_to_struct, struct_to_dict
 
 from . import expected_grpc_timeout
-from .mocks.components import GEOMETRIES, MockServo
+from .mocks.components import GEOMETRIES, MODELS_3D, MockServo
 
 
 class TestServo:
@@ -67,6 +69,10 @@ class TestServo:
     async def test_get_geometries(self):
         geometries = await self.servo.get_geometries()
         assert geometries == GEOMETRIES
+
+    async def test_get_3d_models(self):
+        models = await self.servo.get_3d_models()
+        assert models == MODELS_3D
 
 
 class TestService:
@@ -138,6 +144,13 @@ class TestService:
             response: GetGeometriesResponse = await client.GetGeometries(request)
             assert [geometry for geometry in response.geometries] == GEOMETRIES
 
+    async def test_get_3d_models(self):
+        async with ChannelFor([self.service]) as channel:
+            client = ServoServiceStub(channel)
+            request = Get3DModelsRequest(name=self.servo.name)
+            response: Get3DModelsResponse = await client.Get3DModels(request)
+            assert dict(response.models) == MODELS_3D
+
 
 class TestClient:
     @classmethod
@@ -198,3 +211,9 @@ class TestClient:
             client = ServoClient(self.name, channel)
             geometries = await client.get_geometries()
             assert geometries == GEOMETRIES
+
+    async def test_get_3d_models(self):
+        async with ChannelFor([self.service]) as channel:
+            client = ServoClient(self.name, channel)
+            models = await client.get_3d_models()
+            assert models == MODELS_3D

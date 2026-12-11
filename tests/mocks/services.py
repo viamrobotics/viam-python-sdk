@@ -216,6 +216,25 @@ from viam.proto.app import (
     UploadModuleFileRequest,
     UploadModuleFileResponse,
 )
+from viam.proto.app.assistant import (
+    AssistantConversationStarted,
+    AssistantTextDelta,
+    AssistantTurnComplete,
+    GetAssistantConversationRequest,
+    GetAssistantConversationResponse,
+    GetAssistantUsageRequest,
+    GetAssistantUsageResponse,
+    ListAssistantConversationsRequest,
+    ListAssistantConversationsResponse,
+    ListAssistantModelsRequest,
+    ListAssistantModelsResponse,
+    StopAssistantTurnRequest,
+    StopAssistantTurnResponse,
+    StreamAssistantTurnRequest,
+    StreamAssistantTurnResponse,
+    SubmitAssistantFeedbackRequest,
+    SubmitAssistantFeedbackResponse,
+)
 from viam.proto.app.billing import (
     ChargeOrganizationRequest,
     ChargeOrganizationResponse,
@@ -1933,6 +1952,15 @@ class MockApp(UnimplementedAppServiceBase):
         self.robot_part_metadata = {}
         self.device_push_tokens = {}
         self.firebase_configs = {}
+        self.assistant_conversations: Dict[str, GetAssistantConversationResponse] = {}
+        self.assistant_conversations_response = ListAssistantConversationsResponse(conversations=[], next_page_token="")
+        self.assistant_models_response = ListAssistantModelsResponse(models=[], default_model="")
+        self.assistant_usage_response = GetAssistantUsageResponse(organization_month_cost_usd=0.0)
+        self.assistant_feedback: List[SubmitAssistantFeedbackRequest] = []
+        self.stopped_assistant_conversation_id = ""
+        self.last_stream_assistant_turn_request: Optional[StreamAssistantTurnRequest] = None
+        self.last_list_assistant_conversations_request: Optional[ListAssistantConversationsRequest] = None
+        self.last_get_assistant_usage_request: Optional[GetAssistantUsageRequest] = None
 
     async def GetUserIDByEmail(self, stream: Stream[GetUserIDByEmailRequest, GetUserIDByEmailResponse]) -> None:
         request = await stream.recv_message()
@@ -2572,6 +2600,52 @@ class MockApp(UnimplementedAppServiceBase):
         if request.org_id in self.firebase_configs:
             del self.firebase_configs[request.org_id]
         await stream.send_message(DeleteFirebaseConfigResponse())
+
+    async def StreamAssistantTurn(self, stream: Stream[StreamAssistantTurnRequest, StreamAssistantTurnResponse]) -> None:
+        request = await stream.recv_message()
+        assert request is not None
+        self.last_stream_assistant_turn_request = request
+        conversation_id = request.conversation_id or "new-conversation-id"
+        await stream.send_message(StreamAssistantTurnResponse(conversation=AssistantConversationStarted(conversation_id=conversation_id)))
+        await stream.send_message(StreamAssistantTurnResponse(text_delta=AssistantTextDelta(text="hello", block_index=0)))
+        await stream.send_message(StreamAssistantTurnResponse(complete=AssistantTurnComplete(answer_block_index=0)))
+
+    async def StopAssistantTurn(self, stream: Stream[StopAssistantTurnRequest, StopAssistantTurnResponse]) -> None:
+        request = await stream.recv_message()
+        assert request is not None
+        self.stopped_assistant_conversation_id = request.conversation_id
+        await stream.send_message(StopAssistantTurnResponse())
+
+    async def ListAssistantConversations(
+        self, stream: Stream[ListAssistantConversationsRequest, ListAssistantConversationsResponse]
+    ) -> None:
+        request = await stream.recv_message()
+        assert request is not None
+        self.last_list_assistant_conversations_request = request
+        await stream.send_message(self.assistant_conversations_response)
+
+    async def GetAssistantConversation(self, stream: Stream[GetAssistantConversationRequest, GetAssistantConversationResponse]) -> None:
+        request = await stream.recv_message()
+        assert request is not None
+        response = self.assistant_conversations.get(request.conversation_id, GetAssistantConversationResponse())
+        await stream.send_message(response)
+
+    async def ListAssistantModels(self, stream: Stream[ListAssistantModelsRequest, ListAssistantModelsResponse]) -> None:
+        request = await stream.recv_message()
+        assert request is not None
+        await stream.send_message(self.assistant_models_response)
+
+    async def SubmitAssistantFeedback(self, stream: Stream[SubmitAssistantFeedbackRequest, SubmitAssistantFeedbackResponse]) -> None:
+        request = await stream.recv_message()
+        assert request is not None
+        self.assistant_feedback.append(request)
+        await stream.send_message(SubmitAssistantFeedbackResponse())
+
+    async def GetAssistantUsage(self, stream: Stream[GetAssistantUsageRequest, GetAssistantUsageResponse]) -> None:
+        request = await stream.recv_message()
+        assert request is not None
+        self.last_get_assistant_usage_request = request
+        await stream.send_message(self.assistant_usage_response)
 
 
 class MockGenericService(GenericService):

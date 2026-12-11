@@ -9,6 +9,8 @@ from viam.components.generic.service import GenericRPCService
 from viam.proto.common import (
     DoCommandRequest,
     DoCommandResponse,
+    Get3DModelsRequest,
+    Get3DModelsResponse,
     GetGeometriesRequest,
     GetGeometriesResponse,
     GetStatusRequest,
@@ -28,7 +30,7 @@ from viam.resource.manager import ResourceManager
 from viam.utils import dict_to_struct, struct_to_dict
 
 from . import expected_grpc_timeout
-from .mocks.components import GEOMETRIES, MockBase
+from .mocks.components import GEOMETRIES, MODELS_3D, MockBase
 
 
 @pytest.fixture(scope="function")
@@ -132,6 +134,10 @@ class TestBase:
     async def test_get_geometries(self, base: MockBase):
         geometries = await base.get_geometries()
         assert geometries == GEOMETRIES
+
+    async def test_get_3d_models(self, base: MockBase):
+        models = await base.get_3d_models()
+        assert models == MODELS_3D
 
 
 class TestService:
@@ -278,6 +284,13 @@ class TestService:
             response: GetGeometriesResponse = await client.GetGeometries(request)
             assert [geometry for geometry in response.geometries] == GEOMETRIES
 
+    async def test_get_3d_models(self, base: MockBase, service: BaseRPCService):
+        async with ChannelFor([service]) as channel:
+            client = BaseServiceStub(channel)
+            request = Get3DModelsRequest(name=base.name)
+            response: Get3DModelsResponse = await client.Get3DModels(request)
+            assert dict(response.models) == MODELS_3D
+
 
 class TestClient:
     async def test_move_straight(self, base: MockBase, service: BaseRPCService):
@@ -378,3 +391,9 @@ class TestClient:
             client = BaseClient(base.name, channel)
             geometries = await client.get_geometries()
             assert geometries == GEOMETRIES
+
+    async def test_get_3d_models(self, base: MockBase, service: BaseRPCService):
+        async with ChannelFor([service]) as channel:
+            client = BaseClient(base.name, channel)
+            models = await client.get_3d_models()
+            assert models == MODELS_3D

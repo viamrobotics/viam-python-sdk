@@ -12,6 +12,8 @@ from viam.components.input.service import InputControllerRPCService
 from viam.proto.common import (
     DoCommandRequest,
     DoCommandResponse,
+    Get3DModelsRequest,
+    Get3DModelsResponse,
     GetGeometriesRequest,
     GetGeometriesResponse,
     GetStatusRequest,
@@ -31,7 +33,7 @@ from viam.resource.manager import ResourceManager
 from viam.utils import dict_to_struct, struct_to_dict
 
 from . import expected_grpc_timeout
-from .mocks.components import GEOMETRIES, MockInputController
+from .mocks.components import GEOMETRIES, MODELS_3D, MockInputController
 
 
 @pytest.fixture(scope="function")
@@ -120,6 +122,10 @@ class TestInputController:
     async def test_get_geometries(self, controller: MockInputController):
         geometries = await controller.get_geometries()
         assert geometries == GEOMETRIES
+
+    async def test_get_3d_models(self, controller: MockInputController):
+        models = await controller.get_3d_models()
+        assert models == MODELS_3D
 
 
 class TestService:
@@ -235,6 +241,13 @@ class TestService:
             request = GetGeometriesRequest(name=controller.name)
             response: GetGeometriesResponse = await client.GetGeometries(request)
             assert [geometry for geometry in response.geometries] == GEOMETRIES
+
+    async def test_get_3d_models(self, controller: MockInputController, service: InputControllerRPCService):
+        async with ChannelFor([service]) as channel:
+            client = InputControllerServiceStub(channel)
+            request = Get3DModelsRequest(name=controller.name)
+            response: Get3DModelsResponse = await client.Get3DModels(request)
+            assert dict(response.models) == MODELS_3D
 
 
 class TestClient:
@@ -356,3 +369,9 @@ class TestClient:
             client = ControllerClient(controller.name, channel)
             geometries = await client.get_geometries()
             assert geometries == GEOMETRIES
+
+    async def test_get_3d_models(self, controller: MockInputController, service: InputControllerRPCService):
+        async with ChannelFor([service]) as channel:
+            client = ControllerClient(controller.name, channel)
+            models = await client.get_3d_models()
+            assert models == MODELS_3D

@@ -7,6 +7,8 @@ from viam.components.gripper.service import GripperRPCService
 from viam.proto.common import (
     DoCommandRequest,
     DoCommandResponse,
+    Get3DModelsRequest,
+    Get3DModelsResponse,
     GetGeometriesRequest,
     GetGeometriesResponse,
     GetKinematicsRequest,
@@ -36,7 +38,7 @@ from viam.resource.manager import ResourceManager
 from viam.utils import dict_to_struct, struct_to_dict
 
 from . import expected_grpc_timeout
-from .mocks.components import GEOMETRIES, MockGripper
+from .mocks.components import GEOMETRIES, MODELS_3D, MockGripper
 
 
 @pytest.fixture(scope="function")
@@ -100,6 +102,10 @@ class TestGripper:
     async def test_get_geometries(self, gripper: MockGripper):
         geometries = await gripper.get_geometries()
         assert geometries == GEOMETRIES
+
+    async def test_get_3d_models(self, gripper: MockGripper):
+        models = await gripper.get_3d_models()
+        assert models == MODELS_3D
 
     async def test_get_kinematics(self, gripper: MockGripper):
         kinematics = (KinematicsFileFormat.KINEMATICS_FILE_FORMAT_SVA, b"\x00\x01\x02", {})
@@ -209,6 +215,13 @@ class TestService:
             request = GetGeometriesRequest(name=gripper.name)
             response: GetGeometriesResponse = await client.GetGeometries(request)
             assert [geometry for geometry in response.geometries] == GEOMETRIES
+
+    async def test_get_3d_models(self, gripper: MockGripper, service: GripperRPCService):
+        async with ChannelFor([service]) as channel:
+            client = GripperServiceStub(channel)
+            request = Get3DModelsRequest(name=gripper.name)
+            response: Get3DModelsResponse = await client.Get3DModels(request)
+            assert dict(response.models) == MODELS_3D
 
     async def test_get_kinematics(self, gripper: MockGripper, service: GripperRPCService):
         async with ChannelFor([service]) as channel:
@@ -323,6 +336,12 @@ class TestClient:
             client = GripperClient(gripper.name, channel)
             geometries = await client.get_geometries()
             assert geometries == GEOMETRIES
+
+    async def test_get_3d_models(self, gripper: MockGripper, service: GripperRPCService):
+        async with ChannelFor([service]) as channel:
+            client = GripperClient(gripper.name, channel)
+            models = await client.get_3d_models()
+            assert models == MODELS_3D
 
     async def test_get_kinematics(self, gripper: MockGripper, service: GripperRPCService):
         async with ChannelFor([service]) as channel:

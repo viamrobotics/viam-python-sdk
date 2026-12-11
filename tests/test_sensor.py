@@ -6,6 +6,8 @@ from viam.components.sensor.service import SensorRPCService
 from viam.proto.common import (
     DoCommandRequest,
     DoCommandResponse,
+    Get3DModelsRequest,
+    Get3DModelsResponse,
     GetGeometriesRequest,
     GetGeometriesResponse,
     GetReadingsRequest,
@@ -18,7 +20,7 @@ from viam.resource.manager import ResourceManager
 from viam.utils import dict_to_struct, sensor_readings_value_to_native, struct_to_dict
 
 from . import expected_grpc_timeout
-from .mocks.components import GEOMETRIES, MockSensor
+from .mocks.components import GEOMETRIES, MODELS_3D, MockSensor
 
 READINGS = {"a": 1, "b": 2, "c": 3}
 EXTRA_PARAMS = {"foo": "bar", "baz": [1, 2, 3]}
@@ -49,6 +51,10 @@ class TestSensor:
     async def test_get_geometries(self, sensor):
         geometries = await sensor.get_geometries()
         assert geometries == GEOMETRIES
+
+    async def test_get_3d_models(self, sensor):
+        models = await sensor.get_3d_models()
+        assert models == MODELS_3D
 
 
 @pytest.fixture(scope="function")
@@ -95,6 +101,13 @@ class TestService:
             response: GetGeometriesResponse = await client.GetGeometries(request)
             assert [geometry for geometry in response.geometries] == GEOMETRIES
 
+    async def test_get_3d_models(self, sensor: MockSensor, service: SensorRPCService):
+        async with ChannelFor([service]) as channel:
+            client = SensorServiceStub(channel)
+            request = Get3DModelsRequest(name=sensor.name)
+            response: Get3DModelsResponse = await client.Get3DModels(request)
+            assert dict(response.models) == MODELS_3D
+
 
 class TestClient:
     async def test_get_readings(self, sensor, service):
@@ -124,3 +137,9 @@ class TestClient:
             client = SensorClient(sensor.name, channel)
             geometries = await client.get_geometries()
             assert geometries == GEOMETRIES
+
+    async def test_get_3d_models(self, sensor, service):
+        async with ChannelFor([service]) as channel:
+            client = SensorClient(sensor.name, channel)
+            models = await client.get_3d_models()
+            assert models == MODELS_3D

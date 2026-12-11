@@ -229,6 +229,7 @@ class MockAudioIn(AudioIn):
         super().__init__(name)
         self.properties = properties
         self.geometries = GEOMETRIES
+        self.models_3d = MODELS_3D
         self.timeout: Optional[float] = None
         self.extra: Optional[Dict[str, Any]] = None
 
@@ -272,6 +273,13 @@ class MockAudioIn(AudioIn):
         self.timeout = timeout
         return self.geometries
 
+    async def get_3d_models(
+        self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs
+    ) -> Mapping[str, Mesh]:
+        self.extra = extra
+        self.timeout = timeout
+        return self.models_3d
+
 
 class MockAudioOut(AudioOut):
     def __init__(self, name: str, properties: AudioOut.Properties):
@@ -283,6 +291,7 @@ class MockAudioOut(AudioOut):
         self.last_audio_info = None
         self.streamed_chunks: List[bytes] = []
         self.geometries = GEOMETRIES
+        self.models_3d = MODELS_3D
         self.timeout: Optional[float] = None
         self.extra: Optional[Dict[str, Any]] = None
         self.last_streamed_info: Optional[AudioInfo] = None
@@ -330,6 +339,13 @@ class MockAudioOut(AudioOut):
         self.timeout = timeout
         return self.geometries
 
+    async def get_3d_models(
+        self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs
+    ) -> Mapping[str, Mesh]:
+        self.extra = extra
+        self.timeout = timeout
+        return self.models_3d
+
 
 class MockBase(Base):
     def __init__(self, name: str):
@@ -341,6 +357,7 @@ class MockBase(Base):
         self.linear_vel = Vector3(x=0, y=0, z=0)
         self.angular_vel = Vector3(x=0, y=0, z=0)
         self.geometries = GEOMETRIES
+        self.models_3d = MODELS_3D
         self.extra: Optional[Dict[str, Any]] = None
         self.timeout: Optional[float] = None
         self.props = Base.Properties(1.0, 2.0, 3.0)
@@ -407,6 +424,13 @@ class MockBase(Base):
         self.extra = extra
         self.timeout = timeout
         return self.geometries
+
+    async def get_3d_models(
+        self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs
+    ) -> Mapping[str, Mesh]:
+        self.extra = extra
+        self.timeout = timeout
+        return self.models_3d
 
     async def do_command(self, command: Mapping[str, ValueTypes], *, timeout: Optional[float] = None, **kwargs) -> Mapping[str, ValueTypes]:
         return {"command": command}
@@ -492,6 +516,7 @@ class MockBoard(Board):
         self.analogs = analogs
         self.digital_interrupts = digital_interrupts
         self.geometries = GEOMETRIES
+        self.models_3d = MODELS_3D
         self.gpios = gpio_pins
         self.timeout: Optional[float] = None
         super().__init__(name)
@@ -518,6 +543,13 @@ class MockBoard(Board):
         self.extra = extra
         self.timeout = timeout
         return self.geometries
+
+    async def get_3d_models(
+        self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs
+    ) -> Mapping[str, Mesh]:
+        self.extra = extra
+        self.timeout = timeout
+        return self.models_3d
 
     async def do_command(self, command: Mapping[str, ValueTypes], *, timeout: Optional[float] = None, **kwargs) -> Mapping[str, ValueTypes]:
         return {"command": command}
@@ -597,6 +629,7 @@ class MockEncoder(Encoder):
         self.position: float = 0
         self.position_type = PositionType.POSITION_TYPE_TICKS_COUNT
         self.geometries = GEOMETRIES
+        self.models_3d = MODELS_3D
         self.extra = None
         self.timeout: Optional[float] = None
         super().__init__(name)
@@ -640,6 +673,13 @@ class MockEncoder(Encoder):
         self.timeout = timeout
         return self.geometries
 
+    async def get_3d_models(
+        self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs
+    ) -> Mapping[str, Mesh]:
+        self.extra = extra
+        self.timeout = timeout
+        return self.models_3d
+
     async def do_command(self, command: Mapping[str, ValueTypes], *, timeout: Optional[float] = None, **kwargs) -> Mapping[str, ValueTypes]:
         return {"command": command}
 
@@ -657,6 +697,7 @@ class MockGantry(Gantry):
         self.homed = True
         self.speeds = Optional[List[float]]
         self.geometries = GEOMETRIES
+        self.models_3d = MODELS_3D
         self.timeout: Optional[float] = None
         super().__init__(name)
 
@@ -737,6 +778,11 @@ class MockGantry(Gantry):
         self.timeout = timeout
         return self.geometries
 
+    async def get_3d_models(self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None) -> Mapping[str, Mesh]:
+        self.extra = extra
+        self.timeout = timeout
+        return self.models_3d
+
     async def do_command(self, command: Mapping[str, ValueTypes], *, timeout: Optional[float] = None, **kwargs) -> Mapping[str, ValueTypes]:
         return {"command": command}
 
@@ -747,11 +793,17 @@ class MockGantry(Gantry):
 class MockGenericComponent(GenericComponent):
     timeout: Optional[float] = None
     geometries = GEOMETRIES
+    models_3d = MODELS_3D
 
     async def get_geometries(self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None) -> List[Geometry]:
         self.extra = extra
         self.timeout = timeout
         return self.geometries
+
+    async def get_3d_models(self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None) -> Mapping[str, Mesh]:
+        self.extra = extra
+        self.timeout = timeout
+        return self.models_3d
 
     async def do_command(self, command: Mapping[str, ValueTypes], *, timeout: Optional[float] = None, **kwargs) -> Mapping[str, ValueTypes]:
         self.timeout = timeout
@@ -765,6 +817,7 @@ class MockGripper(Gripper):
     def __init__(self, name: str):
         self.opened = False
         self.geometries = GEOMETRIES
+        self.models_3d = MODELS_3D
         self.kinematics = (KinematicsFileFormat.KINEMATICS_FILE_FORMAT_SVA, b"\x00\x01\x02", {})
         self.holding_something = False
         self.extra = None
@@ -808,6 +861,11 @@ class MockGripper(Gripper):
         self.extra = extra
         self.timeout = timeout
         return self.geometries
+
+    async def get_3d_models(self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None) -> Mapping[str, Mesh]:
+        self.extra = extra
+        self.timeout = timeout
+        return self.models_3d
 
     async def get_kinematics(
         self,
@@ -884,6 +942,7 @@ class MockInputController(Controller):
         self.events: Dict[Control, Event] = {}
         self.callbacks: Dict[Control, Dict[EventType, Optional[ControlFunction]]] = {}
         self.geometries = GEOMETRIES
+        self.models_3d = MODELS_3D
         self.timeout: Optional[float] = None
         self.extra = None
         self.reg_extra = None
@@ -945,6 +1004,13 @@ class MockInputController(Controller):
         self.extra = extra
         self.timeout = timeout
         return self.geometries
+
+    async def get_3d_models(
+        self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs
+    ) -> Mapping[str, Mesh]:
+        self.extra = extra
+        self.timeout = timeout
+        return self.models_3d
 
     async def do_command(self, command: Mapping[str, ValueTypes], *, timeout: Optional[float] = None, **kwargs) -> Mapping[str, ValueTypes]:
         return {"command": command}
@@ -1119,6 +1185,7 @@ class MockMovementSensor(MovementSensor):
         self.accuracy = accuracy
         self.readings = readings
         self.geometries = GEOMETRIES
+        self.models_3d = MODELS_3D
         self.extra: Optional[Dict[str, Any]] = None
         self.timeout: Optional[float] = None
 
@@ -1182,6 +1249,13 @@ class MockMovementSensor(MovementSensor):
         self.timeout = timeout
         return self.geometries
 
+    async def get_3d_models(
+        self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs
+    ) -> Mapping[str, Mesh]:
+        self.extra = extra
+        self.timeout = timeout
+        return self.models_3d
+
     async def do_command(self, command: Mapping[str, ValueTypes], *, timeout: Optional[float] = None, **kwargs) -> Mapping[str, ValueTypes]:
         return {"command": command}
 
@@ -1212,6 +1286,7 @@ class MockPoseTracker(PoseTracker):
         self.poses_result = pose_map
         self.name = name
         self.geometries = GEOMETRIES
+        self.models_3d = MODELS_3D
         self.timeout: Optional[float] = None
         self.extra: Optional[Mapping[str, Any]] = None
 
@@ -1234,6 +1309,11 @@ class MockPoseTracker(PoseTracker):
         self.extra = extra
         self.timeout = timeout
         return self.geometries
+
+    async def get_3d_models(self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None) -> Mapping[str, Mesh]:
+        self.extra = extra
+        self.timeout = timeout
+        return self.models_3d
 
     async def do_command(self, command: Mapping[str, ValueTypes], *, timeout: Optional[float] = None, **kwargs) -> Mapping[str, ValueTypes]:
         return {"command": command}
@@ -1313,6 +1393,7 @@ class MockSensor(Sensor):
     def __init__(self, name: str, result: Mapping[str, Any] = {"a": 0, "b": {"foo": "bar"}, "c": [1, 8, 2], "d": "Hello world!"}):
         self.readings = result
         self.geometries = GEOMETRIES
+        self.models_3d = MODELS_3D
         self.extra: Optional[Mapping[str, Any]] = None
         self.timeout: Optional[float] = None
         super().__init__(name)
@@ -1329,6 +1410,11 @@ class MockSensor(Sensor):
         self.timeout = timeout
         return self.geometries
 
+    async def get_3d_models(self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None) -> Mapping[str, Mesh]:
+        self.extra = extra
+        self.timeout = timeout
+        return self.models_3d
+
     async def do_command(self, command: Mapping[str, ValueTypes], *, timeout: Optional[float] = None, **kwargs) -> Mapping[str, ValueTypes]:
         return {"command": command}
 
@@ -1341,6 +1427,7 @@ class MockServo(Servo):
         self.angle = 0
         self.is_stopped = True
         self.geometries = GEOMETRIES
+        self.models_3d = MODELS_3D
         self.timeout: Optional[float] = None
         self.extra: Optional[Mapping[str, Any]] = None
         super().__init__(name)
@@ -1368,6 +1455,11 @@ class MockServo(Servo):
         self.extra = extra
         self.timeout = timeout
         return self.geometries
+
+    async def get_3d_models(self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None) -> Mapping[str, Mesh]:
+        self.extra = extra
+        self.timeout = timeout
+        return self.models_3d
 
     async def do_command(self, command: Mapping[str, ValueTypes], *, timeout: Optional[float] = None, **kwargs) -> Mapping[str, ValueTypes]:
         return {"command": command}

@@ -7,6 +7,8 @@ from viam.components.generic.service import GenericRPCService
 from viam.proto.common import (
     DoCommandRequest,
     DoCommandResponse,
+    Get3DModelsRequest,
+    Get3DModelsResponse,
     GetGeometriesRequest,
     GetGeometriesResponse,
     GetStatusRequest,
@@ -25,7 +27,7 @@ from viam.resource.manager import ResourceManager
 from viam.utils import dict_to_struct, struct_to_dict
 
 from . import expected_grpc_timeout
-from .mocks.components import GEOMETRIES, MockEncoder
+from .mocks.components import GEOMETRIES, MODELS_3D, MockEncoder
 
 
 @pytest.fixture(scope="function")
@@ -75,6 +77,10 @@ class TestEncoder:
     async def test_get_geometries(self, encoder: MockEncoder):
         geometries = await encoder.get_geometries()
         assert geometries == GEOMETRIES
+
+    async def test_get_3d_models(self, encoder: MockEncoder):
+        models = await encoder.get_3d_models()
+        assert models == MODELS_3D
 
 
 class TestService:
@@ -127,6 +133,13 @@ class TestService:
             response: GetGeometriesResponse = await client.GetGeometries(request)
             assert [geometry for geometry in response.geometries] == GEOMETRIES
 
+    async def test_get_3d_models(self, encoder: MockEncoder, service: EncoderRPCService):
+        async with ChannelFor([service]) as channel:
+            client = EncoderServiceStub(channel)
+            request = Get3DModelsRequest(name=encoder.name)
+            response: Get3DModelsResponse = await client.Get3DModels(request)
+            assert dict(response.models) == MODELS_3D
+
 
 class TestClient:
     async def test_get_position(self, encoder: MockEncoder, service: EncoderRPCService):
@@ -170,3 +183,9 @@ class TestClient:
             client = EncoderClient(encoder.name, channel)
             geometries = await client.get_geometries()
             assert geometries == GEOMETRIES
+
+    async def test_get_3d_models(self, encoder: MockEncoder, service: EncoderRPCService):
+        async with ChannelFor([service]) as channel:
+            client = EncoderClient(encoder.name, channel)
+            models = await client.get_3d_models()
+            assert models == MODELS_3D

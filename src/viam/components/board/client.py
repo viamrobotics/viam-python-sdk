@@ -5,7 +5,7 @@ from google.protobuf.duration_pb2 import Duration
 from grpclib.client import Channel
 from grpclib.client import Stream as ClientStream
 
-from viam.proto.common import DoCommandRequest, DoCommandResponse, Geometry, GetStatusRequest, GetStatusResponse
+from viam.proto.common import DoCommandRequest, DoCommandResponse, Geometry, GetStatusRequest, GetStatusResponse, Mesh
 from viam.proto.component.board import (
     BoardServiceStub,
     GetDigitalInterruptValueRequest,
@@ -28,7 +28,7 @@ from viam.proto.component.board import (
 )
 from viam.resource.rpc_client_base import ReconfigurableResourceRPCClientBase, ResourceRPCClientBase
 from viam.streams import StreamWithIterator
-from viam.utils import ValueTypes, dict_to_struct, get_geometries, struct_to_dict
+from viam.utils import ValueTypes, dict_to_struct, get_3d_models, get_geometries, struct_to_dict
 
 from .board import Board, TickStream
 
@@ -226,6 +226,12 @@ class BoardClient(Board, ReconfigurableResourceRPCClientBase):
     async def get_geometries(self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs) -> List[Geometry]:
         md = kwargs.get("metadata", self.Metadata())
         return await get_geometries(self.client, self.name, extra, timeout, md)
+
+    async def get_3d_models(
+        self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs
+    ) -> Mapping[str, Mesh]:
+        md = kwargs.get("metadata", self.Metadata())
+        return await get_3d_models(self.client, self.name, extra, timeout, md)
 
     async def stream_ticks(
         self,

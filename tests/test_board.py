@@ -13,6 +13,8 @@ from viam.errors import ResourceNotFoundError
 from viam.proto.common import (
     DoCommandRequest,
     DoCommandResponse,
+    Get3DModelsRequest,
+    Get3DModelsResponse,
     GetGeometriesRequest,
     GetGeometriesResponse,
     GetStatusRequest,
@@ -44,7 +46,7 @@ from viam.resource.manager import ResourceManager
 from viam.utils import dict_to_struct, struct_to_dict
 
 from . import expected_grpc_timeout
-from .mocks.components import GEOMETRIES, MockAnalog, MockBoard, MockDigitalInterrupt, MockGPIOPin
+from .mocks.components import GEOMETRIES, MODELS_3D, MockAnalog, MockBoard, MockDigitalInterrupt, MockGPIOPin
 
 
 @pytest.fixture(scope="function")
@@ -140,6 +142,10 @@ class TestBoard:
     async def test_get_geometries(self, board: MockBoard):
         geometries = await board.get_geometries()
         assert geometries == GEOMETRIES
+
+    async def test_get_3d_models(self, board: MockBoard):
+        models = await board.get_3d_models()
+        assert models == MODELS_3D
 
     async def test_stream_ticks(self, board: MockBoard):
         int1 = board.digital_interrupts["interrupt1"]
@@ -287,6 +293,13 @@ class TestService:
             response: GetGeometriesResponse = await client.GetGeometries(request)
             assert [geometry for geometry in response.geometries] == GEOMETRIES
 
+    async def test_get_3d_models(self, board: MockBoard, service: BoardRPCService):
+        async with ChannelFor([service]) as channel:
+            client = BoardServiceStub(channel)
+            request = Get3DModelsRequest(name=board.name)
+            response: Get3DModelsResponse = await client.Get3DModels(request)
+            assert dict(response.models) == MODELS_3D
+
     async def test_set_power_mode(self, board: MockBoard, service: BoardRPCService):
         async with ChannelFor([service]) as channel:
             client = BoardServiceStub(channel)
@@ -411,6 +424,12 @@ class TestClient:
             client = BoardClient(board.name, channel)
             geometries = await client.get_geometries()
             assert geometries == GEOMETRIES
+
+    async def test_get_3d_models(self, board: MockBoard, service: BoardRPCService):
+        async with ChannelFor([service]) as channel:
+            client = BoardClient(board.name, channel)
+            models = await client.get_3d_models()
+            assert models == MODELS_3D
 
 
 class TestAnalogClient:

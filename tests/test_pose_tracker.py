@@ -5,6 +5,8 @@ from viam.components.pose_tracker.service import PoseTrackerRPCService
 from viam.proto.common import (
     DoCommandRequest,
     DoCommandResponse,
+    Get3DModelsRequest,
+    Get3DModelsResponse,
     GetGeometriesRequest,
     GetGeometriesResponse,
     GetStatusRequest,
@@ -17,7 +19,7 @@ from viam.resource.manager import ResourceManager
 from viam.utils import dict_to_struct, struct_to_dict
 
 from . import expected_grpc_timeout
-from .mocks.components import GEOMETRIES, MockPose, MockPoseTracker
+from .mocks.components import GEOMETRIES, MODELS_3D, MockPose, MockPoseTracker
 
 POSES = [
     MockPose(X=1, Y=2, Z=3, o_X=2, o_Y=3, o_Z=4, theta=20),
@@ -48,6 +50,10 @@ class TestPoseTracker:
     async def test_get_geometries(self):
         geometries = await self.mock_pose_tracker.get_geometries()
         assert geometries == GEOMETRIES
+
+    async def test_get_3d_models(self):
+        models = await self.mock_pose_tracker.get_3d_models()
+        assert models == MODELS_3D
 
 
 class TestService:
@@ -93,6 +99,13 @@ class TestService:
             response: GetGeometriesResponse = await client.GetGeometries(request)
             assert [geometry for geometry in response.geometries] == GEOMETRIES
 
+    async def test_get_3d_models(self):
+        async with ChannelFor([self.service]) as channel:
+            client = PoseTrackerServiceStub(channel)
+            request = Get3DModelsRequest(name=self.name)
+            response: Get3DModelsResponse = await client.Get3DModels(request)
+            assert dict(response.models) == MODELS_3D
+
 
 class TestClient:
     @classmethod
@@ -130,3 +143,9 @@ class TestClient:
             client = PoseTrackerClient(self.name, channel)
             geometries = await client.get_geometries()
             assert geometries == GEOMETRIES
+
+    async def test_get_3d_models(self):
+        async with ChannelFor([self.service]) as channel:
+            client = PoseTrackerClient(self.name, channel)
+            models = await client.get_3d_models()
+            assert models == MODELS_3D

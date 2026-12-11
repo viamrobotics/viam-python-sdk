@@ -4,6 +4,8 @@ from viam.kinematics import kinematics_response
 from viam.proto.common import (
     DoCommandRequest,
     DoCommandResponse,
+    Get3DModelsRequest,
+    Get3DModelsResponse,
     GetGeometriesRequest,
     GetGeometriesResponse,
     GetKinematicsRequest,
@@ -137,4 +139,13 @@ class GantryRPCService(UnimplementedGantryServiceBase, ResourceRPCServiceBase[Ga
         timeout = stream.deadline.time_remaining() if stream.deadline else None
         geometries = await gantry.get_geometries(extra=struct_to_dict(request.extra), timeout=timeout)
         response = GetGeometriesResponse(geometries=geometries)
+        await stream.send_message(response)
+
+    async def Get3DModels(self, stream: Stream[Get3DModelsRequest, Get3DModelsResponse]) -> None:
+        request = await stream.recv_message()
+        assert request is not None
+        gantry = self.get_resource(request.name)
+        timeout = stream.deadline.time_remaining() if stream.deadline else None
+        models = await gantry.get_3d_models(extra=struct_to_dict(request.extra), timeout=timeout)
+        response = Get3DModelsResponse(models=models)
         await stream.send_message(response)

@@ -7,6 +7,8 @@ from viam.proto.common import (
     DoCommandRequest,
     DoCommandResponse,
     GeoPoint,
+    Get3DModelsRequest,
+    Get3DModelsResponse,
     GetGeometriesRequest,
     GetGeometriesResponse,
     GetReadingsRequest,
@@ -39,7 +41,7 @@ from viam.resource.manager import ResourceManager
 from viam.utils import dict_to_struct, sensor_readings_value_to_native, struct_to_dict
 
 from . import expected_grpc_timeout
-from .mocks.components import GEOMETRIES, MockMovementSensor
+from .mocks.components import GEOMETRIES, MODELS_3D, MockMovementSensor
 
 COORDINATE = GeoPoint(latitude=40.664679865782624, longitude=-73.97668056188789)
 ALTITUDE = 15
@@ -199,6 +201,10 @@ class TestMovementSensor:
         geometries = await movement_sensor.get_geometries()
         assert geometries == GEOMETRIES
 
+    async def test_get_3d_models(self, movement_sensor: MockMovementSensor):
+        models = await movement_sensor.get_3d_models()
+        assert models == MODELS_3D
+
 
 class TestService:
     async def test_get_position(self, movement_sensor: MockMovementSensor, service: MovementSensorRPCService):
@@ -316,6 +322,13 @@ class TestService:
             response: GetGeometriesResponse = await client.GetGeometries(request)
             assert [geometry for geometry in response.geometries] == GEOMETRIES
 
+    async def test_get_3d_models(self, movement_sensor: MockMovementSensor, service: MovementSensorRPCService):
+        async with ChannelFor([service]) as channel:
+            client = MovementSensorServiceStub(channel)
+            request = Get3DModelsRequest(name=movement_sensor.name)
+            response: Get3DModelsResponse = await client.Get3DModels(request)
+            assert dict(response.models) == MODELS_3D
+
 
 class TestClient:
     async def test_get_position(self, movement_sensor: MockMovementSensor, service: MovementSensorRPCService):
@@ -421,3 +434,9 @@ class TestClient:
             client = MovementSensorClient(movement_sensor.name, channel)
             geometries = await client.get_geometries()
             assert geometries == GEOMETRIES
+
+    async def test_get_3d_models(self, movement_sensor: MockMovementSensor, service: MovementSensorRPCService):
+        async with ChannelFor([service]) as channel:
+            client = MovementSensorClient(movement_sensor.name, channel)
+            models = await client.get_3d_models()
+            assert models == MODELS_3D

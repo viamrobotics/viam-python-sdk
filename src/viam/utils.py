@@ -11,11 +11,22 @@ from google.protobuf.struct_pb2 import ListValue, Struct, Value
 from google.protobuf.timestamp_pb2 import Timestamp
 
 from viam.proto.app.data import CaptureInterval, Filter, TagsFilter
-from viam.proto.common import Geometry, GeoPoint, GetGeometriesRequest, GetGeometriesResponse, Orientation, ResourceName, Vector3
+from viam.proto.common import (
+    Geometry,
+    GeoPoint,
+    Get3DModelsRequest,
+    Get3DModelsResponse,
+    GetGeometriesRequest,
+    GetGeometriesResponse,
+    Mesh,
+    Orientation,
+    ResourceName,
+    Vector3,
+)
 from viam.resource.base import ResourceBase
 from viam.resource.registry import Registry
 from viam.resource.rpc_client_base import ResourceRPCClientBase
-from viam.resource.types import API, SupportsGetGeometries
+from viam.resource.types import API, SupportsGet3DModels, SupportsGetGeometries
 
 ValueTypes = Union[bool, SupportsBytes, SupportsFloat, list["ValueTypes"], Mapping[str, "ValueTypes"], str, None]
 """Types that can be encoded into a protobuf `Value`"""
@@ -163,6 +174,19 @@ async def get_geometries(
     request = GetGeometriesRequest(name=name, extra=dict_to_struct(extra))
     response: GetGeometriesResponse = await client.GetGeometries(request, timeout=timeout, metadata=md)
     return [geometry for geometry in response.geometries]
+
+
+async def get_3d_models(
+    client: SupportsGet3DModels,
+    name: str,
+    extra: Optional[Dict[str, Any]] = None,
+    timeout: Optional[float] = None,
+    metadata: ResourceRPCClientBase.Metadata = ResourceRPCClientBase.Metadata(),
+) -> Dict[str, Mesh]:
+    md = metadata.proto
+    request = Get3DModelsRequest(name=name, extra=dict_to_struct(extra))
+    response: Get3DModelsResponse = await client.Get3DModels(request, timeout=timeout, metadata=md)
+    return dict(response.models)
 
 
 def sensor_readings_native_to_value(readings: Mapping[str, Any]) -> Mapping[str, Value]:
