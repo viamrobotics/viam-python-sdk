@@ -7,6 +7,8 @@ from viam.components.generic.service import GenericRPCService
 from viam.proto.common import (
     DoCommandRequest,
     DoCommandResponse,
+    Get3DModelsRequest,
+    Get3DModelsResponse,
     GetGeometriesRequest,
     GetGeometriesResponse,
     GetPropertiesRequest,
@@ -19,7 +21,7 @@ from viam.resource.manager import ResourceManager
 from viam.utils import dict_to_struct, struct_to_dict
 
 from . import expected_grpc_timeout
-from .mocks.components import GEOMETRIES, MockAudioIn
+from .mocks.components import GEOMETRIES, MODELS_3D, MockAudioIn
 
 # Test properties for the mock AudioIn
 PROPERTIES = AudioIn.Properties(
@@ -87,6 +89,11 @@ class TestAudioIn:
         geometries = await audio_in.get_geometries()
         assert geometries == GEOMETRIES
 
+    @pytest.mark.asyncio
+    async def test_get_3d_models(self, audio_in: AudioIn):
+        models = await audio_in.get_3d_models()
+        assert models == MODELS_3D
+
 
 class TestService:
     async def test_get_audio(self, audio_in: AudioIn, service: AudioInRPCService):
@@ -148,6 +155,13 @@ class TestService:
             response: GetGeometriesResponse = await client.GetGeometries(request)
             assert [geometry for geometry in response.geometries] == GEOMETRIES
 
+    async def test_get_3d_models(self, audio_in: MockAudioIn, service: AudioInRPCService):
+        async with ChannelFor([service]) as channel:
+            client = AudioInServiceStub(channel)
+            request = Get3DModelsRequest(name=audio_in.name)
+            response: Get3DModelsResponse = await client.Get3DModels(request)
+            assert dict(response.models) == MODELS_3D
+
 
 class TestClient:
     async def test_get_audio(self, audio_in: AudioIn, service: AudioInRPCService):
@@ -200,6 +214,13 @@ class TestClient:
             client = AudioInClient(audio_in.name, channel)
             geometries = await client.get_geometries()
             assert geometries == GEOMETRIES
+
+    @pytest.mark.asyncio
+    async def test_get_3d_models(self, audio_in: AudioIn, service: AudioInRPCService):
+        async with ChannelFor([service]) as channel:
+            client = AudioInClient(audio_in.name, channel)
+            models = await client.get_3d_models()
+            assert models == MODELS_3D
 
 
 class TestExports:

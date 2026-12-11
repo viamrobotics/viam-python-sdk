@@ -13,6 +13,8 @@ from viam.media.video import CameraMimeType, NamedImage, ViamImage
 from viam.proto.common import (
     DoCommandRequest,
     DoCommandResponse,
+    Get3DModelsRequest,
+    Get3DModelsResponse,
     GetGeometriesRequest,
     GetGeometriesResponse,
     GetStatusRequest,
@@ -39,7 +41,7 @@ from viam.utils import dict_to_struct, struct_to_dict
 
 from . import expected_grpc_timeout
 from .mocks import create_mock_subclass
-from .mocks.components import GEOMETRIES
+from .mocks.components import GEOMETRIES, MODELS_3D
 
 
 @pytest.fixture(scope="function")
@@ -164,6 +166,16 @@ class TestService:
             assert [geometry for geometry in response.geometries] == GEOMETRIES
             cast(AsyncMock, camera.get_geometries).assert_called_once_with(extra=DEFAULT_EXTRA, timeout=DEFAULT_TIMEOUT_APPROX)
 
+    async def test_get_3d_models(self, camera: Camera, service: CameraRPCService):
+        cast(AsyncMock, camera.get_3d_models).return_value = MODELS_3D
+
+        async with ChannelFor([service]) as channel:
+            client = CameraServiceStub(channel)
+            request = Get3DModelsRequest(name=camera.name, extra=DEFAULT_EXTRA_STRUCT)
+            response: Get3DModelsResponse = await client.Get3DModels(request, timeout=DEFAULT_TIMEOUT)
+            assert dict(response.models) == MODELS_3D
+            cast(AsyncMock, camera.get_3d_models).assert_called_once_with(extra=DEFAULT_EXTRA, timeout=DEFAULT_TIMEOUT_APPROX)
+
 
 class TestClient:
     async def test_get_images(self, camera: Camera, service: CameraRPCService):
@@ -250,3 +262,12 @@ class TestClient:
             geometries = await client.get_geometries(extra=DEFAULT_EXTRA, timeout=DEFAULT_TIMEOUT, metadata=DEFAULT_METADATA)
             assert geometries == GEOMETRIES
             cast(AsyncMock, camera.get_geometries).assert_called_once_with(extra=DEFAULT_EXTRA, timeout=DEFAULT_TIMEOUT_APPROX)
+
+    async def test_get_3d_models(self, camera: Camera, service: CameraRPCService):
+        cast(AsyncMock, camera.get_3d_models).return_value = MODELS_3D
+
+        async with ChannelFor([service]) as channel:
+            client = CameraClient("camera", channel)
+            models = await client.get_3d_models(extra=DEFAULT_EXTRA, timeout=DEFAULT_TIMEOUT, metadata=DEFAULT_METADATA)
+            assert models == MODELS_3D
+            cast(AsyncMock, camera.get_3d_models).assert_called_once_with(extra=DEFAULT_EXTRA, timeout=DEFAULT_TIMEOUT_APPROX)

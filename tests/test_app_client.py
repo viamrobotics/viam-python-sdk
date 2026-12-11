@@ -32,6 +32,16 @@ from viam.proto.app import (
     Visibility,
 )
 from viam.proto.app import Fragment as FragmentPB
+from viam.proto.app.assistant import (
+    AssistantConversationContext,
+    AssistantConversationListItem,
+    AssistantFeedbackGrade,
+    AssistantModel,
+    GetAssistantConversationResponse,
+    GetAssistantUsageResponse,
+    ListAssistantConversationsResponse,
+    ListAssistantModelsResponse,
+)
 from viam.proto.app.packages import PackageType
 from viam.proto.common import LogEntry
 from viam.utils import datetime_to_timestamp, struct_to_dict
@@ -1014,3 +1024,69 @@ class TestClient:
             await client.delete_firebase_config(org_id, app_id)
             retrieved_app_id = await client.get_firebase_config(org_id)
             assert retrieved_app_id == ""
+
+    async def test_stream_assistant_turn(self, service: MockApp):
+        async with ChannelFor([service]) as channel:
+            client = AppClient(channel, METADATA)
+            stream = await client.stream_assistant_turn(conversation_id="conv-1", user_message="hi")
+            responses = [response async for response in stream]
+            assert len(responses) == 3
+            assert responses[0].conversation.conversation_id == "conv-1"
+            assert responses[1].text_delta.text == "hello"
+            assert service.last_stream_assistant_turn_request is not None
+            assert service.last_stream_assistant_turn_request.user_message == "hi"
+
+    async def test_stop_assistant_turn(self, service: MockApp):
+        async with ChannelFor([service]) as channel:
+            client = AppClient(channel, METADATA)
+            await client.stop_assistant_turn("conv-1")
+            assert service.stopped_assistant_conversation_id == "conv-1"
+
+    async def test_list_assistant_conversations(self, service: MockApp):
+        service.assistant_conversations_response = ListAssistantConversationsResponse(
+            conversations=[AssistantConversationListItem(conversation_id="conv-1", title="Test", running=False)],
+            next_page_token="next",
+        )
+        async with ChannelFor([service]) as channel:
+            client = AppClient(channel, METADATA)
+            response = await client.list_assistant_conversations(organization_id="org-1")
+            assert len(response.conversations) == 1
+            assert response.conversations[0].conversation_id == "conv-1"
+            assert response.next_page_token == "next"
+            assert service.last_list_assistant_conversations_request is not None
+            assert service.last_list_assistant_conversations_request.organization_id == "org-1"
+
+    async def test_get_assistant_conversation(self, service: MockApp):
+        service.assistant_conversations["conv-1"] = GetAssistantConversationResponse(model="default", running=False)
+        async with ChannelFor([service]) as channel:
+            client = AppClient(channel, METADATA)
+            response = await client.get_assistant_conversation("conv-1")
+            assert response.model == "default"
+
+    async def test_list_assistant_models(self, service: MockApp):
+        service.assistant_models_response = ListAssistantModelsResponse(
+            models=[AssistantModel(id="model-1", label="Model 1", description="desc")], default_model="model-1"
+        )
+        async with ChannelFor([service]) as channel:
+            client = AppClient(channel, METADATA)
+            response = await client.list_assistant_models(organization_id="org-1")
+            assert response.default_model == "model-1"
+            assert response.models[0].id == "model-1"
+
+    async def test_submit_assistant_feedback(self, service: MockApp):
+        async with ChannelFor([service]) as channel:
+            client = AppClient(channel, METADATA)
+            await client.submit_assistant_feedback("conv-1", AssistantFeedbackGrade.ASSISTANT_FEEDBACK_GRADE_POSITIVE, "great")
+            assert len(service.assistant_feedback) == 1
+            assert service.assistant_feedback[0].conversation_id == "conv-1"
+            assert service.assistant_feedback[0].comment == "great"
+
+    async def test_get_assistant_usage(self, service: MockApp):
+        service.assistant_usage_response = GetAssistantUsageResponse(organization_month_cost_usd=12.5)
+        async with ChannelFor([service]) as channel:
+            client = AppClient(channel, METADATA)
+            context = AssistantConversationContext(organization_id="org-1")
+            response = await client.get_assistant_usage(context)
+            assert response.organization_month_cost_usd == 12.5
+            assert service.last_get_assistant_usage_request is not None
+            assert service.last_get_assistant_usage_request.context.organization_id == "org-1"

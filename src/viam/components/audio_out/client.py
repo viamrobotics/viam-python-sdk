@@ -10,6 +10,7 @@ from viam.proto.common import (
     GetPropertiesResponse,
     GetStatusRequest,
     GetStatusResponse,
+    Mesh,
 )
 from viam.proto.component.audioout import (
     AudioOutServiceStub,
@@ -19,7 +20,7 @@ from viam.proto.component.audioout import (
     PlayStreamRequest,
 )
 from viam.resource.rpc_client_base import ReconfigurableResourceRPCClientBase
-from viam.utils import ValueTypes, dict_to_struct, get_geometries, struct_to_dict
+from viam.utils import ValueTypes, dict_to_struct, get_3d_models, get_geometries, struct_to_dict
 
 from .audio_out import AudioInfo, AudioOut
 
@@ -111,3 +112,9 @@ class AudioOutClient(AudioOut, ReconfigurableResourceRPCClientBase):
     async def get_geometries(self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs) -> List[Geometry]:
         md = kwargs.get("metadata", self.Metadata())
         return await get_geometries(self.client, self.name, extra, timeout, md)
+
+    async def get_3d_models(
+        self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs
+    ) -> Mapping[str, Mesh]:
+        md = kwargs.get("metadata", self.Metadata())
+        return await get_3d_models(self.client, self.name, extra, timeout, md)

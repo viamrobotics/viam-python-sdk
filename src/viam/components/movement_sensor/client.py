@@ -11,6 +11,7 @@ from viam.proto.common import (
     GetReadingsResponse,
     GetStatusRequest,
     GetStatusResponse,
+    Mesh,
 )
 from viam.proto.component.movementsensor import (
     GetAccuracyRequest,
@@ -31,7 +32,15 @@ from viam.proto.component.movementsensor import (
     MovementSensorServiceStub,
 )
 from viam.resource.rpc_client_base import ReconfigurableResourceRPCClientBase
-from viam.utils import SensorReading, ValueTypes, dict_to_struct, get_geometries, sensor_readings_value_to_native, struct_to_dict
+from viam.utils import (
+    SensorReading,
+    ValueTypes,
+    dict_to_struct,
+    get_3d_models,
+    get_geometries,
+    sensor_readings_value_to_native,
+    struct_to_dict,
+)
 
 from . import GeoPoint, Orientation, Vector3
 
@@ -178,3 +187,9 @@ class MovementSensorClient(MovementSensor, ReconfigurableResourceRPCClientBase):
     async def get_geometries(self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs) -> List[Geometry]:
         md = kwargs.get("metadata", self.Metadata())
         return await get_geometries(self.client, self.name, extra, timeout, md)
+
+    async def get_3d_models(
+        self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs
+    ) -> Mapping[str, Mesh]:
+        md = kwargs.get("metadata", self.Metadata())
+        return await get_3d_models(self.client, self.name, extra, timeout, md)
