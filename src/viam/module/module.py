@@ -4,7 +4,7 @@ import logging as pylogging
 import os
 import sys
 from collections.abc import Iterable
-from inspect import iscoroutinefunction
+from inspect import isawaitable, iscoroutinefunction
 from threading import Lock
 from typing import List, Mapping, Optional, Sequence, Tuple
 
@@ -29,6 +29,7 @@ from viam.proto.module import (
 )
 from viam.proto.robot import ResourceRPCSubtype
 from viam.resource.base import ResourceBase
+from viam.resource.multi_api import MultiAPIResource, to_multi_api_resource
 from viam.resource.registry import Registry
 from viam.resource.types import API, RESOURCE_TYPE_COMPONENT, RESOURCE_TYPE_SERVICE, Model, ResourceName, resource_name_from_string
 from viam.robot.client import RobotClient
@@ -192,11 +193,32 @@ class Module:
         raise ValueError("Dependency does not describe a component nor a service")
 
     async def _get_dependencies(self, dependencies: Sequence[str]) -> Mapping[ResourceName, ResourceBase]:
+        names = [resource_name_from_string(dep) for dep in dependencies]
         deps: Mapping[ResourceName, ResourceBase] = {}
-        for dep in dependencies:
-            rn = resource_name_from_string(dep)
-            deps[rn] = await self._get_resource(rn)
+        skipped: Mapping[ResourceName, ResourceNotFoundError] = {}
+        for rn in names:
+            try:
+                deps[rn] = await self._get_resource(rn)
+            except ResourceNotFoundError as e:
+                # viam-server lists a dependency that serves several APIs once per API. This module may have no client
+                # for one of them (a custom API, say), and the resource does not need it to use the others.
+                listed_under_another_api = any(other.name == rn.name and other != rn for other in names)
+                if listed_under_another_api and not self._has_client_for(rn):
+                    skipped[rn] = e
+                    continue
+                raise
+        for rn, error in skipped.items():
+            if not any(found.name == rn.name for found in deps):
+                raise error
+            self.logger.debug(f"Skipping dependency {rn.name} under {API.from_resource_name(rn)}: no client for that API")
         return deps
+
+    def _has_client_for(self, name: ResourceName) -> bool:
+        try:
+            Registry.lookup_api(API.from_resource_name(name))
+            return True
+        except ResourceNotFoundError:
+            return False
 
     async def start(self):
         """Start the module service and gRPC server"""
@@ -229,15 +251,65 @@ class Module:
         with self._lock:
             self._ready = ready
 
+    def _validate_multi_api_declaration(self, model: Model):
+        """Reject a model registered under several APIs without ``Registry.register_multi_api``.
+
+        viam-server treats a model advertised under more than one API as one resource and asks for it to be built once,
+        so the other APIs of a model registered separately would never be served.
+        """
+        registered = [key for key in Registry.REGISTERED_RESOURCE_CREATORS().keys() if key.partition("/")[2] == str(model)]
+        if len(registered) > 1 and len(Registry.apis_for_model(model)) < 2:
+            raise ValidationError(
+                f"Model {model} is registered under multiple APIs but was not declared as one resource; "
+                "serve one model under several APIs with Registry.register_multi_api"
+            )
+
+    async def _stop_resource(self, resource: ResourceBase):
+        subs = resource.subresources if isinstance(resource, MultiAPIResource) else [resource]
+        for sub in subs:
+            if isinstance(sub, Stoppable):
+                if iscoroutinefunction(sub.stop):
+                    await sub.stop()
+                else:
+                    sub.stop()
+
+    async def _close_rejected_resource(self, resource: object):
+        """Close whatever a creator returned after it was rejected, without hiding the error that rejected it."""
+        close = getattr(resource, "close", None)
+        if not callable(close):
+            return
+        try:
+            result = close()
+            if isawaitable(result):
+                await result
+        except Exception as e:
+            self.logger.warning("Could not close a resource that failed to be added", exc_info=e)
+
     async def add_resource(self, request: AddResourceRequest, *, deadline: Optional[Deadline] = None):
         dependencies = await self._get_dependencies(request.dependencies)
         config: ComponentConfig = request.config
         api = API.from_string(config.api)
         model = Model.from_string(config.model, ignore_errors=True)
+        self._validate_multi_api_declaration(model)
         creator = Registry.lookup_resource_creator(api, model)
         resource = creator(config, dependencies)
         if deadline is not None and deadline.time_remaining() <= 0:
             raise TimeoutError("Deadline expired")
+
+        # viam-server asks for a model serving several APIs once, under the API in its config. Build it once and serve
+        # it under every API it was registered with.
+        apis = Registry.apis_for_model(model)
+        if len(apis) > 1:
+            try:
+                resource = to_multi_api_resource(resource, apis, config.name, model)
+                for sub in resource.subresources:
+                    update_log_level(sub.logger, config.log_configuration.level.upper())
+                self.server.register(resource)
+            except Exception:
+                await self._close_rejected_resource(resource)
+                raise
+            return
+
         update_log_level(resource.logger, config.log_configuration.level.upper())
         self.server.register(resource)
 
@@ -246,27 +318,19 @@ class Module:
         api = API.from_string(config.api)
         name = config.name
         rn = ResourceName(namespace=api.namespace, type=api.resource_type, subtype=api.resource_subtype, name=name)
-        resource = self.server.get_resource(ResourceBase, rn)
-        if isinstance(resource, Stoppable):
-            if iscoroutinefunction(resource.stop):
-                await resource.stop()
-            else:
-                resource.stop()
+        resource = self.server.owner_of(rn)
+        await self._stop_resource(resource)
         add_request = AddResourceRequest(config=request.config, dependencies=request.dependencies)
         await self.server.remove_resource(rn)
         await self.add_resource(add_request)
 
     async def remove_resource(self, request: RemoveResourceRequest):
         rn = resource_name_from_string(request.name)
-        resource = self.server.get_resource(ResourceBase, rn)
-        if isinstance(resource, Stoppable):
-            try:
-                if iscoroutinefunction(resource.stop):
-                    await resource.stop()
-                else:
-                    resource.stop()
-            except Exception as e:
-                self.logger.warning(f"Could not remove resource named {resource.name}", exc_info=e)
+        resource = self.server.owner_of(rn)
+        try:
+            await self._stop_resource(resource)
+        except Exception as e:
+            self.logger.warning(f"Could not remove resource named {resource.name}", exc_info=e)
         await self.server.remove_resource(rn)
 
     async def ready(self, request: ReadyRequest) -> ReadyResponse:
