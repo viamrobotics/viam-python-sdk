@@ -718,7 +718,7 @@ Module Contents
    :canonical: ProcessConfig
 
 
-.. py:class:: ServiceConfig(*, name: str = ..., namespace: str = ..., type: str = ..., attributes: google.protobuf.struct_pb2.Struct | None = ..., depends_on: collections.abc.Iterable[str] | None = ..., model: str = ..., api: str = ..., service_configs: collections.abc.Iterable[Global___ResourceLevelServiceConfig] | None = ..., log_configuration: Global___LogConfiguration | None = ...)
+.. py:class:: ServiceConfig(*, name: str = ..., namespace: str = ..., type: str = ..., attributes: google.protobuf.struct_pb2.Struct | None = ..., depends_on: collections.abc.Iterable[str] | None = ..., model: str = ..., api: str = ..., service_configs: collections.abc.Iterable[Global___ResourceLevelServiceConfig] | None = ..., log_configuration: Global___LogConfiguration | None = ..., frame: Global___Frame | None = ...)
 
    Bases: :py:obj:`google.protobuf.message.Message`
 
@@ -764,6 +764,13 @@ Module Contents
 
 
    .. py:method:: log_configuration() -> Global___LogConfiguration
+
+
+   .. py:method:: frame() -> Global___Frame
+
+      A composite can serve a component API while configured under a service API, so a service may
+      carry a frame for the frame system, same as a component.
+
 
 
    .. py:method:: HasField(field_name: _HasFieldArgType) -> bool

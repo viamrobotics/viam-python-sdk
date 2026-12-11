@@ -88,6 +88,7 @@
 <li class="toctree-l8"><a class="reference internal" href="#viam.components.motor.client.MotorClient.do_command"><code class="docutils literal notranslate"><span class="pre">MotorClient.do_command()</span></code></a></li>
 <li class="toctree-l8"><a class="reference internal" href="#viam.components.motor.client.MotorClient.get_status"><code class="docutils literal notranslate"><span class="pre">MotorClient.get_status()</span></code></a></li>
 <li class="toctree-l8"><a class="reference internal" href="#viam.components.motor.client.MotorClient.get_geometries"><code class="docutils literal notranslate"><span class="pre">MotorClient.get_geometries()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.components.motor.client.MotorClient.get_3d_models"><code class="docutils literal notranslate"><span class="pre">MotorClient.get_3d_models()</span></code></a></li>
 <li class="toctree-l8"><a class="reference internal" href="#viam.components.motor.client.MotorClient.from_robot"><code class="docutils literal notranslate"><span class="pre">MotorClient.from_robot()</span></code></a></li>
 <li class="toctree-l8"><a class="reference internal" href="#viam.components.motor.client.MotorClient.get_resource_name"><code class="docutils literal notranslate"><span class="pre">MotorClient.get_resource_name()</span></code></a></li>
 <li class="toctree-l8"><a class="reference internal" href="#viam.components.motor.client.MotorClient.get_operation"><code class="docutils literal notranslate"><span class="pre">MotorClient.get_operation()</span></code></a></li>
@@ -457,6 +458,23 @@ the second [1] value indicates the current power percentage of the motor.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>List[<a class="reference internal" href="../../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.Geometry" title="viam.gen.common.v1.common_pb2.Geometry">Geometry</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.components.motor.client.MotorClient.get_3d_models">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_3d_models</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../proto/common/index.html#viam.proto.common.Mesh" title="viam.proto.common.Mesh"><span class="pre">viam.proto.common.Mesh</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../../_modules/viam/components/motor/client.html#MotorClient.get_3d_models"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.components.motor.client.MotorClient.get_3d_models" title="Link to this definition"></a></dt>
+<dd><p>Get all 3D models associated with the component, keyed by name.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">models</span> <span class="o">=</span> <span class="k">await</span> <span class="n">component</span><span class="o">.</span><span class="n">get_3d_models</span><span class="p">()</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The 3D models associated with the Component, keyed by name.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Mapping[str, <a class="reference internal" href="../../arm/index.html#viam.components.arm.Mesh" title="viam.components.arm.Mesh">Mesh</a>]</p>
 </dd>
 </dl>
 </dd></dl>

@@ -105,6 +105,21 @@ Module Contents
 
 
 
+   .. py:method:: get_3d_models(*, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs) -> Mapping[str, viam.proto.common.Mesh]
+      :async:
+
+
+      Get all 3D models associated with the component, keyed by name.
+
+      ::
+
+          models = await component.get_3d_models()
+
+      :returns: The 3D models associated with the Component, keyed by name.
+      :rtype: Mapping[str, Mesh]
+
+
+
    .. py:method:: from_robot(robot: viam.robot.client.RobotClient, name: str) -> Self
       :classmethod:
 

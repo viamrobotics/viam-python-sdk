@@ -1,0 +1,162 @@
+viam.gen.service.statemachine.v1.state_machine_grpc
+===================================================
+
+.. py:module:: viam.gen.service.statemachine.v1.state_machine_grpc
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceBase
+   viam.gen.service.statemachine.v1.state_machine_grpc.UnimplementedStateMachineServiceBase
+   viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceStub
+
+
+Module Contents
+---------------
+
+.. py:class:: StateMachineServiceBase
+
+   Bases: :py:obj:`abc.ABC`
+
+
+   Helper class that provides a standard way to create an ABC using
+   inheritance.
+
+
+   .. py:method:: GetState(stream: grpclib.server.Stream[service.statemachine.v1.state_machine_pb2.GetStateRequest, service.statemachine.v1.state_machine_pb2.GetStateResponse]) -> None
+      :abstractmethod:
+
+      :async:
+
+
+
+   .. py:method:: SendEvent(stream: grpclib.server.Stream[service.statemachine.v1.state_machine_pb2.SendEventRequest, service.statemachine.v1.state_machine_pb2.SendEventResponse]) -> None
+      :abstractmethod:
+
+      :async:
+
+
+
+   .. py:method:: GetHistory(stream: grpclib.server.Stream[service.statemachine.v1.state_machine_pb2.GetHistoryRequest, service.statemachine.v1.state_machine_pb2.GetHistoryResponse]) -> None
+      :abstractmethod:
+
+      :async:
+
+
+
+   .. py:method:: GetDefinition(stream: grpclib.server.Stream[service.statemachine.v1.state_machine_pb2.GetDefinitionRequest, service.statemachine.v1.state_machine_pb2.GetDefinitionResponse]) -> None
+      :abstractmethod:
+
+      :async:
+
+
+
+   .. py:method:: Stop(stream: grpclib.server.Stream[service.statemachine.v1.state_machine_pb2.StopRequest, service.statemachine.v1.state_machine_pb2.StopResponse]) -> None
+      :abstractmethod:
+
+      :async:
+
+
+
+   .. py:method:: Reset(stream: grpclib.server.Stream[service.statemachine.v1.state_machine_pb2.ResetRequest, service.statemachine.v1.state_machine_pb2.ResetResponse]) -> None
+      :abstractmethod:
+
+      :async:
+
+
+
+   .. py:method:: DoCommand(stream: grpclib.server.Stream[common.v1.common_pb2.DoCommandRequest, common.v1.common_pb2.DoCommandResponse]) -> None
+      :abstractmethod:
+
+      :async:
+
+
+
+   .. py:method:: GetStatus(stream: grpclib.server.Stream[common.v1.common_pb2.GetStatusRequest, common.v1.common_pb2.GetStatusResponse]) -> None
+      :abstractmethod:
+
+      :async:
+
+
+
+   .. py:method:: __mapping__() -> Dict[str, grpclib.const.Handler]
+
+
+.. py:class:: UnimplementedStateMachineServiceBase
+
+   Bases: :py:obj:`StateMachineServiceBase`
+
+
+   Helper class that provides a standard way to create an ABC using
+   inheritance.
+
+
+   .. py:method:: GetState(stream: grpclib.server.Stream[service.statemachine.v1.state_machine_pb2.GetStateRequest, service.statemachine.v1.state_machine_pb2.GetStateResponse]) -> None
+      :async:
+
+
+
+   .. py:method:: SendEvent(stream: grpclib.server.Stream[service.statemachine.v1.state_machine_pb2.SendEventRequest, service.statemachine.v1.state_machine_pb2.SendEventResponse]) -> None
+      :async:
+
+
+
+   .. py:method:: GetHistory(stream: grpclib.server.Stream[service.statemachine.v1.state_machine_pb2.GetHistoryRequest, service.statemachine.v1.state_machine_pb2.GetHistoryResponse]) -> None
+      :async:
+
+
+
+   .. py:method:: GetDefinition(stream: grpclib.server.Stream[service.statemachine.v1.state_machine_pb2.GetDefinitionRequest, service.statemachine.v1.state_machine_pb2.GetDefinitionResponse]) -> None
+      :async:
+
+
+
+   .. py:method:: Stop(stream: grpclib.server.Stream[service.statemachine.v1.state_machine_pb2.StopRequest, service.statemachine.v1.state_machine_pb2.StopResponse]) -> None
+      :async:
+
+
+
+   .. py:method:: Reset(stream: grpclib.server.Stream[service.statemachine.v1.state_machine_pb2.ResetRequest, service.statemachine.v1.state_machine_pb2.ResetResponse]) -> None
+      :async:
+
+
+
+   .. py:method:: DoCommand(stream: grpclib.server.Stream[common.v1.common_pb2.DoCommandRequest, common.v1.common_pb2.DoCommandResponse]) -> None
+      :async:
+
+
+
+   .. py:method:: GetStatus(stream: grpclib.server.Stream[common.v1.common_pb2.GetStatusRequest, common.v1.common_pb2.GetStatusResponse]) -> None
+      :async:
+
+
+
+.. py:class:: StateMachineServiceStub(channel: grpclib.client.Channel)
+
+   .. py:attribute:: GetState
+
+
+   .. py:attribute:: SendEvent
+
+
+   .. py:attribute:: GetHistory
+
+
+   .. py:attribute:: GetDefinition
+
+
+   .. py:attribute:: Stop
+
+
+   .. py:attribute:: Reset
+
+
+   .. py:attribute:: DoCommand
+
+
+   .. py:attribute:: GetStatus
+
+

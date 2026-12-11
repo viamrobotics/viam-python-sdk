@@ -99,11 +99,22 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">google.protobuf.timestamp_pb2</span><span class="w"> </span><span class="kn">import</span> <span class="n">Timestamp</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">viam.proto.app.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">CaptureInterval</span><span class="p">,</span> <span class="n">Filter</span><span class="p">,</span> <span class="n">TagsFilter</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">viam.proto.common</span><span class="w"> </span><span class="kn">import</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">GeoPoint</span><span class="p">,</span> <span class="n">GetGeometriesRequest</span><span class="p">,</span> <span class="n">GetGeometriesResponse</span><span class="p">,</span> <span class="n">Orientation</span><span class="p">,</span> <span class="n">ResourceName</span><span class="p">,</span> <span class="n">Vector3</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">viam.proto.common</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Geometry</span><span class="p">,</span>
+    <span class="n">GeoPoint</span><span class="p">,</span>
+    <span class="n">Get3DModelsRequest</span><span class="p">,</span>
+    <span class="n">Get3DModelsResponse</span><span class="p">,</span>
+    <span class="n">GetGeometriesRequest</span><span class="p">,</span>
+    <span class="n">GetGeometriesResponse</span><span class="p">,</span>
+    <span class="n">Mesh</span><span class="p">,</span>
+    <span class="n">Orientation</span><span class="p">,</span>
+    <span class="n">ResourceName</span><span class="p">,</span>
+    <span class="n">Vector3</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">viam.resource.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResourceBase</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">viam.resource.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Registry</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">viam.resource.rpc_client_base</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResourceRPCClientBase</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">viam.resource.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">API</span><span class="p">,</span> <span class="n">SupportsGetGeometries</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">viam.resource.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">API</span><span class="p">,</span> <span class="n">SupportsGet3DModels</span><span class="p">,</span> <span class="n">SupportsGetGeometries</span>
 
 <span class="n">ValueTypes</span> <span class="o">=</span> <span class="n">Union</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="n">SupportsBytes</span><span class="p">,</span> <span class="n">SupportsFloat</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="s2">&quot;ValueTypes&quot;</span><span class="p">],</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="s2">&quot;ValueTypes&quot;</span><span class="p">],</span> <span class="nb">str</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
 <span class="sd">&quot;&quot;&quot;Types that can be encoded into a protobuf `Value`&quot;&quot;&quot;</span>
@@ -277,6 +288,22 @@
     <span class="n">request</span> <span class="o">=</span> <span class="n">GetGeometriesRequest</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="n">dict_to_struct</span><span class="p">(</span><span class="n">extra</span><span class="p">))</span>
     <span class="n">response</span><span class="p">:</span> <span class="n">GetGeometriesResponse</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">GetGeometries</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="n">md</span><span class="p">)</span>
     <span class="k">return</span> <span class="p">[</span><span class="n">geometry</span> <span class="k">for</span> <span class="n">geometry</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">geometries</span><span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="get_3d_models">
+<a class="viewcode-back" href="../../autoapi/viam/utils/index.html#viam.utils.get_3d_models">[docs]</a>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_3d_models</span><span class="p">(</span>
+    <span class="n">client</span><span class="p">:</span> <span class="n">SupportsGet3DModels</span><span class="p">,</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">extra</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">timeout</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">metadata</span><span class="p">:</span> <span class="n">ResourceRPCClientBase</span><span class="o">.</span><span class="n">Metadata</span> <span class="o">=</span> <span class="n">ResourceRPCClientBase</span><span class="o">.</span><span class="n">Metadata</span><span class="p">(),</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Mesh</span><span class="p">]:</span>
+    <span class="n">md</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">proto</span>
+    <span class="n">request</span> <span class="o">=</span> <span class="n">Get3DModelsRequest</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="n">dict_to_struct</span><span class="p">(</span><span class="n">extra</span><span class="p">))</span>
+    <span class="n">response</span><span class="p">:</span> <span class="n">Get3DModelsResponse</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">Get3DModels</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="n">md</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">models</span><span class="p">)</span></div>
 
 
 

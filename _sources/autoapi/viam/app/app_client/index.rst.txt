@@ -2768,3 +2768,140 @@ Module Contents
 
 
 
+   .. py:method:: stream_assistant_turn(*, conversation_id: str = '', context: viam.proto.app.assistant.AssistantConversationContext | None = None, user_message: str = '', client_tool_result: viam.proto.app.assistant.AssistantClientToolResult | None = None, model: str = '', client_tools: collections.abc.Sequence[viam.proto.app.assistant.AssistantClientToolDefinition] | None = None, client_instructions: str = '') -> collections.abc.AsyncIterator[viam.proto.app.assistant.StreamAssistantTurnResponse]
+      :async:
+
+
+      Send a turn to the App assistant and stream back its events.
+
+      :param conversation_id: The conversation to continue. Empty creates a conversation; the first response returns its id.
+      :type conversation_id: str
+      :param context: The ids the client is open on.
+      :type context: AssistantConversationContext | None
+      :param user_message: The user's message. Mutually exclusive with ``client_tool_result``.
+      :type user_message: str
+      :param client_tool_result: The result of a client tool the caller ran after a
+                                 ``client_tool`` event. Mutually exclusive with ``user_message``.
+      :type client_tool_result: AssistantClientToolResult | None
+      :param model: A model id from ``list_assistant_models``. Empty keeps the conversation's model.
+      :type model: str
+      :param client_tools: Tools this caller defines and runs.
+      :type client_tools: Sequence[AssistantClientToolDefinition] | None
+      :param client_instructions: Guidance the server adds to the model's instructions.
+      :type client_instructions: str
+
+      :returns: An asynchronous iterator of turn events.
+      :rtype: AsyncIterator[StreamAssistantTurnResponse]
+
+
+
+   .. py:method:: stop_assistant_turn(conversation_id: str, timeout: float | None = None) -> None
+      :async:
+
+
+      Stop the turn running in an App assistant conversation. The steps it finished are kept.
+
+      :param conversation_id: The conversation whose turn to stop.
+      :type conversation_id: str
+      :param timeout: An option to set how long to wait (in seconds) before calling a time-out and closing the underlying
+                      RPC call.
+      :type timeout: float | None
+
+
+
+   .. py:method:: list_assistant_conversations(organization_id: str = '', page_size: int = 0, page_token: str = '', robot_id: str = '', fragment_id: str = '', inline_module_id: str = '', timeout: float | None = None) -> viam.proto.app.assistant.ListAssistantConversationsResponse
+      :async:
+
+
+      List the App assistant conversations visible to the caller.
+
+      :param organization_id: Optional filter. Empty lists the caller's conversations.
+      :type organization_id: str
+      :param page_size: The most conversations to return. 0 means 50; more than 100 is treated as 100.
+      :type page_size: int
+      :param page_token: ``next_page_token`` from the previous page. Empty starts at the newest conversation.
+      :type page_token: str
+      :param robot_id: Optional filter: only conversations opened on this machine.
+      :type robot_id: str
+      :param fragment_id: Optional filter: only conversations opened on this fragment.
+      :type fragment_id: str
+      :param inline_module_id: Optional filter: only conversations opened on this inline module's page.
+      :type inline_module_id: str
+      :param timeout: An option to set how long to wait (in seconds) before calling a time-out and closing the underlying
+                      RPC call.
+      :type timeout: float | None
+
+      :returns: The conversations and a token for the next page.
+      :rtype: ListAssistantConversationsResponse
+
+
+
+   .. py:method:: get_assistant_conversation(conversation_id: str, timeout: float | None = None) -> viam.proto.app.assistant.GetAssistantConversationResponse
+      :async:
+
+
+      Get an App assistant conversation's transcript and state.
+
+      :param conversation_id: The conversation to get.
+      :type conversation_id: str
+      :param timeout: An option to set how long to wait (in seconds) before calling a time-out and closing the underlying
+                      RPC call.
+      :type timeout: float | None
+
+      :returns: The conversation's transcript and state.
+      :rtype: GetAssistantConversationResponse
+
+
+
+   .. py:method:: list_assistant_models(organization_id: str = '', timeout: float | None = None) -> viam.proto.app.assistant.ListAssistantModelsResponse
+      :async:
+
+
+      List the models available to the App assistant.
+
+      :param organization_id: The organization whose assistant settings apply.
+      :type organization_id: str
+      :param timeout: An option to set how long to wait (in seconds) before calling a time-out and closing the underlying
+                      RPC call.
+      :type timeout: float | None
+
+      :returns: The available models and the default model id.
+      :rtype: ListAssistantModelsResponse
+
+
+
+   .. py:method:: submit_assistant_feedback(conversation_id: str, grade: viam.proto.app.assistant.AssistantFeedbackGrade.ValueType, comment: str, timeout: float | None = None) -> None
+      :async:
+
+
+      Submit feedback on an App assistant conversation.
+
+      :param conversation_id: The conversation the feedback is about.
+      :type conversation_id: str
+      :param grade: Whether the feedback is positive or negative.
+      :type grade: AssistantFeedbackGrade.ValueType
+      :param comment: What went right or wrong. Required.
+      :type comment: str
+      :param timeout: An option to set how long to wait (in seconds) before calling a time-out and closing the underlying
+                      RPC call.
+      :type timeout: float | None
+
+
+
+   .. py:method:: get_assistant_usage(context: viam.proto.app.assistant.AssistantConversationContext, timeout: float | None = None) -> viam.proto.app.assistant.GetAssistantUsageResponse
+      :async:
+
+
+      Get the App assistant's AI usage cost for the organization that pays for a context.
+
+      :param context: The context whose paying organization to report.
+      :type context: AssistantConversationContext
+      :param timeout: An option to set how long to wait (in seconds) before calling a time-out and closing the underlying
+                      RPC call.
+      :type timeout: float | None
+
+      :returns: The organization's month-to-date AI usage cost, in USD.
+      :rtype: GetAssistantUsageResponse
+
+
+

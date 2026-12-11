@@ -25,6 +25,7 @@ Classes
    viam.resource.types.ModelFamily
    viam.resource.types.Model
    viam.resource.types.SupportsGetGeometries
+   viam.resource.types.SupportsGet3DModels
 
 
 Functions
@@ -232,6 +233,19 @@ Module Contents
 
 
    .. py:method:: GetGeometries(request: viam.proto.common.GetGeometriesRequest, *, timeout: Optional[float] = None, **kwargs) -> viam.proto.common.GetGeometriesResponse
+      :async:
+
+
+
+.. py:class:: SupportsGet3DModels
+
+   Bases: :py:obj:`Protocol`
+
+
+   The SupportsGet3DModels protocol defines the requirements for a resource to call get_3d_models.
+
+
+   .. py:method:: Get3DModels(request: viam.proto.common.Get3DModelsRequest, *, timeout: Optional[float] = None, **kwargs) -> viam.proto.common.Get3DModelsResponse
       :async:
 
 

@@ -1,0 +1,318 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>viam.gen.service.statemachine.v1.state_machine_grpc &mdash; Viam Python SDK  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../../../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../../../index.html" class="icon icon-home">
+            Viam Python SDK
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../examples/example.html">Example usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../conduct.html">Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://docs.viam.com">Full Viam Docs</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../components/index.html">viam.components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../services/index.html">viam.services</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../robot/index.html">viam.robot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../app/index.html">viam.app</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../resource/index.html">viam.resource</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../module/index.html">viam.module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../media/index.html">viam.media</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../spatialmath/index.html">viam.spatialmath</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rpc/index.html">viam.rpc</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../proto/index.html">viam.proto</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../../../index.html">Viam Python SDK</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">viam.gen.service.statemachine.v1.state_machine_grpc</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../../../../_sources/autoapi/viam/gen/service/statemachine/v1/state_machine_grpc/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-viam.gen.service.statemachine.v1.state_machine_grpc">
+<span id="viam-gen-service-statemachine-v1-state-machine-grpc"></span><h1>viam.gen.service.statemachine.v1.state_machine_grpc<a class="headerlink" href="#module-viam.gen.service.statemachine.v1.state_machine_grpc" title="Link to this heading"></a></h1>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceBase" title="viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceBase"><code class="xref py py-obj docutils literal notranslate"><span class="pre">StateMachineServiceBase</span></code></a></p></td>
+<td><p>Helper class that provides a standard way to create an ABC using</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.gen.service.statemachine.v1.state_machine_grpc.UnimplementedStateMachineServiceBase" title="viam.gen.service.statemachine.v1.state_machine_grpc.UnimplementedStateMachineServiceBase"><code class="xref py py-obj docutils literal notranslate"><span class="pre">UnimplementedStateMachineServiceBase</span></code></a></p></td>
+<td><p>Helper class that provides a standard way to create an ABC using</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceStub" title="viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceStub"><code class="xref py py-obj docutils literal notranslate"><span class="pre">StateMachineServiceStub</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceBase">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.gen.service.statemachine.v1.state_machine_grpc.</span></span><span class="sig-name descname"><span class="pre">StateMachineServiceBase</span></span><a class="reference internal" href="../../../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#StateMachineServiceBase"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceBase" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">abc.ABC</span></code></p>
+<p>Helper class that provides a standard way to create an ABC using
+inheritance.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceBase.GetState">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GetState</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.GetStateRequest" title="viam.gen.service.statemachine.v1.state_machine_pb2.GetStateRequest"><span class="pre">service.statemachine.v1.state_machine_pb2.GetStateRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.GetStateResponse" title="viam.gen.service.statemachine.v1.state_machine_pb2.GetStateResponse"><span class="pre">service.statemachine.v1.state_machine_pb2.GetStateResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#StateMachineServiceBase.GetState"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceBase.GetState" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Async<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceBase.SendEvent">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SendEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.SendEventRequest" title="viam.gen.service.statemachine.v1.state_machine_pb2.SendEventRequest"><span class="pre">service.statemachine.v1.state_machine_pb2.SendEventRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.SendEventResponse" title="viam.gen.service.statemachine.v1.state_machine_pb2.SendEventResponse"><span class="pre">service.statemachine.v1.state_machine_pb2.SendEventResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#StateMachineServiceBase.SendEvent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceBase.SendEvent" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Async<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceBase.GetHistory">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GetHistory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.GetHistoryRequest" title="viam.gen.service.statemachine.v1.state_machine_pb2.GetHistoryRequest"><span class="pre">service.statemachine.v1.state_machine_pb2.GetHistoryRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.GetHistoryResponse" title="viam.gen.service.statemachine.v1.state_machine_pb2.GetHistoryResponse"><span class="pre">service.statemachine.v1.state_machine_pb2.GetHistoryResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#StateMachineServiceBase.GetHistory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceBase.GetHistory" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Async<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceBase.GetDefinition">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GetDefinition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.GetDefinitionRequest" title="viam.gen.service.statemachine.v1.state_machine_pb2.GetDefinitionRequest"><span class="pre">service.statemachine.v1.state_machine_pb2.GetDefinitionRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.GetDefinitionResponse" title="viam.gen.service.statemachine.v1.state_machine_pb2.GetDefinitionResponse"><span class="pre">service.statemachine.v1.state_machine_pb2.GetDefinitionResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#StateMachineServiceBase.GetDefinition"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceBase.GetDefinition" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Async<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceBase.Stop">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Stop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.StopRequest" title="viam.gen.service.statemachine.v1.state_machine_pb2.StopRequest"><span class="pre">service.statemachine.v1.state_machine_pb2.StopRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.StopResponse" title="viam.gen.service.statemachine.v1.state_machine_pb2.StopResponse"><span class="pre">service.statemachine.v1.state_machine_pb2.StopResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#StateMachineServiceBase.Stop"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceBase.Stop" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Async<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceBase.Reset">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.ResetRequest" title="viam.gen.service.statemachine.v1.state_machine_pb2.ResetRequest"><span class="pre">service.statemachine.v1.state_machine_pb2.ResetRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.ResetResponse" title="viam.gen.service.statemachine.v1.state_machine_pb2.ResetResponse"><span class="pre">service.statemachine.v1.state_machine_pb2.ResetResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#StateMachineServiceBase.Reset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceBase.Reset" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Async<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceBase.DoCommand">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DoCommand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../../common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.DoCommandRequest" title="viam.gen.common.v1.common_pb2.DoCommandRequest"><span class="pre">common.v1.common_pb2.DoCommandRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../../common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.DoCommandResponse" title="viam.gen.common.v1.common_pb2.DoCommandResponse"><span class="pre">common.v1.common_pb2.DoCommandResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#StateMachineServiceBase.DoCommand"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceBase.DoCommand" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Async<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceBase.GetStatus">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GetStatus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../../common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.GetStatusRequest" title="viam.gen.common.v1.common_pb2.GetStatusRequest"><span class="pre">common.v1.common_pb2.GetStatusRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../../common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.GetStatusResponse" title="viam.gen.common.v1.common_pb2.GetStatusResponse"><span class="pre">common.v1.common_pb2.GetStatusResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#StateMachineServiceBase.GetStatus"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceBase.GetStatus" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Async<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceBase.__mapping__">
+<span class="sig-name descname"><span class="pre">__mapping__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">grpclib.const.Handler</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#StateMachineServiceBase.__mapping__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceBase.__mapping__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.UnimplementedStateMachineServiceBase">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.gen.service.statemachine.v1.state_machine_grpc.</span></span><span class="sig-name descname"><span class="pre">UnimplementedStateMachineServiceBase</span></span><a class="reference internal" href="../../../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#UnimplementedStateMachineServiceBase"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.UnimplementedStateMachineServiceBase" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceBase" title="viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceBase"><code class="xref py py-obj docutils literal notranslate"><span class="pre">StateMachineServiceBase</span></code></a></p>
+<p>Helper class that provides a standard way to create an ABC using
+inheritance.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.UnimplementedStateMachineServiceBase.GetState">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GetState</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.GetStateRequest" title="viam.gen.service.statemachine.v1.state_machine_pb2.GetStateRequest"><span class="pre">service.statemachine.v1.state_machine_pb2.GetStateRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.GetStateResponse" title="viam.gen.service.statemachine.v1.state_machine_pb2.GetStateResponse"><span class="pre">service.statemachine.v1.state_machine_pb2.GetStateResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#UnimplementedStateMachineServiceBase.GetState"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.UnimplementedStateMachineServiceBase.GetState" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.UnimplementedStateMachineServiceBase.SendEvent">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SendEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.SendEventRequest" title="viam.gen.service.statemachine.v1.state_machine_pb2.SendEventRequest"><span class="pre">service.statemachine.v1.state_machine_pb2.SendEventRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.SendEventResponse" title="viam.gen.service.statemachine.v1.state_machine_pb2.SendEventResponse"><span class="pre">service.statemachine.v1.state_machine_pb2.SendEventResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#UnimplementedStateMachineServiceBase.SendEvent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.UnimplementedStateMachineServiceBase.SendEvent" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.UnimplementedStateMachineServiceBase.GetHistory">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GetHistory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.GetHistoryRequest" title="viam.gen.service.statemachine.v1.state_machine_pb2.GetHistoryRequest"><span class="pre">service.statemachine.v1.state_machine_pb2.GetHistoryRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.GetHistoryResponse" title="viam.gen.service.statemachine.v1.state_machine_pb2.GetHistoryResponse"><span class="pre">service.statemachine.v1.state_machine_pb2.GetHistoryResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#UnimplementedStateMachineServiceBase.GetHistory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.UnimplementedStateMachineServiceBase.GetHistory" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.UnimplementedStateMachineServiceBase.GetDefinition">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GetDefinition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.GetDefinitionRequest" title="viam.gen.service.statemachine.v1.state_machine_pb2.GetDefinitionRequest"><span class="pre">service.statemachine.v1.state_machine_pb2.GetDefinitionRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.GetDefinitionResponse" title="viam.gen.service.statemachine.v1.state_machine_pb2.GetDefinitionResponse"><span class="pre">service.statemachine.v1.state_machine_pb2.GetDefinitionResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#UnimplementedStateMachineServiceBase.GetDefinition"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.UnimplementedStateMachineServiceBase.GetDefinition" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.UnimplementedStateMachineServiceBase.Stop">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Stop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.StopRequest" title="viam.gen.service.statemachine.v1.state_machine_pb2.StopRequest"><span class="pre">service.statemachine.v1.state_machine_pb2.StopRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.StopResponse" title="viam.gen.service.statemachine.v1.state_machine_pb2.StopResponse"><span class="pre">service.statemachine.v1.state_machine_pb2.StopResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#UnimplementedStateMachineServiceBase.Stop"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.UnimplementedStateMachineServiceBase.Stop" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.UnimplementedStateMachineServiceBase.Reset">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.ResetRequest" title="viam.gen.service.statemachine.v1.state_machine_pb2.ResetRequest"><span class="pre">service.statemachine.v1.state_machine_pb2.ResetRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.ResetResponse" title="viam.gen.service.statemachine.v1.state_machine_pb2.ResetResponse"><span class="pre">service.statemachine.v1.state_machine_pb2.ResetResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#UnimplementedStateMachineServiceBase.Reset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.UnimplementedStateMachineServiceBase.Reset" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.UnimplementedStateMachineServiceBase.DoCommand">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DoCommand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../../common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.DoCommandRequest" title="viam.gen.common.v1.common_pb2.DoCommandRequest"><span class="pre">common.v1.common_pb2.DoCommandRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../../common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.DoCommandResponse" title="viam.gen.common.v1.common_pb2.DoCommandResponse"><span class="pre">common.v1.common_pb2.DoCommandResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#UnimplementedStateMachineServiceBase.DoCommand"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.UnimplementedStateMachineServiceBase.DoCommand" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.UnimplementedStateMachineServiceBase.GetStatus">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GetStatus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../../common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.GetStatusRequest" title="viam.gen.common.v1.common_pb2.GetStatusRequest"><span class="pre">common.v1.common_pb2.GetStatusRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../../common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.GetStatusResponse" title="viam.gen.common.v1.common_pb2.GetStatusResponse"><span class="pre">common.v1.common_pb2.GetStatusResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#UnimplementedStateMachineServiceBase.GetStatus"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.UnimplementedStateMachineServiceBase.GetStatus" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceStub">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.gen.service.statemachine.v1.state_machine_grpc.</span></span><span class="sig-name descname"><span class="pre">StateMachineServiceStub</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.client.Channel</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#StateMachineServiceStub"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceStub" title="Link to this definition"></a></dt>
+<dd><dl class="py attribute">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceStub.GetState">
+<span class="sig-name descname"><span class="pre">GetState</span></span><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceStub.GetState" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceStub.SendEvent">
+<span class="sig-name descname"><span class="pre">SendEvent</span></span><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceStub.SendEvent" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceStub.GetHistory">
+<span class="sig-name descname"><span class="pre">GetHistory</span></span><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceStub.GetHistory" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceStub.GetDefinition">
+<span class="sig-name descname"><span class="pre">GetDefinition</span></span><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceStub.GetDefinition" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceStub.Stop">
+<span class="sig-name descname"><span class="pre">Stop</span></span><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceStub.Stop" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceStub.Reset">
+<span class="sig-name descname"><span class="pre">Reset</span></span><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceStub.Reset" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceStub.DoCommand">
+<span class="sig-name descname"><span class="pre">DoCommand</span></span><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceStub.DoCommand" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceStub.GetStatus">
+<span class="sig-name descname"><span class="pre">GetStatus</span></span><a class="headerlink" href="#viam.gen.service.statemachine.v1.state_machine_grpc.StateMachineServiceStub.GetStatus" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022-2024, Viam Inc.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

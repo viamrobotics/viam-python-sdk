@@ -17,6 +17,7 @@ Submodules
    :maxdepth: 1
 
    /autoapi/viam/proto/app/agent/index
+   /autoapi/viam/proto/app/assistant/index
    /autoapi/viam/proto/app/billing/index
    /autoapi/viam/proto/app/cloudslam/index
    /autoapi/viam/proto/app/data/index
@@ -133,6 +134,8 @@ Classes
    viam.proto.app.EnableBillingServiceResponse
    viam.proto.app.EnabledGrant
    viam.proto.app.FavoriteMachine
+   viam.proto.app.FileMetadata
+   viam.proto.app.FileVersion
    viam.proto.app.Fragment
    viam.proto.app.FragmentError
    viam.proto.app.FragmentErrorType
@@ -1248,6 +1251,55 @@ Package Contents
 
 
 
+   .. py:method:: StreamAssistantTurn(stream: grpclib.server.Stream[app.v1.assistant_pb2.StreamAssistantTurnRequest, app.v1.assistant_pb2.StreamAssistantTurnResponse]) -> None
+      :abstractmethod:
+
+      :async:
+
+
+
+   .. py:method:: StopAssistantTurn(stream: grpclib.server.Stream[app.v1.assistant_pb2.StopAssistantTurnRequest, app.v1.assistant_pb2.StopAssistantTurnResponse]) -> None
+      :abstractmethod:
+
+      :async:
+
+
+
+   .. py:method:: ListAssistantConversations(stream: grpclib.server.Stream[app.v1.assistant_pb2.ListAssistantConversationsRequest, app.v1.assistant_pb2.ListAssistantConversationsResponse]) -> None
+      :abstractmethod:
+
+      :async:
+
+
+
+   .. py:method:: GetAssistantConversation(stream: grpclib.server.Stream[app.v1.assistant_pb2.GetAssistantConversationRequest, app.v1.assistant_pb2.GetAssistantConversationResponse]) -> None
+      :abstractmethod:
+
+      :async:
+
+
+
+   .. py:method:: ListAssistantModels(stream: grpclib.server.Stream[app.v1.assistant_pb2.ListAssistantModelsRequest, app.v1.assistant_pb2.ListAssistantModelsResponse]) -> None
+      :abstractmethod:
+
+      :async:
+
+
+
+   .. py:method:: SubmitAssistantFeedback(stream: grpclib.server.Stream[app.v1.assistant_pb2.SubmitAssistantFeedbackRequest, app.v1.assistant_pb2.SubmitAssistantFeedbackResponse]) -> None
+      :abstractmethod:
+
+      :async:
+
+
+
+   .. py:method:: GetAssistantUsage(stream: grpclib.server.Stream[app.v1.assistant_pb2.GetAssistantUsageRequest, app.v1.assistant_pb2.GetAssistantUsageResponse]) -> None
+      :abstractmethod:
+
+      :async:
+
+
+
    .. py:method:: __mapping__() -> Dict[str, grpclib.const.Handler]
 
 
@@ -1623,6 +1675,27 @@ Package Contents
 
 
    .. py:attribute:: DeleteFirebaseConfig
+
+
+   .. py:attribute:: StreamAssistantTurn
+
+
+   .. py:attribute:: StopAssistantTurn
+
+
+   .. py:attribute:: ListAssistantConversations
+
+
+   .. py:attribute:: GetAssistantConversation
+
+
+   .. py:attribute:: ListAssistantModels
+
+
+   .. py:attribute:: SubmitAssistantFeedback
+
+
+   .. py:attribute:: GetAssistantUsage
 
 
 .. py:class:: UnimplementedAppServiceBase
@@ -2250,6 +2323,41 @@ Package Contents
 
 
    .. py:method:: DeleteFirebaseConfig(stream: grpclib.server.Stream[app.v1.app_pb2.DeleteFirebaseConfigRequest, app.v1.app_pb2.DeleteFirebaseConfigResponse]) -> None
+      :async:
+
+
+
+   .. py:method:: StreamAssistantTurn(stream: grpclib.server.Stream[app.v1.assistant_pb2.StreamAssistantTurnRequest, app.v1.assistant_pb2.StreamAssistantTurnResponse]) -> None
+      :async:
+
+
+
+   .. py:method:: StopAssistantTurn(stream: grpclib.server.Stream[app.v1.assistant_pb2.StopAssistantTurnRequest, app.v1.assistant_pb2.StopAssistantTurnResponse]) -> None
+      :async:
+
+
+
+   .. py:method:: ListAssistantConversations(stream: grpclib.server.Stream[app.v1.assistant_pb2.ListAssistantConversationsRequest, app.v1.assistant_pb2.ListAssistantConversationsResponse]) -> None
+      :async:
+
+
+
+   .. py:method:: GetAssistantConversation(stream: grpclib.server.Stream[app.v1.assistant_pb2.GetAssistantConversationRequest, app.v1.assistant_pb2.GetAssistantConversationResponse]) -> None
+      :async:
+
+
+
+   .. py:method:: ListAssistantModels(stream: grpclib.server.Stream[app.v1.assistant_pb2.ListAssistantModelsRequest, app.v1.assistant_pb2.ListAssistantModelsResponse]) -> None
+      :async:
+
+
+
+   .. py:method:: SubmitAssistantFeedback(stream: grpclib.server.Stream[app.v1.assistant_pb2.SubmitAssistantFeedbackRequest, app.v1.assistant_pb2.SubmitAssistantFeedbackResponse]) -> None
+      :async:
+
+
+
+   .. py:method:: GetAssistantUsage(stream: grpclib.server.Stream[app.v1.assistant_pb2.GetAssistantUsageRequest, app.v1.assistant_pb2.GetAssistantUsageResponse]) -> None
       :async:
 
 
@@ -4438,6 +4546,58 @@ Package Contents
 
 
    .. py:method:: machine() -> Global___Robot
+
+
+   .. py:method:: created_on() -> google.protobuf.timestamp_pb2.Timestamp
+
+
+   .. py:method:: HasField(field_name: _HasFieldArgType) -> bool
+
+      Checks if a certain field is set for the message.
+
+      For a oneof group, checks if any field inside is set. Note that if the
+      field_name is not defined in the message descriptor, :exc:`ValueError` will
+      be raised.
+
+      :param field_name: The name of the field to check for presence.
+      :type field_name: str
+
+      :returns: Whether a value has been set for the named field.
+      :rtype: bool
+
+      :raises ValueError: if the `field_name` is not a member of this message.
+
+
+
+.. py:class:: FileMetadata(*, versions: collections.abc.Iterable[Global___FileVersion] | None = ...)
+
+   Bases: :py:obj:`google.protobuf.message.Message`
+
+
+   Metadata of a registry item whose type is PACKAGE_TYPE_ARCHIVE: files to deploy to machines.
+   Each version is an archive package.
+
+
+   .. py:method:: versions() -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[Global___FileVersion]
+
+      A list of package versions for a file registry item
+
+
+
+.. py:class:: FileVersion(*, version: str = ..., created_on: google.protobuf.timestamp_pb2.Timestamp | None = ...)
+
+   Bases: :py:obj:`google.protobuf.message.Message`
+
+
+   Abstract base class for protocol messages.
+
+   Protocol message classes are almost always generated by the protocol
+   compiler.  These generated types subclass Message and implement the methods
+   shown below.
+
+
+   .. py:attribute:: version
+      :type:  str
 
 
    .. py:method:: created_on() -> google.protobuf.timestamp_pb2.Timestamp
@@ -7066,6 +7226,10 @@ Package Contents
 
    .. py:method:: types() -> google.protobuf.internal.containers.RepeatedScalarFieldContainer[app.packages.v1.packages_pb2.PackageType.ValueType]
 
+      The types of registry items to return. When empty, modules, ML models and ML training scripts are returned;
+      file items (PACKAGE_TYPE_ARCHIVE) are only returned when requested.
+
+
 
    .. py:method:: visibilities() -> google.protobuf.internal.containers.RepeatedScalarFieldContainer[Global___Visibility]
 
@@ -8938,7 +9102,7 @@ Package Contents
 
 
 
-.. py:class:: RegistryItem(*, item_id: str = ..., organization_id: str = ..., public_namespace: str = ..., name: str = ..., type: app.packages.v1.packages_pb2.PackageType.ValueType = ..., visibility: Global___Visibility = ..., url: str = ..., description: str = ..., total_robot_usage: int = ..., total_external_robot_usage: int = ..., total_organization_usage: int = ..., total_external_organization_usage: int = ..., module_metadata: Global___ModuleMetadata | None = ..., ml_model_metadata: Global___MLModelMetadata | None = ..., ml_training_metadata: Global___MLTrainingMetadata | None = ..., created_at: google.protobuf.timestamp_pb2.Timestamp | None = ..., updated_at: google.protobuf.timestamp_pb2.Timestamp | None = ..., deprecated_status: Global___DeprecatedStatus | None = ..., billing: Global___RegistryItemBilling | None = ...)
+.. py:class:: RegistryItem(*, item_id: str = ..., organization_id: str = ..., public_namespace: str = ..., name: str = ..., type: app.packages.v1.packages_pb2.PackageType.ValueType = ..., visibility: Global___Visibility = ..., url: str = ..., description: str = ..., total_robot_usage: int = ..., total_external_robot_usage: int = ..., total_organization_usage: int = ..., total_external_organization_usage: int = ..., module_metadata: Global___ModuleMetadata | None = ..., ml_model_metadata: Global___MLModelMetadata | None = ..., ml_training_metadata: Global___MLTrainingMetadata | None = ..., file_metadata: Global___FileMetadata | None = ..., created_at: google.protobuf.timestamp_pb2.Timestamp | None = ..., updated_at: google.protobuf.timestamp_pb2.Timestamp | None = ..., deprecated_status: Global___DeprecatedStatus | None = ..., billing: Global___RegistryItemBilling | None = ...)
 
    Bases: :py:obj:`google.protobuf.message.Message`
 
@@ -9032,6 +9196,9 @@ Package Contents
 
 
    .. py:method:: ml_training_metadata() -> Global___MLTrainingMetadata
+
+
+   .. py:method:: file_metadata() -> Global___FileMetadata
 
 
    .. py:method:: created_at() -> google.protobuf.timestamp_pb2.Timestamp

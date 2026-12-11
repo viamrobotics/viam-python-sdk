@@ -1,0 +1,1410 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>viam.proto.service.statemachine &mdash; Viam Python SDK  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+    <link rel="next" title="viam.proto.service.task" href="../task/index.html" />
+    <link rel="prev" title="viam.proto.service.slam" href="../slam/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            Viam Python SDK
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../examples/example.html">Example usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../conduct.html">Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://docs.viam.com">Full Viam Docs</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../components/index.html">viam.components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../services/index.html">viam.services</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../robot/index.html">viam.robot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../app/index.html">viam.app</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resource/index.html">viam.resource</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../module/index.html">viam.module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../media/index.html">viam.media</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../spatialmath/index.html">viam.spatialmath</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../rpc/index.html">viam.rpc</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">viam.proto</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../app/index.html">viam.proto.app</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../common/index.html">viam.proto.common</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../component/index.html">viam.proto.component</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../module/index.html">viam.proto.module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../opentelemetry/index.html">viam.proto.opentelemetry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../provisioning/index.html">viam.proto.provisioning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../robot/index.html">viam.proto.robot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../rpc/index.html">viam.proto.rpc</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../index.html">viam.proto.service</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="../datamanager/index.html">viam.proto.service.datamanager</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../discovery/index.html">viam.proto.service.discovery</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../generic/index.html">viam.proto.service.generic</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../mlmodel/index.html">viam.proto.service.mlmodel</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../motion/index.html">viam.proto.service.motion</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../navigation/index.html">viam.proto.service.navigation</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../sensors/index.html">viam.proto.service.sensors</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../shell/index.html">viam.proto.service.shell</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../slam/index.html">viam.proto.service.slam</a></li>
+<li class="toctree-l5 current"><a class="current reference internal" href="#">viam.proto.service.statemachine</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="#classes">Classes</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#package-contents">Package Contents</a><ul>
+<li class="toctree-l7"><a class="reference internal" href="#viam.proto.service.statemachine.StateMachineServiceBase"><code class="docutils literal notranslate"><span class="pre">StateMachineServiceBase</span></code></a><ul>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StateMachineServiceBase.GetState"><code class="docutils literal notranslate"><span class="pre">StateMachineServiceBase.GetState()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StateMachineServiceBase.SendEvent"><code class="docutils literal notranslate"><span class="pre">StateMachineServiceBase.SendEvent()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StateMachineServiceBase.GetHistory"><code class="docutils literal notranslate"><span class="pre">StateMachineServiceBase.GetHistory()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StateMachineServiceBase.GetDefinition"><code class="docutils literal notranslate"><span class="pre">StateMachineServiceBase.GetDefinition()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StateMachineServiceBase.Stop"><code class="docutils literal notranslate"><span class="pre">StateMachineServiceBase.Stop()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StateMachineServiceBase.Reset"><code class="docutils literal notranslate"><span class="pre">StateMachineServiceBase.Reset()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StateMachineServiceBase.DoCommand"><code class="docutils literal notranslate"><span class="pre">StateMachineServiceBase.DoCommand()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StateMachineServiceBase.GetStatus"><code class="docutils literal notranslate"><span class="pre">StateMachineServiceBase.GetStatus()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StateMachineServiceBase.__mapping__"><code class="docutils literal notranslate"><span class="pre">StateMachineServiceBase.__mapping__()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l7"><a class="reference internal" href="#viam.proto.service.statemachine.StateMachineServiceStub"><code class="docutils literal notranslate"><span class="pre">StateMachineServiceStub</span></code></a><ul>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StateMachineServiceStub.GetState"><code class="docutils literal notranslate"><span class="pre">StateMachineServiceStub.GetState</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StateMachineServiceStub.SendEvent"><code class="docutils literal notranslate"><span class="pre">StateMachineServiceStub.SendEvent</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StateMachineServiceStub.GetHistory"><code class="docutils literal notranslate"><span class="pre">StateMachineServiceStub.GetHistory</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StateMachineServiceStub.GetDefinition"><code class="docutils literal notranslate"><span class="pre">StateMachineServiceStub.GetDefinition</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StateMachineServiceStub.Stop"><code class="docutils literal notranslate"><span class="pre">StateMachineServiceStub.Stop</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StateMachineServiceStub.Reset"><code class="docutils literal notranslate"><span class="pre">StateMachineServiceStub.Reset</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StateMachineServiceStub.DoCommand"><code class="docutils literal notranslate"><span class="pre">StateMachineServiceStub.DoCommand</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StateMachineServiceStub.GetStatus"><code class="docutils literal notranslate"><span class="pre">StateMachineServiceStub.GetStatus</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l7"><a class="reference internal" href="#viam.proto.service.statemachine.UnimplementedStateMachineServiceBase"><code class="docutils literal notranslate"><span class="pre">UnimplementedStateMachineServiceBase</span></code></a><ul>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.UnimplementedStateMachineServiceBase.GetState"><code class="docutils literal notranslate"><span class="pre">UnimplementedStateMachineServiceBase.GetState()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.UnimplementedStateMachineServiceBase.SendEvent"><code class="docutils literal notranslate"><span class="pre">UnimplementedStateMachineServiceBase.SendEvent()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.UnimplementedStateMachineServiceBase.GetHistory"><code class="docutils literal notranslate"><span class="pre">UnimplementedStateMachineServiceBase.GetHistory()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.UnimplementedStateMachineServiceBase.GetDefinition"><code class="docutils literal notranslate"><span class="pre">UnimplementedStateMachineServiceBase.GetDefinition()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.UnimplementedStateMachineServiceBase.Stop"><code class="docutils literal notranslate"><span class="pre">UnimplementedStateMachineServiceBase.Stop()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.UnimplementedStateMachineServiceBase.Reset"><code class="docutils literal notranslate"><span class="pre">UnimplementedStateMachineServiceBase.Reset()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.UnimplementedStateMachineServiceBase.DoCommand"><code class="docutils literal notranslate"><span class="pre">UnimplementedStateMachineServiceBase.DoCommand()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.UnimplementedStateMachineServiceBase.GetStatus"><code class="docutils literal notranslate"><span class="pre">UnimplementedStateMachineServiceBase.GetStatus()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l7"><a class="reference internal" href="#viam.proto.service.statemachine.GetDefinitionRequest"><code class="docutils literal notranslate"><span class="pre">GetDefinitionRequest</span></code></a><ul>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.GetDefinitionRequest.name"><code class="docutils literal notranslate"><span class="pre">GetDefinitionRequest.name</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.GetDefinitionRequest.extra"><code class="docutils literal notranslate"><span class="pre">GetDefinitionRequest.extra()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.GetDefinitionRequest.HasField"><code class="docutils literal notranslate"><span class="pre">GetDefinitionRequest.HasField()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l7"><a class="reference internal" href="#viam.proto.service.statemachine.GetDefinitionResponse"><code class="docutils literal notranslate"><span class="pre">GetDefinitionResponse</span></code></a><ul>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.GetDefinitionResponse.OnEntry"><code class="docutils literal notranslate"><span class="pre">GetDefinitionResponse.OnEntry</span></code></a><ul>
+<li class="toctree-l9"><a class="reference internal" href="#viam.proto.service.statemachine.GetDefinitionResponse.OnEntry.key"><code class="docutils literal notranslate"><span class="pre">GetDefinitionResponse.OnEntry.key</span></code></a></li>
+<li class="toctree-l9"><a class="reference internal" href="#viam.proto.service.statemachine.GetDefinitionResponse.OnEntry.value"><code class="docutils literal notranslate"><span class="pre">GetDefinitionResponse.OnEntry.value()</span></code></a></li>
+<li class="toctree-l9"><a class="reference internal" href="#viam.proto.service.statemachine.GetDefinitionResponse.OnEntry.HasField"><code class="docutils literal notranslate"><span class="pre">GetDefinitionResponse.OnEntry.HasField()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.GetDefinitionResponse.initial"><code class="docutils literal notranslate"><span class="pre">GetDefinitionResponse.initial</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.GetDefinitionResponse.states"><code class="docutils literal notranslate"><span class="pre">GetDefinitionResponse.states()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.GetDefinitionResponse.events"><code class="docutils literal notranslate"><span class="pre">GetDefinitionResponse.events()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.GetDefinitionResponse.on"><code class="docutils literal notranslate"><span class="pre">GetDefinitionResponse.on()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l7"><a class="reference internal" href="#viam.proto.service.statemachine.GetHistoryRequest"><code class="docutils literal notranslate"><span class="pre">GetHistoryRequest</span></code></a><ul>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.GetHistoryRequest.name"><code class="docutils literal notranslate"><span class="pre">GetHistoryRequest.name</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.GetHistoryRequest.limit"><code class="docutils literal notranslate"><span class="pre">GetHistoryRequest.limit</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.GetHistoryRequest.job_id"><code class="docutils literal notranslate"><span class="pre">GetHistoryRequest.job_id</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.GetHistoryRequest.extra"><code class="docutils literal notranslate"><span class="pre">GetHistoryRequest.extra()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.GetHistoryRequest.HasField"><code class="docutils literal notranslate"><span class="pre">GetHistoryRequest.HasField()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l7"><a class="reference internal" href="#viam.proto.service.statemachine.GetHistoryResponse"><code class="docutils literal notranslate"><span class="pre">GetHistoryResponse</span></code></a><ul>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.GetHistoryResponse.jobs"><code class="docutils literal notranslate"><span class="pre">GetHistoryResponse.jobs()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l7"><a class="reference internal" href="#viam.proto.service.statemachine.GetStateRequest"><code class="docutils literal notranslate"><span class="pre">GetStateRequest</span></code></a><ul>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.GetStateRequest.name"><code class="docutils literal notranslate"><span class="pre">GetStateRequest.name</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.GetStateRequest.extra"><code class="docutils literal notranslate"><span class="pre">GetStateRequest.extra()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.GetStateRequest.HasField"><code class="docutils literal notranslate"><span class="pre">GetStateRequest.HasField()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l7"><a class="reference internal" href="#viam.proto.service.statemachine.GetStateResponse"><code class="docutils literal notranslate"><span class="pre">GetStateResponse</span></code></a><ul>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.GetStateResponse.status"><code class="docutils literal notranslate"><span class="pre">GetStateResponse.status</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.GetStateResponse.job_id"><code class="docutils literal notranslate"><span class="pre">GetStateResponse.job_id</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.GetStateResponse.seq"><code class="docutils literal notranslate"><span class="pre">GetStateResponse.seq</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.GetStateResponse.path"><code class="docutils literal notranslate"><span class="pre">GetStateResponse.path()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.GetStateResponse.context"><code class="docutils literal notranslate"><span class="pre">GetStateResponse.context()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.GetStateResponse.entered_at"><code class="docutils literal notranslate"><span class="pre">GetStateResponse.entered_at()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.GetStateResponse.task_progress"><code class="docutils literal notranslate"><span class="pre">GetStateResponse.task_progress()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.GetStateResponse.HasField"><code class="docutils literal notranslate"><span class="pre">GetStateResponse.HasField()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l7"><a class="reference internal" href="#viam.proto.service.statemachine.JobHistory"><code class="docutils literal notranslate"><span class="pre">JobHistory</span></code></a><ul>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.JobHistory.job_id"><code class="docutils literal notranslate"><span class="pre">JobHistory.job_id</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.JobHistory.started_at"><code class="docutils literal notranslate"><span class="pre">JobHistory.started_at()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.JobHistory.transitions"><code class="docutils literal notranslate"><span class="pre">JobHistory.transitions()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.JobHistory.HasField"><code class="docutils literal notranslate"><span class="pre">JobHistory.HasField()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l7"><a class="reference internal" href="#viam.proto.service.statemachine.ResetRequest"><code class="docutils literal notranslate"><span class="pre">ResetRequest</span></code></a><ul>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.ResetRequest.name"><code class="docutils literal notranslate"><span class="pre">ResetRequest.name</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.ResetRequest.extra"><code class="docutils literal notranslate"><span class="pre">ResetRequest.extra()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.ResetRequest.HasField"><code class="docutils literal notranslate"><span class="pre">ResetRequest.HasField()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l7"><a class="reference internal" href="#viam.proto.service.statemachine.ResetResponse"><code class="docutils literal notranslate"><span class="pre">ResetResponse</span></code></a></li>
+<li class="toctree-l7"><a class="reference internal" href="#viam.proto.service.statemachine.SendEventRequest"><code class="docutils literal notranslate"><span class="pre">SendEventRequest</span></code></a><ul>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.SendEventRequest.name"><code class="docutils literal notranslate"><span class="pre">SendEventRequest.name</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.SendEventRequest.event"><code class="docutils literal notranslate"><span class="pre">SendEventRequest.event</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.SendEventRequest.expected_seq"><code class="docutils literal notranslate"><span class="pre">SendEventRequest.expected_seq</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.SendEventRequest.payload"><code class="docutils literal notranslate"><span class="pre">SendEventRequest.payload()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.SendEventRequest.extra"><code class="docutils literal notranslate"><span class="pre">SendEventRequest.extra()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.SendEventRequest.HasField"><code class="docutils literal notranslate"><span class="pre">SendEventRequest.HasField()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.SendEventRequest.WhichOneof"><code class="docutils literal notranslate"><span class="pre">SendEventRequest.WhichOneof()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l7"><a class="reference internal" href="#viam.proto.service.statemachine.SendEventResponse"><code class="docutils literal notranslate"><span class="pre">SendEventResponse</span></code></a><ul>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.SendEventResponse.handled"><code class="docutils literal notranslate"><span class="pre">SendEventResponse.handled</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.SendEventResponse.seq"><code class="docutils literal notranslate"><span class="pre">SendEventResponse.seq</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.SendEventResponse.path"><code class="docutils literal notranslate"><span class="pre">SendEventResponse.path()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l7"><a class="reference internal" href="#viam.proto.service.statemachine.StateDefinition"><code class="docutils literal notranslate"><span class="pre">StateDefinition</span></code></a><ul>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StateDefinition.OnEntry"><code class="docutils literal notranslate"><span class="pre">StateDefinition.OnEntry</span></code></a><ul>
+<li class="toctree-l9"><a class="reference internal" href="#viam.proto.service.statemachine.StateDefinition.OnEntry.key"><code class="docutils literal notranslate"><span class="pre">StateDefinition.OnEntry.key</span></code></a></li>
+<li class="toctree-l9"><a class="reference internal" href="#viam.proto.service.statemachine.StateDefinition.OnEntry.value"><code class="docutils literal notranslate"><span class="pre">StateDefinition.OnEntry.value()</span></code></a></li>
+<li class="toctree-l9"><a class="reference internal" href="#viam.proto.service.statemachine.StateDefinition.OnEntry.HasField"><code class="docutils literal notranslate"><span class="pre">StateDefinition.OnEntry.HasField()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StateDefinition.initial"><code class="docutils literal notranslate"><span class="pre">StateDefinition.initial</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StateDefinition.task"><code class="docutils literal notranslate"><span class="pre">StateDefinition.task</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StateDefinition.path"><code class="docutils literal notranslate"><span class="pre">StateDefinition.path()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StateDefinition.on"><code class="docutils literal notranslate"><span class="pre">StateDefinition.on()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StateDefinition.timeout"><code class="docutils literal notranslate"><span class="pre">StateDefinition.timeout()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StateDefinition.HasField"><code class="docutils literal notranslate"><span class="pre">StateDefinition.HasField()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l7"><a class="reference internal" href="#viam.proto.service.statemachine.Status"><code class="docutils literal notranslate"><span class="pre">Status</span></code></a></li>
+<li class="toctree-l7"><a class="reference internal" href="#viam.proto.service.statemachine.StopRequest"><code class="docutils literal notranslate"><span class="pre">StopRequest</span></code></a><ul>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StopRequest.name"><code class="docutils literal notranslate"><span class="pre">StopRequest.name</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StopRequest.extra"><code class="docutils literal notranslate"><span class="pre">StopRequest.extra()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.StopRequest.HasField"><code class="docutils literal notranslate"><span class="pre">StopRequest.HasField()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l7"><a class="reference internal" href="#viam.proto.service.statemachine.StopResponse"><code class="docutils literal notranslate"><span class="pre">StopResponse</span></code></a></li>
+<li class="toctree-l7"><a class="reference internal" href="#viam.proto.service.statemachine.Transition"><code class="docutils literal notranslate"><span class="pre">Transition</span></code></a><ul>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.Transition.trigger"><code class="docutils literal notranslate"><span class="pre">Transition.trigger</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.Transition.source"><code class="docutils literal notranslate"><span class="pre">Transition.source</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.Transition.seq"><code class="docutils literal notranslate"><span class="pre">Transition.seq</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.Transition.from_path"><code class="docutils literal notranslate"><span class="pre">Transition.from_path()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.Transition.to_path"><code class="docutils literal notranslate"><span class="pre">Transition.to_path()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.Transition.timestamp"><code class="docutils literal notranslate"><span class="pre">Transition.timestamp()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.Transition.task_result"><code class="docutils literal notranslate"><span class="pre">Transition.task_result()</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.Transition.HasField"><code class="docutils literal notranslate"><span class="pre">Transition.HasField()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l7"><a class="reference internal" href="#viam.proto.service.statemachine.TransitionSource"><code class="docutils literal notranslate"><span class="pre">TransitionSource</span></code></a></li>
+<li class="toctree-l7"><a class="reference internal" href="#viam.proto.service.statemachine.TransitionTarget"><code class="docutils literal notranslate"><span class="pre">TransitionTarget</span></code></a><ul>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.TransitionTarget.kind"><code class="docutils literal notranslate"><span class="pre">TransitionTarget.kind</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.TransitionTarget.name"><code class="docutils literal notranslate"><span class="pre">TransitionTarget.name</span></code></a></li>
+<li class="toctree-l8"><a class="reference internal" href="#viam.proto.service.statemachine.TransitionTarget.path"><code class="docutils literal notranslate"><span class="pre">TransitionTarget.path()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l7"><a class="reference internal" href="#viam.proto.service.statemachine.TransitionTargetKind"><code class="docutils literal notranslate"><span class="pre">TransitionTargetKind</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="../task/index.html">viam.proto.service.task</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../video/index.html">viam.proto.service.video</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../vision/index.html">viam.proto.service.vision</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../worldstatestore/index.html">viam.proto.service.worldstatestore</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../stream/index.html">viam.proto.stream</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tagger/index.html">viam.proto.tagger</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">Viam Python SDK</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">viam.proto</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">viam.proto.service</a></li>
+      <li class="breadcrumb-item active">viam.proto.service.statemachine</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../../_sources/autoapi/viam/proto/service/statemachine/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-viam.proto.service.statemachine">
+<span id="viam-proto-service-statemachine"></span><h1>viam.proto.service.statemachine<a class="headerlink" href="#module-viam.proto.service.statemachine" title="Link to this heading"></a></h1>
+<p>&#64;generated by Viam.
+Do not edit manually!</p>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h2>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.service.statemachine.StateMachineServiceBase" title="viam.proto.service.statemachine.StateMachineServiceBase"><code class="xref py py-obj docutils literal notranslate"><span class="pre">StateMachineServiceBase</span></code></a></p></td>
+<td><p>Helper class that provides a standard way to create an ABC using</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.service.statemachine.StateMachineServiceStub" title="viam.proto.service.statemachine.StateMachineServiceStub"><code class="xref py py-obj docutils literal notranslate"><span class="pre">StateMachineServiceStub</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.service.statemachine.UnimplementedStateMachineServiceBase" title="viam.proto.service.statemachine.UnimplementedStateMachineServiceBase"><code class="xref py py-obj docutils literal notranslate"><span class="pre">UnimplementedStateMachineServiceBase</span></code></a></p></td>
+<td><p>Helper class that provides a standard way to create an ABC using</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.service.statemachine.GetDefinitionRequest" title="viam.proto.service.statemachine.GetDefinitionRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetDefinitionRequest</span></code></a></p></td>
+<td><p>Abstract base class for protocol messages.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.service.statemachine.GetDefinitionResponse" title="viam.proto.service.statemachine.GetDefinitionResponse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetDefinitionResponse</span></code></a></p></td>
+<td><p>Abstract base class for protocol messages.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.service.statemachine.GetHistoryRequest" title="viam.proto.service.statemachine.GetHistoryRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetHistoryRequest</span></code></a></p></td>
+<td><p>Abstract base class for protocol messages.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.service.statemachine.GetHistoryResponse" title="viam.proto.service.statemachine.GetHistoryResponse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetHistoryResponse</span></code></a></p></td>
+<td><p>Abstract base class for protocol messages.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.service.statemachine.GetStateRequest" title="viam.proto.service.statemachine.GetStateRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetStateRequest</span></code></a></p></td>
+<td><p>Abstract base class for protocol messages.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.service.statemachine.GetStateResponse" title="viam.proto.service.statemachine.GetStateResponse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GetStateResponse</span></code></a></p></td>
+<td><p>Abstract base class for protocol messages.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.service.statemachine.JobHistory" title="viam.proto.service.statemachine.JobHistory"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JobHistory</span></code></a></p></td>
+<td><p>JobHistory is every retained transition of one job, oldest first. A job</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.service.statemachine.ResetRequest" title="viam.proto.service.statemachine.ResetRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ResetRequest</span></code></a></p></td>
+<td><p>Abstract base class for protocol messages.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.service.statemachine.ResetResponse" title="viam.proto.service.statemachine.ResetResponse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ResetResponse</span></code></a></p></td>
+<td><p>Abstract base class for protocol messages.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.service.statemachine.SendEventRequest" title="viam.proto.service.statemachine.SendEventRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SendEventRequest</span></code></a></p></td>
+<td><p>Abstract base class for protocol messages.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.service.statemachine.SendEventResponse" title="viam.proto.service.statemachine.SendEventResponse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SendEventResponse</span></code></a></p></td>
+<td><p>Abstract base class for protocol messages.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.service.statemachine.StateDefinition" title="viam.proto.service.statemachine.StateDefinition"><code class="xref py py-obj docutils literal notranslate"><span class="pre">StateDefinition</span></code></a></p></td>
+<td><p>StateDefinition is one state of the machine as configured.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.service.statemachine.Status" title="viam.proto.service.statemachine.Status"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Status</span></code></a></p></td>
+<td><p>Status is whether the machine is driving its graph.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.service.statemachine.StopRequest" title="viam.proto.service.statemachine.StopRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">StopRequest</span></code></a></p></td>
+<td><p>Abstract base class for protocol messages.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.service.statemachine.StopResponse" title="viam.proto.service.statemachine.StopResponse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">StopResponse</span></code></a></p></td>
+<td><p>Abstract base class for protocol messages.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.service.statemachine.Transition" title="viam.proto.service.statemachine.Transition"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Transition</span></code></a></p></td>
+<td><p>Transition is one recorded change of active state.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.service.statemachine.TransitionSource" title="viam.proto.service.statemachine.TransitionSource"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TransitionSource</span></code></a></p></td>
+<td><p>TransitionSource is what kind of thing caused a transition.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#viam.proto.service.statemachine.TransitionTarget" title="viam.proto.service.statemachine.TransitionTarget"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TransitionTarget</span></code></a></p></td>
+<td><p>TransitionTarget is where a transition goes, resolved by the server so</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#viam.proto.service.statemachine.TransitionTargetKind" title="viam.proto.service.statemachine.TransitionTargetKind"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TransitionTargetKind</span></code></a></p></td>
+<td><p>TransitionTargetKind is what a transition's target refers to.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="package-contents">
+<h2>Package Contents<a class="headerlink" href="#package-contents" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateMachineServiceBase">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.service.statemachine.</span></span><span class="sig-name descname"><span class="pre">StateMachineServiceBase</span></span><a class="reference internal" href="../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#StateMachineServiceBase"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.proto.service.statemachine.StateMachineServiceBase" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">abc.ABC</span></code></p>
+<p>Helper class that provides a standard way to create an ABC using
+inheritance.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateMachineServiceBase.GetState">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GetState</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.GetStateRequest" title="viam.gen.service.statemachine.v1.state_machine_pb2.GetStateRequest"><span class="pre">service.statemachine.v1.state_machine_pb2.GetStateRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.GetStateResponse" title="viam.gen.service.statemachine.v1.state_machine_pb2.GetStateResponse"><span class="pre">service.statemachine.v1.state_machine_pb2.GetStateResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#StateMachineServiceBase.GetState"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.proto.service.statemachine.StateMachineServiceBase.GetState" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Async<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateMachineServiceBase.SendEvent">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SendEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.SendEventRequest" title="viam.gen.service.statemachine.v1.state_machine_pb2.SendEventRequest"><span class="pre">service.statemachine.v1.state_machine_pb2.SendEventRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.SendEventResponse" title="viam.gen.service.statemachine.v1.state_machine_pb2.SendEventResponse"><span class="pre">service.statemachine.v1.state_machine_pb2.SendEventResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#StateMachineServiceBase.SendEvent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.proto.service.statemachine.StateMachineServiceBase.SendEvent" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Async<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateMachineServiceBase.GetHistory">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GetHistory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.GetHistoryRequest" title="viam.gen.service.statemachine.v1.state_machine_pb2.GetHistoryRequest"><span class="pre">service.statemachine.v1.state_machine_pb2.GetHistoryRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.GetHistoryResponse" title="viam.gen.service.statemachine.v1.state_machine_pb2.GetHistoryResponse"><span class="pre">service.statemachine.v1.state_machine_pb2.GetHistoryResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#StateMachineServiceBase.GetHistory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.proto.service.statemachine.StateMachineServiceBase.GetHistory" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Async<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateMachineServiceBase.GetDefinition">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GetDefinition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.GetDefinitionRequest" title="viam.gen.service.statemachine.v1.state_machine_pb2.GetDefinitionRequest"><span class="pre">service.statemachine.v1.state_machine_pb2.GetDefinitionRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.GetDefinitionResponse" title="viam.gen.service.statemachine.v1.state_machine_pb2.GetDefinitionResponse"><span class="pre">service.statemachine.v1.state_machine_pb2.GetDefinitionResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#StateMachineServiceBase.GetDefinition"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.proto.service.statemachine.StateMachineServiceBase.GetDefinition" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Async<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateMachineServiceBase.Stop">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Stop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.StopRequest" title="viam.gen.service.statemachine.v1.state_machine_pb2.StopRequest"><span class="pre">service.statemachine.v1.state_machine_pb2.StopRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.StopResponse" title="viam.gen.service.statemachine.v1.state_machine_pb2.StopResponse"><span class="pre">service.statemachine.v1.state_machine_pb2.StopResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#StateMachineServiceBase.Stop"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.proto.service.statemachine.StateMachineServiceBase.Stop" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Async<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateMachineServiceBase.Reset">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.ResetRequest" title="viam.gen.service.statemachine.v1.state_machine_pb2.ResetRequest"><span class="pre">service.statemachine.v1.state_machine_pb2.ResetRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.ResetResponse" title="viam.gen.service.statemachine.v1.state_machine_pb2.ResetResponse"><span class="pre">service.statemachine.v1.state_machine_pb2.ResetResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#StateMachineServiceBase.Reset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.proto.service.statemachine.StateMachineServiceBase.Reset" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Async<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateMachineServiceBase.DoCommand">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DoCommand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.DoCommandRequest" title="viam.gen.common.v1.common_pb2.DoCommandRequest"><span class="pre">common.v1.common_pb2.DoCommandRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.DoCommandResponse" title="viam.gen.common.v1.common_pb2.DoCommandResponse"><span class="pre">common.v1.common_pb2.DoCommandResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#StateMachineServiceBase.DoCommand"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.proto.service.statemachine.StateMachineServiceBase.DoCommand" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Async<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateMachineServiceBase.GetStatus">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GetStatus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.GetStatusRequest" title="viam.gen.common.v1.common_pb2.GetStatusRequest"><span class="pre">common.v1.common_pb2.GetStatusRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.GetStatusResponse" title="viam.gen.common.v1.common_pb2.GetStatusResponse"><span class="pre">common.v1.common_pb2.GetStatusResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#StateMachineServiceBase.GetStatus"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.proto.service.statemachine.StateMachineServiceBase.GetStatus" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Async<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateMachineServiceBase.__mapping__">
+<span class="sig-name descname"><span class="pre">__mapping__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">grpclib.const.Handler</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#StateMachineServiceBase.__mapping__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.proto.service.statemachine.StateMachineServiceBase.__mapping__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateMachineServiceStub">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.service.statemachine.</span></span><span class="sig-name descname"><span class="pre">StateMachineServiceStub</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.client.Channel</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#StateMachineServiceStub"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.proto.service.statemachine.StateMachineServiceStub" title="Link to this definition"></a></dt>
+<dd><dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateMachineServiceStub.GetState">
+<span class="sig-name descname"><span class="pre">GetState</span></span><a class="headerlink" href="#viam.proto.service.statemachine.StateMachineServiceStub.GetState" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateMachineServiceStub.SendEvent">
+<span class="sig-name descname"><span class="pre">SendEvent</span></span><a class="headerlink" href="#viam.proto.service.statemachine.StateMachineServiceStub.SendEvent" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateMachineServiceStub.GetHistory">
+<span class="sig-name descname"><span class="pre">GetHistory</span></span><a class="headerlink" href="#viam.proto.service.statemachine.StateMachineServiceStub.GetHistory" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateMachineServiceStub.GetDefinition">
+<span class="sig-name descname"><span class="pre">GetDefinition</span></span><a class="headerlink" href="#viam.proto.service.statemachine.StateMachineServiceStub.GetDefinition" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateMachineServiceStub.Stop">
+<span class="sig-name descname"><span class="pre">Stop</span></span><a class="headerlink" href="#viam.proto.service.statemachine.StateMachineServiceStub.Stop" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateMachineServiceStub.Reset">
+<span class="sig-name descname"><span class="pre">Reset</span></span><a class="headerlink" href="#viam.proto.service.statemachine.StateMachineServiceStub.Reset" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateMachineServiceStub.DoCommand">
+<span class="sig-name descname"><span class="pre">DoCommand</span></span><a class="headerlink" href="#viam.proto.service.statemachine.StateMachineServiceStub.DoCommand" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateMachineServiceStub.GetStatus">
+<span class="sig-name descname"><span class="pre">GetStatus</span></span><a class="headerlink" href="#viam.proto.service.statemachine.StateMachineServiceStub.GetStatus" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.UnimplementedStateMachineServiceBase">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.service.statemachine.</span></span><span class="sig-name descname"><span class="pre">UnimplementedStateMachineServiceBase</span></span><a class="reference internal" href="../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#UnimplementedStateMachineServiceBase"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.proto.service.statemachine.UnimplementedStateMachineServiceBase" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#viam.proto.service.statemachine.StateMachineServiceBase" title="viam.proto.service.statemachine.StateMachineServiceBase"><code class="xref py py-obj docutils literal notranslate"><span class="pre">StateMachineServiceBase</span></code></a></p>
+<p>Helper class that provides a standard way to create an ABC using
+inheritance.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.UnimplementedStateMachineServiceBase.GetState">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GetState</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.GetStateRequest" title="viam.gen.service.statemachine.v1.state_machine_pb2.GetStateRequest"><span class="pre">service.statemachine.v1.state_machine_pb2.GetStateRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.GetStateResponse" title="viam.gen.service.statemachine.v1.state_machine_pb2.GetStateResponse"><span class="pre">service.statemachine.v1.state_machine_pb2.GetStateResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#UnimplementedStateMachineServiceBase.GetState"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.proto.service.statemachine.UnimplementedStateMachineServiceBase.GetState" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.UnimplementedStateMachineServiceBase.SendEvent">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SendEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.SendEventRequest" title="viam.gen.service.statemachine.v1.state_machine_pb2.SendEventRequest"><span class="pre">service.statemachine.v1.state_machine_pb2.SendEventRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.SendEventResponse" title="viam.gen.service.statemachine.v1.state_machine_pb2.SendEventResponse"><span class="pre">service.statemachine.v1.state_machine_pb2.SendEventResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#UnimplementedStateMachineServiceBase.SendEvent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.proto.service.statemachine.UnimplementedStateMachineServiceBase.SendEvent" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.UnimplementedStateMachineServiceBase.GetHistory">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GetHistory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.GetHistoryRequest" title="viam.gen.service.statemachine.v1.state_machine_pb2.GetHistoryRequest"><span class="pre">service.statemachine.v1.state_machine_pb2.GetHistoryRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.GetHistoryResponse" title="viam.gen.service.statemachine.v1.state_machine_pb2.GetHistoryResponse"><span class="pre">service.statemachine.v1.state_machine_pb2.GetHistoryResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#UnimplementedStateMachineServiceBase.GetHistory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.proto.service.statemachine.UnimplementedStateMachineServiceBase.GetHistory" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.UnimplementedStateMachineServiceBase.GetDefinition">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GetDefinition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.GetDefinitionRequest" title="viam.gen.service.statemachine.v1.state_machine_pb2.GetDefinitionRequest"><span class="pre">service.statemachine.v1.state_machine_pb2.GetDefinitionRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.GetDefinitionResponse" title="viam.gen.service.statemachine.v1.state_machine_pb2.GetDefinitionResponse"><span class="pre">service.statemachine.v1.state_machine_pb2.GetDefinitionResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#UnimplementedStateMachineServiceBase.GetDefinition"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.proto.service.statemachine.UnimplementedStateMachineServiceBase.GetDefinition" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.UnimplementedStateMachineServiceBase.Stop">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Stop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.StopRequest" title="viam.gen.service.statemachine.v1.state_machine_pb2.StopRequest"><span class="pre">service.statemachine.v1.state_machine_pb2.StopRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.StopResponse" title="viam.gen.service.statemachine.v1.state_machine_pb2.StopResponse"><span class="pre">service.statemachine.v1.state_machine_pb2.StopResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#UnimplementedStateMachineServiceBase.Stop"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.proto.service.statemachine.UnimplementedStateMachineServiceBase.Stop" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.UnimplementedStateMachineServiceBase.Reset">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.ResetRequest" title="viam.gen.service.statemachine.v1.state_machine_pb2.ResetRequest"><span class="pre">service.statemachine.v1.state_machine_pb2.ResetRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.ResetResponse" title="viam.gen.service.statemachine.v1.state_machine_pb2.ResetResponse"><span class="pre">service.statemachine.v1.state_machine_pb2.ResetResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#UnimplementedStateMachineServiceBase.Reset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.proto.service.statemachine.UnimplementedStateMachineServiceBase.Reset" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.UnimplementedStateMachineServiceBase.DoCommand">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DoCommand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.DoCommandRequest" title="viam.gen.common.v1.common_pb2.DoCommandRequest"><span class="pre">common.v1.common_pb2.DoCommandRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.DoCommandResponse" title="viam.gen.common.v1.common_pb2.DoCommandResponse"><span class="pre">common.v1.common_pb2.DoCommandResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#UnimplementedStateMachineServiceBase.DoCommand"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.proto.service.statemachine.UnimplementedStateMachineServiceBase.DoCommand" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.UnimplementedStateMachineServiceBase.GetStatus">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GetStatus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">grpclib.server.Stream</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.GetStatusRequest" title="viam.gen.common.v1.common_pb2.GetStatusRequest"><span class="pre">common.v1.common_pb2.GetStatusRequest</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../gen/common/v1/common_pb2/index.html#viam.gen.common.v1.common_pb2.GetStatusResponse" title="viam.gen.common.v1.common_pb2.GetStatusResponse"><span class="pre">common.v1.common_pb2.GetStatusResponse</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../../_modules/viam/gen/service/statemachine/v1/state_machine_grpc.html#UnimplementedStateMachineServiceBase.GetStatus"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.proto.service.statemachine.UnimplementedStateMachineServiceBase.GetStatus" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetDefinitionRequest">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.service.statemachine.</span></span><span class="sig-name descname"><span class="pre">GetDefinitionRequest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">google.protobuf.struct_pb2.Struct</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.service.statemachine.GetDefinitionRequest" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">google.protobuf.message.Message</span></code></p>
+<p>Abstract base class for protocol messages.</p>
+<p>Protocol message classes are almost always generated by the protocol
+compiler.  These generated types subclass Message and implement the methods
+shown below.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetDefinitionRequest.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#viam.proto.service.statemachine.GetDefinitionRequest.name" title="Link to this definition"></a></dt>
+<dd><p>Name of the state machine service</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetDefinitionRequest.extra">
+<span class="sig-name descname"><span class="pre">extra</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.struct_pb2.Struct</span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.GetDefinitionRequest.extra" title="Link to this definition"></a></dt>
+<dd><p>Additional arguments to the method</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetDefinitionRequest.HasField">
+<span class="sig-name descname"><span class="pre">HasField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_HasFieldArgType</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.GetDefinitionRequest.HasField" title="Link to this definition"></a></dt>
+<dd><p>Checks if a certain field is set for the message.</p>
+<p>For a oneof group, checks if any field inside is set. Note that if the
+field_name is not defined in the message descriptor, <code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code> will
+be raised.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>field_name</strong> (<em>str</em>) – The name of the field to check for presence.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether a value has been set for the named field.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – if the <cite>field_name</cite> is not a member of this message.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetDefinitionResponse">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.service.statemachine.</span></span><span class="sig-name descname"><span class="pre">GetDefinitionResponse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">states</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.Global___StateDefinition" title="viam.gen.service.statemachine.v1.state_machine_pb2.Global___StateDefinition"><span class="pre">Global___StateDefinition</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">events</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.Global___TransitionTarget" title="viam.gen.service.statemachine.v1.state_machine_pb2.Global___TransitionTarget"><span class="pre">Global___TransitionTarget</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.service.statemachine.GetDefinitionResponse" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">google.protobuf.message.Message</span></code></p>
+<p>Abstract base class for protocol messages.</p>
+<p>Protocol message classes are almost always generated by the protocol
+compiler.  These generated types subclass Message and implement the methods
+shown below.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetDefinitionResponse.OnEntry">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">OnEntry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.Global___TransitionTarget" title="viam.gen.service.statemachine.v1.state_machine_pb2.Global___TransitionTarget"><span class="pre">Global___TransitionTarget</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.service.statemachine.GetDefinitionResponse.OnEntry" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">google.protobuf.message.Message</span></code></p>
+<p>Abstract base class for protocol messages.</p>
+<p>Protocol message classes are almost always generated by the protocol
+compiler.  These generated types subclass Message and implement the methods
+shown below.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetDefinitionResponse.OnEntry.key">
+<span class="sig-name descname"><span class="pre">key</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#viam.proto.service.statemachine.GetDefinitionResponse.OnEntry.key" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetDefinitionResponse.OnEntry.value">
+<span class="sig-name descname"><span class="pre">value</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.Global___TransitionTarget" title="viam.gen.service.statemachine.v1.state_machine_pb2.Global___TransitionTarget"><span class="pre">Global___TransitionTarget</span></a></span></span><a class="headerlink" href="#viam.proto.service.statemachine.GetDefinitionResponse.OnEntry.value" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetDefinitionResponse.OnEntry.HasField">
+<span class="sig-name descname"><span class="pre">HasField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_HasFieldArgType</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.GetDefinitionResponse.OnEntry.HasField" title="Link to this definition"></a></dt>
+<dd><p>Checks if a certain field is set for the message.</p>
+<p>For a oneof group, checks if any field inside is set. Note that if the
+field_name is not defined in the message descriptor, <code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code> will
+be raised.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>field_name</strong> (<em>str</em>) – The name of the field to check for presence.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether a value has been set for the named field.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – if the <cite>field_name</cite> is not a member of this message.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetDefinitionResponse.initial">
+<span class="sig-name descname"><span class="pre">initial</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#viam.proto.service.statemachine.GetDefinitionResponse.initial" title="Link to this definition"></a></dt>
+<dd><p>The name of the top-level state entered on start and on Reset.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetDefinitionResponse.states">
+<span class="sig-name descname"><span class="pre">states</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.internal.containers.RepeatedCompositeFieldContainer</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.Global___StateDefinition" title="viam.gen.service.statemachine.v1.state_machine_pb2.Global___StateDefinition"><span class="pre">Global___StateDefinition</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.GetDefinitionResponse.states" title="Link to this definition"></a></dt>
+<dd><p>Every state, compound states included, in no particular order.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetDefinitionResponse.events">
+<span class="sig-name descname"><span class="pre">events</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.internal.containers.RepeatedScalarFieldContainer</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.GetDefinitionResponse.events" title="Link to this definition"></a></dt>
+<dd><p>Every trigger any state or the machine itself handles. Task outcomes and
+external events share this namespace by design: sending an outcome name
+through SendEvent forces the transition a task would have caused, and
+history records it with source EVENT so the override is visible.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetDefinitionResponse.on">
+<span class="sig-name descname"><span class="pre">on</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.internal.containers.MessageMap</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.Global___TransitionTarget" title="viam.gen.service.statemachine.v1.state_machine_pb2.Global___TransitionTarget"><span class="pre">Global___TransitionTarget</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.GetDefinitionResponse.on" title="Link to this definition"></a></dt>
+<dd><p>Triggers the machine handles at its top level, mapped to their resolved
+targets.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetHistoryRequest">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.service.statemachine.</span></span><span class="sig-name descname"><span class="pre">GetHistoryRequest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">job_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">google.protobuf.struct_pb2.Struct</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.service.statemachine.GetHistoryRequest" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">google.protobuf.message.Message</span></code></p>
+<p>Abstract base class for protocol messages.</p>
+<p>Protocol message classes are almost always generated by the protocol
+compiler.  These generated types subclass Message and implement the methods
+shown below.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetHistoryRequest.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#viam.proto.service.statemachine.GetHistoryRequest.name" title="Link to this definition"></a></dt>
+<dd><p>Name of the state machine service</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetHistoryRequest.limit">
+<span class="sig-name descname"><span class="pre">limit</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#viam.proto.service.statemachine.GetHistoryRequest.limit" title="Link to this definition"></a></dt>
+<dd><p>Maximum number of jobs to return; the most recent ones are kept. 0 means
+every retained job.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetHistoryRequest.job_id">
+<span class="sig-name descname"><span class="pre">job_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#viam.proto.service.statemachine.GetHistoryRequest.job_id" title="Link to this definition"></a></dt>
+<dd><p>Return only this job. Empty returns every retained job.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetHistoryRequest.extra">
+<span class="sig-name descname"><span class="pre">extra</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.struct_pb2.Struct</span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.GetHistoryRequest.extra" title="Link to this definition"></a></dt>
+<dd><p>Additional arguments to the method</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetHistoryRequest.HasField">
+<span class="sig-name descname"><span class="pre">HasField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_HasFieldArgType</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.GetHistoryRequest.HasField" title="Link to this definition"></a></dt>
+<dd><p>Checks if a certain field is set for the message.</p>
+<p>For a oneof group, checks if any field inside is set. Note that if the
+field_name is not defined in the message descriptor, <code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code> will
+be raised.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>field_name</strong> (<em>str</em>) – The name of the field to check for presence.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether a value has been set for the named field.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – if the <cite>field_name</cite> is not a member of this message.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetHistoryResponse">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.service.statemachine.</span></span><span class="sig-name descname"><span class="pre">GetHistoryResponse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">jobs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.Global___JobHistory" title="viam.gen.service.statemachine.v1.state_machine_pb2.Global___JobHistory"><span class="pre">Global___JobHistory</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.service.statemachine.GetHistoryResponse" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">google.protobuf.message.Message</span></code></p>
+<p>Abstract base class for protocol messages.</p>
+<p>Protocol message classes are almost always generated by the protocol
+compiler.  These generated types subclass Message and implement the methods
+shown below.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetHistoryResponse.jobs">
+<span class="sig-name descname"><span class="pre">jobs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.internal.containers.RepeatedCompositeFieldContainer</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.Global___JobHistory" title="viam.gen.service.statemachine.v1.state_machine_pb2.Global___JobHistory"><span class="pre">Global___JobHistory</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.GetHistoryResponse.jobs" title="Link to this definition"></a></dt>
+<dd><p>Jobs oldest first, each with its transitions oldest first.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetStateRequest">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.service.statemachine.</span></span><span class="sig-name descname"><span class="pre">GetStateRequest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">google.protobuf.struct_pb2.Struct</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.service.statemachine.GetStateRequest" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">google.protobuf.message.Message</span></code></p>
+<p>Abstract base class for protocol messages.</p>
+<p>Protocol message classes are almost always generated by the protocol
+compiler.  These generated types subclass Message and implement the methods
+shown below.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetStateRequest.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#viam.proto.service.statemachine.GetStateRequest.name" title="Link to this definition"></a></dt>
+<dd><p>Name of the state machine service</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetStateRequest.extra">
+<span class="sig-name descname"><span class="pre">extra</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.struct_pb2.Struct</span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.GetStateRequest.extra" title="Link to this definition"></a></dt>
+<dd><p>Additional arguments to the method</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetStateRequest.HasField">
+<span class="sig-name descname"><span class="pre">HasField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_HasFieldArgType</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.GetStateRequest.HasField" title="Link to this definition"></a></dt>
+<dd><p>Checks if a certain field is set for the message.</p>
+<p>For a oneof group, checks if any field inside is set. Note that if the
+field_name is not defined in the message descriptor, <code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code> will
+be raised.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>field_name</strong> (<em>str</em>) – The name of the field to check for presence.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether a value has been set for the named field.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – if the <cite>field_name</cite> is not a member of this message.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetStateResponse">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.service.statemachine.</span></span><span class="sig-name descname"><span class="pre">GetStateResponse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../../gen/component/arm/v1/arm_pb2/index.html#viam.gen.component.arm.v1.arm_pb2.Global___Status" title="viam.gen.component.arm.v1.arm_pb2.Global___Status"><span class="pre">Global___Status</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">google.protobuf.struct_pb2.Struct</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">entered_at</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">google.protobuf.timestamp_pb2.Timestamp</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">task_progress</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../../gen/service/task/v1/task_pb2/index.html#viam.gen.service.task.v1.task_pb2.Progress" title="viam.gen.service.task.v1.task_pb2.Progress"><span class="pre">service.task.v1.task_pb2.Progress</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">job_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seq</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.service.statemachine.GetStateResponse" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">google.protobuf.message.Message</span></code></p>
+<p>Abstract base class for protocol messages.</p>
+<p>Protocol message classes are almost always generated by the protocol
+compiler.  These generated types subclass Message and implement the methods
+shown below.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetStateResponse.status">
+<span class="sig-name descname"><span class="pre">status</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../../../gen/component/arm/v1/arm_pb2/index.html#viam.gen.component.arm.v1.arm_pb2.Global___Status" title="viam.gen.component.arm.v1.arm_pb2.Global___Status"><span class="pre">Global___Status</span></a></span><a class="headerlink" href="#viam.proto.service.statemachine.GetStateResponse.status" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetStateResponse.job_id">
+<span class="sig-name descname"><span class="pre">job_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#viam.proto.service.statemachine.GetStateResponse.job_id" title="Link to this definition"></a></dt>
+<dd><p>The current job, read together with the state so the two cannot straddle
+a Reset.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetStateResponse.seq">
+<span class="sig-name descname"><span class="pre">seq</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#viam.proto.service.statemachine.GetStateResponse.seq" title="Link to this definition"></a></dt>
+<dd><p>The sequence number of the last recorded transition. It increments on
+every recorded transition, including stop, reset and fault, so it changes
+whenever the machine does. Pass it as SendEventRequest.expected_seq to
+send an event only if the machine is still where this read saw it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetStateResponse.path">
+<span class="sig-name descname"><span class="pre">path</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.internal.containers.RepeatedScalarFieldContainer</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.GetStateResponse.path" title="Link to this definition"></a></dt>
+<dd><p>The active state path from the root, e.g. [“auto”, “pour”, “picking_glass”].</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetStateResponse.context">
+<span class="sig-name descname"><span class="pre">context</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.struct_pb2.Struct</span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.GetStateResponse.context" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetStateResponse.entered_at">
+<span class="sig-name descname"><span class="pre">entered_at</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.timestamp_pb2.Timestamp</span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.GetStateResponse.entered_at" title="Link to this definition"></a></dt>
+<dd><p>When the innermost active state was entered.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetStateResponse.task_progress">
+<span class="sig-name descname"><span class="pre">task_progress</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../../gen/service/task/v1/task_pb2/index.html#viam.gen.service.task.v1.task_pb2.Progress" title="viam.gen.service.task.v1.task_pb2.Progress"><span class="pre">service.task.v1.task_pb2.Progress</span></a></span></span><a class="headerlink" href="#viam.proto.service.statemachine.GetStateResponse.task_progress" title="Link to this definition"></a></dt>
+<dd><p>The running task’s latest progress. Unset when no task is running.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.GetStateResponse.HasField">
+<span class="sig-name descname"><span class="pre">HasField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_HasFieldArgType</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.GetStateResponse.HasField" title="Link to this definition"></a></dt>
+<dd><p>Checks if a certain field is set for the message.</p>
+<p>For a oneof group, checks if any field inside is set. Note that if the
+field_name is not defined in the message descriptor, <code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code> will
+be raised.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>field_name</strong> (<em>str</em>) – The name of the field to check for presence.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether a value has been set for the named field.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – if the <cite>field_name</cite> is not a member of this message.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.JobHistory">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.service.statemachine.</span></span><span class="sig-name descname"><span class="pre">JobHistory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">job_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">started_at</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">google.protobuf.timestamp_pb2.Timestamp</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transitions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.Global___Transition" title="viam.gen.service.statemachine.v1.state_machine_pb2.Global___Transition"><span class="pre">Global___Transition</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.service.statemachine.JobHistory" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">google.protobuf.message.Message</span></code></p>
+<p>JobHistory is every retained transition of one job, oldest first. A job
+starts when the machine enters its initial state from the outside: at
+startup and on Reset.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.JobHistory.job_id">
+<span class="sig-name descname"><span class="pre">job_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#viam.proto.service.statemachine.JobHistory.job_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.JobHistory.started_at">
+<span class="sig-name descname"><span class="pre">started_at</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.timestamp_pb2.Timestamp</span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.JobHistory.started_at" title="Link to this definition"></a></dt>
+<dd><p>When the job started: the timestamp of its first transition.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.JobHistory.transitions">
+<span class="sig-name descname"><span class="pre">transitions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.internal.containers.RepeatedCompositeFieldContainer</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.Global___Transition" title="viam.gen.service.statemachine.v1.state_machine_pb2.Global___Transition"><span class="pre">Global___Transition</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.JobHistory.transitions" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.JobHistory.HasField">
+<span class="sig-name descname"><span class="pre">HasField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_HasFieldArgType</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.JobHistory.HasField" title="Link to this definition"></a></dt>
+<dd><p>Checks if a certain field is set for the message.</p>
+<p>For a oneof group, checks if any field inside is set. Note that if the
+field_name is not defined in the message descriptor, <code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code> will
+be raised.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>field_name</strong> (<em>str</em>) – The name of the field to check for presence.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether a value has been set for the named field.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – if the <cite>field_name</cite> is not a member of this message.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.ResetRequest">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.service.statemachine.</span></span><span class="sig-name descname"><span class="pre">ResetRequest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">google.protobuf.struct_pb2.Struct</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.service.statemachine.ResetRequest" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">google.protobuf.message.Message</span></code></p>
+<p>Abstract base class for protocol messages.</p>
+<p>Protocol message classes are almost always generated by the protocol
+compiler.  These generated types subclass Message and implement the methods
+shown below.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.ResetRequest.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#viam.proto.service.statemachine.ResetRequest.name" title="Link to this definition"></a></dt>
+<dd><p>Name of the state machine service</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.ResetRequest.extra">
+<span class="sig-name descname"><span class="pre">extra</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.struct_pb2.Struct</span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.ResetRequest.extra" title="Link to this definition"></a></dt>
+<dd><p>Additional arguments to the method</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.ResetRequest.HasField">
+<span class="sig-name descname"><span class="pre">HasField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_HasFieldArgType</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.ResetRequest.HasField" title="Link to this definition"></a></dt>
+<dd><p>Checks if a certain field is set for the message.</p>
+<p>For a oneof group, checks if any field inside is set. Note that if the
+field_name is not defined in the message descriptor, <code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code> will
+be raised.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>field_name</strong> (<em>str</em>) – The name of the field to check for presence.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether a value has been set for the named field.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – if the <cite>field_name</cite> is not a member of this message.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.ResetResponse">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.service.statemachine.</span></span><span class="sig-name descname"><span class="pre">ResetResponse</span></span><a class="headerlink" href="#viam.proto.service.statemachine.ResetResponse" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">google.protobuf.message.Message</span></code></p>
+<p>Abstract base class for protocol messages.</p>
+<p>Protocol message classes are almost always generated by the protocol
+compiler.  These generated types subclass Message and implement the methods
+shown below.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.SendEventRequest">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.service.statemachine.</span></span><span class="sig-name descname"><span class="pre">SendEventRequest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">event</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">google.protobuf.struct_pb2.Struct</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expected_seq</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">google.protobuf.struct_pb2.Struct</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.service.statemachine.SendEventRequest" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">google.protobuf.message.Message</span></code></p>
+<p>Abstract base class for protocol messages.</p>
+<p>Protocol message classes are almost always generated by the protocol
+compiler.  These generated types subclass Message and implement the methods
+shown below.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.SendEventRequest.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#viam.proto.service.statemachine.SendEventRequest.name" title="Link to this definition"></a></dt>
+<dd><p>Name of the state machine service</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.SendEventRequest.event">
+<span class="sig-name descname"><span class="pre">event</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#viam.proto.service.statemachine.SendEventRequest.event" title="Link to this definition"></a></dt>
+<dd><p>The event name, as written in a state’s “on” map.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.SendEventRequest.expected_seq">
+<span class="sig-name descname"><span class="pre">expected_seq</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#viam.proto.service.statemachine.SendEventRequest.expected_seq" title="Link to this definition"></a></dt>
+<dd><p>If set and not equal to the machine’s current seq, the call fails with
+ABORTED and nothing changes. Unset applies the event wherever the machine
+is, for events like an abort that must land regardless.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.SendEventRequest.payload">
+<span class="sig-name descname"><span class="pre">payload</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.struct_pb2.Struct</span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.SendEventRequest.payload" title="Link to this definition"></a></dt>
+<dd><p>Event payload. The target state’s task receives the machine’s context
+shallowly merged with this payload, payload keys winning, as its input.
+The payload is not stored in the context: it reaches that one task only.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.SendEventRequest.extra">
+<span class="sig-name descname"><span class="pre">extra</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.struct_pb2.Struct</span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.SendEventRequest.extra" title="Link to this definition"></a></dt>
+<dd><p>Additional arguments to the method</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.SendEventRequest.HasField">
+<span class="sig-name descname"><span class="pre">HasField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_HasFieldArgType</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.SendEventRequest.HasField" title="Link to this definition"></a></dt>
+<dd><p>Checks if a certain field is set for the message.</p>
+<p>For a oneof group, checks if any field inside is set. Note that if the
+field_name is not defined in the message descriptor, <code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code> will
+be raised.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>field_name</strong> (<em>str</em>) – The name of the field to check for presence.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether a value has been set for the named field.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – if the <cite>field_name</cite> is not a member of this message.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.SendEventRequest.WhichOneof">
+<span class="sig-name descname"><span class="pre">WhichOneof</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">oneof_group</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_WhichOneofArgType__expected_seq</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">_WhichOneofReturnType__expected_seq</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.SendEventRequest.WhichOneof" title="Link to this definition"></a></dt>
+<dd><p>Returns the name of the field that is set inside a oneof group.</p>
+<p>If no field is set, returns None.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>oneof_group</strong> (<em>str</em>) – the name of the oneof group to check.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The name of the group that is set, or None.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str or None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – no group with the given name exists</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.SendEventResponse">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.service.statemachine.</span></span><span class="sig-name descname"><span class="pre">SendEventResponse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">handled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seq</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.service.statemachine.SendEventResponse" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">google.protobuf.message.Message</span></code></p>
+<p>Abstract base class for protocol messages.</p>
+<p>Protocol message classes are almost always generated by the protocol
+compiler.  These generated types subclass Message and implement the methods
+shown below.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.SendEventResponse.handled">
+<span class="sig-name descname"><span class="pre">handled</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#viam.proto.service.statemachine.SendEventResponse.handled" title="Link to this definition"></a></dt>
+<dd><p>Whether a transition matched the event.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.SendEventResponse.seq">
+<span class="sig-name descname"><span class="pre">seq</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#viam.proto.service.statemachine.SendEventResponse.seq" title="Link to this definition"></a></dt>
+<dd><p>The machine’s seq after the event was processed. Equal to the request’s
+expected_seq when handled is false.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.SendEventResponse.path">
+<span class="sig-name descname"><span class="pre">path</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.internal.containers.RepeatedScalarFieldContainer</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.SendEventResponse.path" title="Link to this definition"></a></dt>
+<dd><p>The active state path after the event was processed.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateDefinition">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.service.statemachine.</span></span><span class="sig-name descname"><span class="pre">StateDefinition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.Global___TransitionTarget" title="viam.gen.service.statemachine.v1.state_machine_pb2.Global___TransitionTarget"><span class="pre">Global___TransitionTarget</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">task</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">google.protobuf.duration_pb2.Duration</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.service.statemachine.StateDefinition" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">google.protobuf.message.Message</span></code></p>
+<p>StateDefinition is one state of the machine as configured.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateDefinition.OnEntry">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">OnEntry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.Global___TransitionTarget" title="viam.gen.service.statemachine.v1.state_machine_pb2.Global___TransitionTarget"><span class="pre">Global___TransitionTarget</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.service.statemachine.StateDefinition.OnEntry" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">google.protobuf.message.Message</span></code></p>
+<p>Abstract base class for protocol messages.</p>
+<p>Protocol message classes are almost always generated by the protocol
+compiler.  These generated types subclass Message and implement the methods
+shown below.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateDefinition.OnEntry.key">
+<span class="sig-name descname"><span class="pre">key</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#viam.proto.service.statemachine.StateDefinition.OnEntry.key" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateDefinition.OnEntry.value">
+<span class="sig-name descname"><span class="pre">value</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.Global___TransitionTarget" title="viam.gen.service.statemachine.v1.state_machine_pb2.Global___TransitionTarget"><span class="pre">Global___TransitionTarget</span></a></span></span><a class="headerlink" href="#viam.proto.service.statemachine.StateDefinition.OnEntry.value" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateDefinition.OnEntry.HasField">
+<span class="sig-name descname"><span class="pre">HasField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_HasFieldArgType</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.StateDefinition.OnEntry.HasField" title="Link to this definition"></a></dt>
+<dd><p>Checks if a certain field is set for the message.</p>
+<p>For a oneof group, checks if any field inside is set. Note that if the
+field_name is not defined in the message descriptor, <code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code> will
+be raised.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>field_name</strong> (<em>str</em>) – The name of the field to check for presence.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether a value has been set for the named field.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – if the <cite>field_name</cite> is not a member of this message.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateDefinition.initial">
+<span class="sig-name descname"><span class="pre">initial</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#viam.proto.service.statemachine.StateDefinition.initial" title="Link to this definition"></a></dt>
+<dd><p>The child state entered first, for a compound state. Empty for a leaf.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateDefinition.task">
+<span class="sig-name descname"><span class="pre">task</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#viam.proto.service.statemachine.StateDefinition.task" title="Link to this definition"></a></dt>
+<dd><p>a task resource’s name, on which GetTaskStatus
+can be called, or a built-in task type prefixed with “$” (“$wait_for”).
+Empty when the state runs none.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The task the state runs</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateDefinition.path">
+<span class="sig-name descname"><span class="pre">path</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.internal.containers.RepeatedScalarFieldContainer</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.StateDefinition.path" title="Link to this definition"></a></dt>
+<dd><p>The state’s path from the root, e.g. [“auto”, “pour”, “picking_glass”].</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateDefinition.on">
+<span class="sig-name descname"><span class="pre">on</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.internal.containers.MessageMap</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.Global___TransitionTarget" title="viam.gen.service.statemachine.v1.state_machine_pb2.Global___TransitionTarget"><span class="pre">Global___TransitionTarget</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.StateDefinition.on" title="Link to this definition"></a></dt>
+<dd><p>The triggers (task outcomes and event names) this state handles, mapped
+to their resolved targets.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateDefinition.timeout">
+<span class="sig-name descname"><span class="pre">timeout</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.duration_pb2.Duration</span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.StateDefinition.timeout" title="Link to this definition"></a></dt>
+<dd><p>How long the state’s task may run before it is cancelled and the state
+handles “timeout”. Unset when the state has no timeout.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StateDefinition.HasField">
+<span class="sig-name descname"><span class="pre">HasField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_HasFieldArgType</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.StateDefinition.HasField" title="Link to this definition"></a></dt>
+<dd><p>Checks if a certain field is set for the message.</p>
+<p>For a oneof group, checks if any field inside is set. Note that if the
+field_name is not defined in the message descriptor, <code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code> will
+be raised.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>field_name</strong> (<em>str</em>) – The name of the field to check for presence.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether a value has been set for the named field.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – if the <cite>field_name</cite> is not a member of this message.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.Status">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.service.statemachine.</span></span><span class="sig-name descname"><span class="pre">Status</span></span><a class="headerlink" href="#viam.proto.service.statemachine.Status" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">_Status</span></code></p>
+<p>Status is whether the machine is driving its graph.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StopRequest">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.service.statemachine.</span></span><span class="sig-name descname"><span class="pre">StopRequest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">google.protobuf.struct_pb2.Struct</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.service.statemachine.StopRequest" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">google.protobuf.message.Message</span></code></p>
+<p>Abstract base class for protocol messages.</p>
+<p>Protocol message classes are almost always generated by the protocol
+compiler.  These generated types subclass Message and implement the methods
+shown below.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StopRequest.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#viam.proto.service.statemachine.StopRequest.name" title="Link to this definition"></a></dt>
+<dd><p>Name of the state machine service</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StopRequest.extra">
+<span class="sig-name descname"><span class="pre">extra</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.struct_pb2.Struct</span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.StopRequest.extra" title="Link to this definition"></a></dt>
+<dd><p>Additional arguments to the method</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StopRequest.HasField">
+<span class="sig-name descname"><span class="pre">HasField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_HasFieldArgType</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.StopRequest.HasField" title="Link to this definition"></a></dt>
+<dd><p>Checks if a certain field is set for the message.</p>
+<p>For a oneof group, checks if any field inside is set. Note that if the
+field_name is not defined in the message descriptor, <code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code> will
+be raised.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>field_name</strong> (<em>str</em>) – The name of the field to check for presence.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether a value has been set for the named field.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – if the <cite>field_name</cite> is not a member of this message.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.StopResponse">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.service.statemachine.</span></span><span class="sig-name descname"><span class="pre">StopResponse</span></span><a class="headerlink" href="#viam.proto.service.statemachine.StopResponse" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">google.protobuf.message.Message</span></code></p>
+<p>Abstract base class for protocol messages.</p>
+<p>Protocol message classes are almost always generated by the protocol
+compiler.  These generated types subclass Message and implement the methods
+shown below.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.Transition">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.service.statemachine.</span></span><span class="sig-name descname"><span class="pre">Transition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">from_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trigger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timestamp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">google.protobuf.timestamp_pb2.Timestamp</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">task_result</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../../gen/service/task/v1/task_pb2/index.html#viam.gen.service.task.v1.task_pb2.Result" title="viam.gen.service.task.v1.task_pb2.Result"><span class="pre">service.task.v1.task_pb2.Result</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.Global___TransitionSource" title="viam.gen.service.statemachine.v1.state_machine_pb2.Global___TransitionSource"><span class="pre">Global___TransitionSource</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seq</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.service.statemachine.Transition" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">google.protobuf.message.Message</span></code></p>
+<p>Transition is one recorded change of active state.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.Transition.trigger">
+<span class="sig-name descname"><span class="pre">trigger</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#viam.proto.service.statemachine.Transition.trigger" title="Link to this definition"></a></dt>
+<dd><p>The outcome or event name that caused it, or “initial”, “timeout”,
+“stop”, “reset” or “fault” as source says.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.Transition.source">
+<span class="sig-name descname"><span class="pre">source</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.Global___TransitionSource" title="viam.gen.service.statemachine.v1.state_machine_pb2.Global___TransitionSource"><span class="pre">Global___TransitionSource</span></a></span><a class="headerlink" href="#viam.proto.service.statemachine.Transition.source" title="Link to this definition"></a></dt>
+<dd><p>What kind of thing caused the transition. An outcome name sent through
+SendEvent is recorded as an event, so history shows the override.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.Transition.seq">
+<span class="sig-name descname"><span class="pre">seq</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#viam.proto.service.statemachine.Transition.seq" title="Link to this definition"></a></dt>
+<dd><p>The machine’s sequence number once this transition was recorded. It
+increments by one per recorded transition over the machine’s lifetime,
+across jobs, so it orders history and matches GetStateResponse.seq.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.Transition.from_path">
+<span class="sig-name descname"><span class="pre">from_path</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.internal.containers.RepeatedScalarFieldContainer</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.Transition.from_path" title="Link to this definition"></a></dt>
+<dd><p>The active state path before the transition. Empty for the initial entry.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.Transition.to_path">
+<span class="sig-name descname"><span class="pre">to_path</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.internal.containers.RepeatedScalarFieldContainer</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.Transition.to_path" title="Link to this definition"></a></dt>
+<dd><p>The active state path after the transition.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.Transition.timestamp">
+<span class="sig-name descname"><span class="pre">timestamp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.timestamp_pb2.Timestamp</span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.Transition.timestamp" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.Transition.task_result">
+<span class="sig-name descname"><span class="pre">task_result</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../../gen/service/task/v1/task_pb2/index.html#viam.gen.service.task.v1.task_pb2.Result" title="viam.gen.service.task.v1.task_pb2.Result"><span class="pre">service.task.v1.task_pb2.Result</span></a></span></span><a class="headerlink" href="#viam.proto.service.statemachine.Transition.task_result" title="Link to this definition"></a></dt>
+<dd><p>The result of the task that was running in the from_path state, if it
+finished.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.Transition.HasField">
+<span class="sig-name descname"><span class="pre">HasField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_HasFieldArgType</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.Transition.HasField" title="Link to this definition"></a></dt>
+<dd><p>Checks if a certain field is set for the message.</p>
+<p>For a oneof group, checks if any field inside is set. Note that if the
+field_name is not defined in the message descriptor, <code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code> will
+be raised.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>field_name</strong> (<em>str</em>) – The name of the field to check for presence.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether a value has been set for the named field.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – if the <cite>field_name</cite> is not a member of this message.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.TransitionSource">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.service.statemachine.</span></span><span class="sig-name descname"><span class="pre">TransitionSource</span></span><a class="headerlink" href="#viam.proto.service.statemachine.TransitionSource" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">_TransitionSource</span></code></p>
+<p>TransitionSource is what kind of thing caused a transition.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.TransitionTarget">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.service.statemachine.</span></span><span class="sig-name descname"><span class="pre">TransitionTarget</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.Global___TransitionTargetKind" title="viam.gen.service.statemachine.v1.state_machine_pb2.Global___TransitionTargetKind"><span class="pre">Global___TransitionTargetKind</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#viam.proto.service.statemachine.TransitionTarget" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">google.protobuf.message.Message</span></code></p>
+<p>TransitionTarget is where a transition goes, resolved by the server so
+clients need not know how target names are scoped.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.TransitionTarget.kind">
+<span class="sig-name descname"><span class="pre">kind</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../../../gen/service/statemachine/v1/state_machine_pb2/index.html#viam.gen.service.statemachine.v1.state_machine_pb2.Global___TransitionTargetKind" title="viam.gen.service.statemachine.v1.state_machine_pb2.Global___TransitionTargetKind"><span class="pre">Global___TransitionTargetKind</span></a></span><a class="headerlink" href="#viam.proto.service.statemachine.TransitionTarget.kind" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.TransitionTarget.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#viam.proto.service.statemachine.TransitionTarget.name" title="Link to this definition"></a></dt>
+<dd><p>The target as written in config, e.g. “pour” or “$done”.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.TransitionTarget.path">
+<span class="sig-name descname"><span class="pre">path</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">google.protobuf.internal.containers.RepeatedScalarFieldContainer</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#viam.proto.service.statemachine.TransitionTarget.path" title="Link to this definition"></a></dt>
+<dd><p>The path from the root of the state kind refers to.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="viam.proto.service.statemachine.TransitionTargetKind">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">viam.proto.service.statemachine.</span></span><span class="sig-name descname"><span class="pre">TransitionTargetKind</span></span><a class="headerlink" href="#viam.proto.service.statemachine.TransitionTargetKind" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">_TransitionTargetKind</span></code></p>
+<p>TransitionTargetKind is what a transition’s target refers to.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../slam/index.html" class="btn btn-neutral float-left" title="viam.proto.service.slam" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../task/index.html" class="btn btn-neutral float-right" title="viam.proto.service.task" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022-2024, Viam Inc.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

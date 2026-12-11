@@ -241,6 +241,13 @@
 <li class="toctree-l6"><a class="reference internal" href="#viam.app.app_client.AppClient.set_firebase_config"><code class="docutils literal notranslate"><span class="pre">AppClient.set_firebase_config()</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="#viam.app.app_client.AppClient.get_firebase_config"><code class="docutils literal notranslate"><span class="pre">AppClient.get_firebase_config()</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="#viam.app.app_client.AppClient.delete_firebase_config"><code class="docutils literal notranslate"><span class="pre">AppClient.delete_firebase_config()</span></code></a></li>
+<li class="toctree-l6"><a class="reference internal" href="#viam.app.app_client.AppClient.stream_assistant_turn"><code class="docutils literal notranslate"><span class="pre">AppClient.stream_assistant_turn()</span></code></a></li>
+<li class="toctree-l6"><a class="reference internal" href="#viam.app.app_client.AppClient.stop_assistant_turn"><code class="docutils literal notranslate"><span class="pre">AppClient.stop_assistant_turn()</span></code></a></li>
+<li class="toctree-l6"><a class="reference internal" href="#viam.app.app_client.AppClient.list_assistant_conversations"><code class="docutils literal notranslate"><span class="pre">AppClient.list_assistant_conversations()</span></code></a></li>
+<li class="toctree-l6"><a class="reference internal" href="#viam.app.app_client.AppClient.get_assistant_conversation"><code class="docutils literal notranslate"><span class="pre">AppClient.get_assistant_conversation()</span></code></a></li>
+<li class="toctree-l6"><a class="reference internal" href="#viam.app.app_client.AppClient.list_assistant_models"><code class="docutils literal notranslate"><span class="pre">AppClient.list_assistant_models()</span></code></a></li>
+<li class="toctree-l6"><a class="reference internal" href="#viam.app.app_client.AppClient.submit_assistant_feedback"><code class="docutils literal notranslate"><span class="pre">AppClient.submit_assistant_feedback()</span></code></a></li>
+<li class="toctree-l6"><a class="reference internal" href="#viam.app.app_client.AppClient.get_assistant_usage"><code class="docutils literal notranslate"><span class="pre">AppClient.get_assistant_usage()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -3172,6 +3179,153 @@ You can obtain your robot part ID from the machine page.</p></li>
 <li><p><strong>app_id</strong> (<em>str</em>) – The Firebase app ID.</p></li>
 <li><p><strong>timeout</strong> (<em>float</em><em> | </em><em>None</em>) – An option to set how long to wait (in seconds) before calling a time-out and closing the underlying RPC call.</p></li>
 </ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.app.app_client.AppClient.stream_assistant_turn">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">stream_assistant_turn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">conversation_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../proto/app/assistant/index.html#viam.proto.app.assistant.AssistantConversationContext" title="viam.proto.app.assistant.AssistantConversationContext"><span class="pre">viam.proto.app.assistant.AssistantConversationContext</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user_message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client_tool_result</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../proto/app/assistant/index.html#viam.proto.app.assistant.AssistantClientToolResult" title="viam.proto.app.assistant.AssistantClientToolResult"><span class="pre">viam.proto.app.assistant.AssistantClientToolResult</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client_tools</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../proto/app/assistant/index.html#viam.proto.app.assistant.AssistantClientToolDefinition" title="viam.proto.app.assistant.AssistantClientToolDefinition"><span class="pre">viam.proto.app.assistant.AssistantClientToolDefinition</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client_instructions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">collections.abc.AsyncIterator</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../../proto/app/assistant/index.html#viam.proto.app.assistant.StreamAssistantTurnResponse" title="viam.proto.app.assistant.StreamAssistantTurnResponse"><span class="pre">viam.proto.app.assistant.StreamAssistantTurnResponse</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../_modules/viam/app/app_client.html#AppClient.stream_assistant_turn"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.app.app_client.AppClient.stream_assistant_turn" title="Link to this definition"></a></dt>
+<dd><p>Send a turn to the App assistant and stream back its events.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>conversation_id</strong> (<em>str</em>) – The conversation to continue. Empty creates a conversation; the first response returns its id.</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="../../gen/app/v1/assistant_pb2/index.html#viam.gen.app.v1.assistant_pb2.AssistantConversationContext" title="viam.gen.app.v1.assistant_pb2.AssistantConversationContext"><em>AssistantConversationContext</em></a><em> | </em><em>None</em>) – The ids the client is open on.</p></li>
+<li><p><strong>user_message</strong> (<em>str</em>) – The user’s message. Mutually exclusive with <code class="docutils literal notranslate"><span class="pre">client_tool_result</span></code>.</p></li>
+<li><p><strong>client_tool_result</strong> (<a class="reference internal" href="../../gen/app/v1/assistant_pb2/index.html#viam.gen.app.v1.assistant_pb2.AssistantClientToolResult" title="viam.gen.app.v1.assistant_pb2.AssistantClientToolResult"><em>AssistantClientToolResult</em></a><em> | </em><em>None</em>) – The result of a client tool the caller ran after a
+<code class="docutils literal notranslate"><span class="pre">client_tool</span></code> event. Mutually exclusive with <code class="docutils literal notranslate"><span class="pre">user_message</span></code>.</p></li>
+<li><p><strong>model</strong> (<em>str</em>) – A model id from <code class="docutils literal notranslate"><span class="pre">list_assistant_models</span></code>. Empty keeps the conversation’s model.</p></li>
+<li><p><strong>client_tools</strong> (<a class="reference internal" href="../../gen/app/data/v1/data_pb2/index.html#viam.gen.app.data.v1.data_pb2.Sequence" title="viam.gen.app.data.v1.data_pb2.Sequence"><em>Sequence</em></a><em>[</em><a class="reference internal" href="../../gen/app/v1/assistant_pb2/index.html#viam.gen.app.v1.assistant_pb2.AssistantClientToolDefinition" title="viam.gen.app.v1.assistant_pb2.AssistantClientToolDefinition"><em>AssistantClientToolDefinition</em></a><em>] </em><em>| </em><em>None</em>) – Tools this caller defines and runs.</p></li>
+<li><p><strong>client_instructions</strong> (<em>str</em>) – Guidance the server adds to the model’s instructions.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>An asynchronous iterator of turn events.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>AsyncIterator[<a class="reference internal" href="../../gen/app/v1/assistant_pb2/index.html#viam.gen.app.v1.assistant_pb2.StreamAssistantTurnResponse" title="viam.gen.app.v1.assistant_pb2.StreamAssistantTurnResponse">StreamAssistantTurnResponse</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.app.app_client.AppClient.stop_assistant_turn">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">stop_assistant_turn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conversation_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../_modules/viam/app/app_client.html#AppClient.stop_assistant_turn"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.app.app_client.AppClient.stop_assistant_turn" title="Link to this definition"></a></dt>
+<dd><p>Stop the turn running in an App assistant conversation. The steps it finished are kept.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>conversation_id</strong> (<em>str</em>) – The conversation whose turn to stop.</p></li>
+<li><p><strong>timeout</strong> (<em>float</em><em> | </em><em>None</em>) – An option to set how long to wait (in seconds) before calling a time-out and closing the underlying
+RPC call.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.app.app_client.AppClient.list_assistant_conversations">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">list_assistant_conversations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">organization_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">page_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">page_token</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">robot_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fragment_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inline_module_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../proto/app/assistant/index.html#viam.proto.app.assistant.ListAssistantConversationsResponse" title="viam.proto.app.assistant.ListAssistantConversationsResponse"><span class="pre">viam.proto.app.assistant.ListAssistantConversationsResponse</span></a></span></span><a class="reference internal" href="../../../../_modules/viam/app/app_client.html#AppClient.list_assistant_conversations"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.app.app_client.AppClient.list_assistant_conversations" title="Link to this definition"></a></dt>
+<dd><p>List the App assistant conversations visible to the caller.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>organization_id</strong> (<em>str</em>) – Optional filter. Empty lists the caller’s conversations.</p></li>
+<li><p><strong>page_size</strong> (<em>int</em>) – The most conversations to return. 0 means 50; more than 100 is treated as 100.</p></li>
+<li><p><strong>page_token</strong> (<em>str</em>) – <code class="docutils literal notranslate"><span class="pre">next_page_token</span></code> from the previous page. Empty starts at the newest conversation.</p></li>
+<li><p><strong>robot_id</strong> (<em>str</em>) – Optional filter: only conversations opened on this machine.</p></li>
+<li><p><strong>fragment_id</strong> (<em>str</em>) – Optional filter: only conversations opened on this fragment.</p></li>
+<li><p><strong>inline_module_id</strong> (<em>str</em>) – Optional filter: only conversations opened on this inline module’s page.</p></li>
+<li><p><strong>timeout</strong> (<em>float</em><em> | </em><em>None</em>) – An option to set how long to wait (in seconds) before calling a time-out and closing the underlying
+RPC call.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The conversations and a token for the next page.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../../gen/app/v1/assistant_pb2/index.html#viam.gen.app.v1.assistant_pb2.ListAssistantConversationsResponse" title="viam.gen.app.v1.assistant_pb2.ListAssistantConversationsResponse">ListAssistantConversationsResponse</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.app.app_client.AppClient.get_assistant_conversation">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_assistant_conversation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conversation_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../proto/app/assistant/index.html#viam.proto.app.assistant.GetAssistantConversationResponse" title="viam.proto.app.assistant.GetAssistantConversationResponse"><span class="pre">viam.proto.app.assistant.GetAssistantConversationResponse</span></a></span></span><a class="reference internal" href="../../../../_modules/viam/app/app_client.html#AppClient.get_assistant_conversation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.app.app_client.AppClient.get_assistant_conversation" title="Link to this definition"></a></dt>
+<dd><p>Get an App assistant conversation’s transcript and state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>conversation_id</strong> (<em>str</em>) – The conversation to get.</p></li>
+<li><p><strong>timeout</strong> (<em>float</em><em> | </em><em>None</em>) – An option to set how long to wait (in seconds) before calling a time-out and closing the underlying
+RPC call.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The conversation’s transcript and state.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../../gen/app/v1/assistant_pb2/index.html#viam.gen.app.v1.assistant_pb2.GetAssistantConversationResponse" title="viam.gen.app.v1.assistant_pb2.GetAssistantConversationResponse">GetAssistantConversationResponse</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.app.app_client.AppClient.list_assistant_models">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">list_assistant_models</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">organization_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../proto/app/assistant/index.html#viam.proto.app.assistant.ListAssistantModelsResponse" title="viam.proto.app.assistant.ListAssistantModelsResponse"><span class="pre">viam.proto.app.assistant.ListAssistantModelsResponse</span></a></span></span><a class="reference internal" href="../../../../_modules/viam/app/app_client.html#AppClient.list_assistant_models"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.app.app_client.AppClient.list_assistant_models" title="Link to this definition"></a></dt>
+<dd><p>List the models available to the App assistant.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>organization_id</strong> (<em>str</em>) – The organization whose assistant settings apply.</p></li>
+<li><p><strong>timeout</strong> (<em>float</em><em> | </em><em>None</em>) – An option to set how long to wait (in seconds) before calling a time-out and closing the underlying
+RPC call.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The available models and the default model id.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../../gen/app/v1/assistant_pb2/index.html#viam.gen.app.v1.assistant_pb2.ListAssistantModelsResponse" title="viam.gen.app.v1.assistant_pb2.ListAssistantModelsResponse">ListAssistantModelsResponse</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.app.app_client.AppClient.submit_assistant_feedback">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">submit_assistant_feedback</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conversation_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grade</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">viam.proto.app.assistant.AssistantFeedbackGrade.ValueType</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comment</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../../_modules/viam/app/app_client.html#AppClient.submit_assistant_feedback"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.app.app_client.AppClient.submit_assistant_feedback" title="Link to this definition"></a></dt>
+<dd><p>Submit feedback on an App assistant conversation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>conversation_id</strong> (<em>str</em>) – The conversation the feedback is about.</p></li>
+<li><p><strong>grade</strong> (<em>AssistantFeedbackGrade.ValueType</em>) – Whether the feedback is positive or negative.</p></li>
+<li><p><strong>comment</strong> (<em>str</em>) – What went right or wrong. Required.</p></li>
+<li><p><strong>timeout</strong> (<em>float</em><em> | </em><em>None</em>) – An option to set how long to wait (in seconds) before calling a time-out and closing the underlying
+RPC call.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="viam.app.app_client.AppClient.get_assistant_usage">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_assistant_usage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../proto/app/assistant/index.html#viam.proto.app.assistant.AssistantConversationContext" title="viam.proto.app.assistant.AssistantConversationContext"><span class="pre">viam.proto.app.assistant.AssistantConversationContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../../proto/app/assistant/index.html#viam.proto.app.assistant.GetAssistantUsageResponse" title="viam.proto.app.assistant.GetAssistantUsageResponse"><span class="pre">viam.proto.app.assistant.GetAssistantUsageResponse</span></a></span></span><a class="reference internal" href="../../../../_modules/viam/app/app_client.html#AppClient.get_assistant_usage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#viam.app.app_client.AppClient.get_assistant_usage" title="Link to this definition"></a></dt>
+<dd><p>Get the App assistant’s AI usage cost for the organization that pays for a context.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>context</strong> (<a class="reference internal" href="../../gen/app/v1/assistant_pb2/index.html#viam.gen.app.v1.assistant_pb2.AssistantConversationContext" title="viam.gen.app.v1.assistant_pb2.AssistantConversationContext"><em>AssistantConversationContext</em></a>) – The context whose paying organization to report.</p></li>
+<li><p><strong>timeout</strong> (<em>float</em><em> | </em><em>None</em>) – An option to set how long to wait (in seconds) before calling a time-out and closing the underlying
+RPC call.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The organization’s month-to-date AI usage cost, in USD.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../../gen/app/v1/assistant_pb2/index.html#viam.gen.app.v1.assistant_pb2.GetAssistantUsageResponse" title="viam.gen.app.v1.assistant_pb2.GetAssistantUsageResponse">GetAssistantUsageResponse</a></p>
 </dd>
 </dl>
 </dd></dl>

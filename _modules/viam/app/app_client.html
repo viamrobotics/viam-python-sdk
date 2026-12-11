@@ -87,7 +87,7 @@
              
   <h1>Source code for viam.app.app_client</h1><div class="highlight"><pre>
 <span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">AsyncIterator</span><span class="p">,</span> <span class="n">Mapping</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">AsyncIterator</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
@@ -295,6 +295,26 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">viam.proto.app</span><span class="w"> </span><span class="kn">import</span> <span class="n">FragmentVisibility</span> <span class="k">as</span> <span class="n">FragmentVisibilityPB</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">viam.proto.app</span><span class="w"> </span><span class="kn">import</span> <span class="n">RobotPart</span> <span class="k">as</span> <span class="n">RobotPartPB</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">viam.proto.app</span><span class="w"> </span><span class="kn">import</span> <span class="n">RobotPartHistoryEntry</span> <span class="k">as</span> <span class="n">RobotPartHistoryEntryPB</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">viam.proto.app.assistant</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">AssistantClientToolDefinition</span><span class="p">,</span>
+    <span class="n">AssistantClientToolResult</span><span class="p">,</span>
+    <span class="n">AssistantConversationContext</span><span class="p">,</span>
+    <span class="n">AssistantFeedbackGrade</span><span class="p">,</span>
+    <span class="n">GetAssistantConversationRequest</span><span class="p">,</span>
+    <span class="n">GetAssistantConversationResponse</span><span class="p">,</span>
+    <span class="n">GetAssistantUsageRequest</span><span class="p">,</span>
+    <span class="n">GetAssistantUsageResponse</span><span class="p">,</span>
+    <span class="n">ListAssistantConversationsRequest</span><span class="p">,</span>
+    <span class="n">ListAssistantConversationsResponse</span><span class="p">,</span>
+    <span class="n">ListAssistantModelsRequest</span><span class="p">,</span>
+    <span class="n">ListAssistantModelsResponse</span><span class="p">,</span>
+    <span class="n">StopAssistantTurnRequest</span><span class="p">,</span>
+    <span class="n">StopAssistantTurnResponse</span><span class="p">,</span>
+    <span class="n">StreamAssistantTurnRequest</span><span class="p">,</span>
+    <span class="n">StreamAssistantTurnResponse</span><span class="p">,</span>
+    <span class="n">SubmitAssistantFeedbackRequest</span><span class="p">,</span>
+    <span class="n">SubmitAssistantFeedbackResponse</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">viam.proto.app.packages</span><span class="w"> </span><span class="kn">import</span> <span class="n">PackageType</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">viam.proto.common</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogEntry</span> <span class="k">as</span> <span class="n">LogEntryPB</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">viam.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValueTypes</span><span class="p">,</span> <span class="n">datetime_to_timestamp</span><span class="p">,</span> <span class="n">dict_to_struct</span><span class="p">,</span> <span class="n">struct_to_dict</span>
@@ -3492,6 +3512,180 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">request</span> <span class="o">=</span> <span class="n">DeleteFirebaseConfigRequest</span><span class="p">(</span><span class="n">org_id</span><span class="o">=</span><span class="n">org_id</span><span class="p">,</span> <span class="n">app_id</span><span class="o">=</span><span class="n">app_id</span><span class="p">)</span>
         <span class="n">_</span><span class="p">:</span> <span class="n">DeleteFirebaseConfigResponse</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_app_client</span><span class="o">.</span><span class="n">DeleteFirebaseConfig</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_metadata</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="AppClient.stream_assistant_turn">
+<a class="viewcode-back" href="../../../autoapi/viam/app/app_client/index.html#viam.app.app_client.AppClient.stream_assistant_turn">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stream_assistant_turn</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">conversation_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+        <span class="n">context</span><span class="p">:</span> <span class="n">AssistantConversationContext</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">user_message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+        <span class="n">client_tool_result</span><span class="p">:</span> <span class="n">AssistantClientToolResult</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">model</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+        <span class="n">client_tools</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">AssistantClientToolDefinition</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">client_instructions</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncIterator</span><span class="p">[</span><span class="n">StreamAssistantTurnResponse</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Send a turn to the App assistant and stream back its events.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            conversation_id (str): The conversation to continue. Empty creates a conversation; the first response returns its id.</span>
+<span class="sd">            context (AssistantConversationContext | None): The ids the client is open on.</span>
+<span class="sd">            user_message (str): The user&#39;s message. Mutually exclusive with ``client_tool_result``.</span>
+<span class="sd">            client_tool_result (AssistantClientToolResult | None): The result of a client tool the caller ran after a</span>
+<span class="sd">                ``client_tool`` event. Mutually exclusive with ``user_message``.</span>
+<span class="sd">            model (str): A model id from ``list_assistant_models``. Empty keeps the conversation&#39;s model.</span>
+<span class="sd">            client_tools (Sequence[AssistantClientToolDefinition] | None): Tools this caller defines and runs.</span>
+<span class="sd">            client_instructions (str): Guidance the server adds to the model&#39;s instructions.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            AsyncIterator[StreamAssistantTurnResponse]: An asynchronous iterator of turn events.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">request</span> <span class="o">=</span> <span class="n">StreamAssistantTurnRequest</span><span class="p">(</span>
+            <span class="n">conversation_id</span><span class="o">=</span><span class="n">conversation_id</span><span class="p">,</span>
+            <span class="n">context</span><span class="o">=</span><span class="n">context</span><span class="p">,</span>
+            <span class="n">user_message</span><span class="o">=</span><span class="n">user_message</span><span class="p">,</span>
+            <span class="n">client_tool_result</span><span class="o">=</span><span class="n">client_tool_result</span><span class="p">,</span>
+            <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span>
+            <span class="n">client_tools</span><span class="o">=</span><span class="n">client_tools</span><span class="p">,</span>
+            <span class="n">client_instructions</span><span class="o">=</span><span class="n">client_instructions</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">AsyncIterator</span><span class="p">[</span><span class="n">StreamAssistantTurnResponse</span><span class="p">]:</span>
+            <span class="k">async</span> <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_app_client</span><span class="o">.</span><span class="n">StreamAssistantTurn</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">metadata</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_metadata</span><span class="p">)</span> <span class="k">as</span> <span class="n">stream</span><span class="p">:</span>
+                <span class="k">await</span> <span class="n">stream</span><span class="o">.</span><span class="n">send_message</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="k">async</span> <span class="k">for</span> <span class="n">response</span> <span class="ow">in</span> <span class="n">stream</span><span class="p">:</span>
+                    <span class="k">yield</span> <span class="n">response</span>
+
+        <span class="k">return</span> <span class="n">read</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="AppClient.stop_assistant_turn">
+<a class="viewcode-back" href="../../../autoapi/viam/app/app_client/index.html#viam.app.app_client.AppClient.stop_assistant_turn">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">stop_assistant_turn</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">conversation_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Stop the turn running in an App assistant conversation. The steps it finished are kept.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            conversation_id (str): The conversation whose turn to stop.</span>
+<span class="sd">            timeout (float | None): An option to set how long to wait (in seconds) before calling a time-out and closing the underlying</span>
+<span class="sd">                RPC call.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">request</span> <span class="o">=</span> <span class="n">StopAssistantTurnRequest</span><span class="p">(</span><span class="n">conversation_id</span><span class="o">=</span><span class="n">conversation_id</span><span class="p">)</span>
+        <span class="n">_</span><span class="p">:</span> <span class="n">StopAssistantTurnResponse</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_app_client</span><span class="o">.</span><span class="n">StopAssistantTurn</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_metadata</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="AppClient.list_assistant_conversations">
+<a class="viewcode-back" href="../../../autoapi/viam/app/app_client/index.html#viam.app.app_client.AppClient.list_assistant_conversations">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">list_assistant_conversations</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">organization_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+        <span class="n">page_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="n">page_token</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+        <span class="n">robot_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+        <span class="n">fragment_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+        <span class="n">inline_module_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+        <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ListAssistantConversationsResponse</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;List the App assistant conversations visible to the caller.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            organization_id (str): Optional filter. Empty lists the caller&#39;s conversations.</span>
+<span class="sd">            page_size (int): The most conversations to return. 0 means 50; more than 100 is treated as 100.</span>
+<span class="sd">            page_token (str): ``next_page_token`` from the previous page. Empty starts at the newest conversation.</span>
+<span class="sd">            robot_id (str): Optional filter: only conversations opened on this machine.</span>
+<span class="sd">            fragment_id (str): Optional filter: only conversations opened on this fragment.</span>
+<span class="sd">            inline_module_id (str): Optional filter: only conversations opened on this inline module&#39;s page.</span>
+<span class="sd">            timeout (float | None): An option to set how long to wait (in seconds) before calling a time-out and closing the underlying</span>
+<span class="sd">                RPC call.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            ListAssistantConversationsResponse: The conversations and a token for the next page.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">request</span> <span class="o">=</span> <span class="n">ListAssistantConversationsRequest</span><span class="p">(</span>
+            <span class="n">organization_id</span><span class="o">=</span><span class="n">organization_id</span><span class="p">,</span>
+            <span class="n">page_size</span><span class="o">=</span><span class="n">page_size</span><span class="p">,</span>
+            <span class="n">page_token</span><span class="o">=</span><span class="n">page_token</span><span class="p">,</span>
+            <span class="n">robot_id</span><span class="o">=</span><span class="n">robot_id</span><span class="p">,</span>
+            <span class="n">fragment_id</span><span class="o">=</span><span class="n">fragment_id</span><span class="p">,</span>
+            <span class="n">inline_module_id</span><span class="o">=</span><span class="n">inline_module_id</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_app_client</span><span class="o">.</span><span class="n">ListAssistantConversations</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_metadata</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="AppClient.get_assistant_conversation">
+<a class="viewcode-back" href="../../../autoapi/viam/app/app_client/index.html#viam.app.app_client.AppClient.get_assistant_conversation">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_assistant_conversation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">conversation_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GetAssistantConversationResponse</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get an App assistant conversation&#39;s transcript and state.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            conversation_id (str): The conversation to get.</span>
+<span class="sd">            timeout (float | None): An option to set how long to wait (in seconds) before calling a time-out and closing the underlying</span>
+<span class="sd">                RPC call.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            GetAssistantConversationResponse: The conversation&#39;s transcript and state.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">request</span> <span class="o">=</span> <span class="n">GetAssistantConversationRequest</span><span class="p">(</span><span class="n">conversation_id</span><span class="o">=</span><span class="n">conversation_id</span><span class="p">)</span>
+        <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_app_client</span><span class="o">.</span><span class="n">GetAssistantConversation</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_metadata</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="AppClient.list_assistant_models">
+<a class="viewcode-back" href="../../../autoapi/viam/app/app_client/index.html#viam.app.app_client.AppClient.list_assistant_models">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">list_assistant_models</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">organization_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ListAssistantModelsResponse</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;List the models available to the App assistant.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            organization_id (str): The organization whose assistant settings apply.</span>
+<span class="sd">            timeout (float | None): An option to set how long to wait (in seconds) before calling a time-out and closing the underlying</span>
+<span class="sd">                RPC call.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            ListAssistantModelsResponse: The available models and the default model id.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">request</span> <span class="o">=</span> <span class="n">ListAssistantModelsRequest</span><span class="p">(</span><span class="n">organization_id</span><span class="o">=</span><span class="n">organization_id</span><span class="p">)</span>
+        <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_app_client</span><span class="o">.</span><span class="n">ListAssistantModels</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_metadata</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="AppClient.submit_assistant_feedback">
+<a class="viewcode-back" href="../../../autoapi/viam/app/app_client/index.html#viam.app.app_client.AppClient.submit_assistant_feedback">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">submit_assistant_feedback</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">conversation_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">grade</span><span class="p">:</span> <span class="n">AssistantFeedbackGrade</span><span class="o">.</span><span class="n">ValueType</span><span class="p">,</span>
+        <span class="n">comment</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Submit feedback on an App assistant conversation.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            conversation_id (str): The conversation the feedback is about.</span>
+<span class="sd">            grade (AssistantFeedbackGrade.ValueType): Whether the feedback is positive or negative.</span>
+<span class="sd">            comment (str): What went right or wrong. Required.</span>
+<span class="sd">            timeout (float | None): An option to set how long to wait (in seconds) before calling a time-out and closing the underlying</span>
+<span class="sd">                RPC call.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">request</span> <span class="o">=</span> <span class="n">SubmitAssistantFeedbackRequest</span><span class="p">(</span><span class="n">conversation_id</span><span class="o">=</span><span class="n">conversation_id</span><span class="p">,</span> <span class="n">grade</span><span class="o">=</span><span class="n">grade</span><span class="p">,</span> <span class="n">comment</span><span class="o">=</span><span class="n">comment</span><span class="p">)</span>
+        <span class="n">_</span><span class="p">:</span> <span class="n">SubmitAssistantFeedbackResponse</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_app_client</span><span class="o">.</span><span class="n">SubmitAssistantFeedback</span><span class="p">(</span>
+            <span class="n">request</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_metadata</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="AppClient.get_assistant_usage">
+<a class="viewcode-back" href="../../../autoapi/viam/app/app_client/index.html#viam.app.app_client.AppClient.get_assistant_usage">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_assistant_usage</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="n">AssistantConversationContext</span><span class="p">,</span> <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GetAssistantUsageResponse</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the App assistant&#39;s AI usage cost for the organization that pays for a context.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            context (AssistantConversationContext): The context whose paying organization to report.</span>
+<span class="sd">            timeout (float | None): An option to set how long to wait (in seconds) before calling a time-out and closing the underlying</span>
+<span class="sd">                RPC call.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            GetAssistantUsageResponse: The organization&#39;s month-to-date AI usage cost, in USD.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">request</span> <span class="o">=</span> <span class="n">GetAssistantUsageRequest</span><span class="p">(</span><span class="n">context</span><span class="o">=</span><span class="n">context</span><span class="p">)</span>
+        <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_app_client</span><span class="o">.</span><span class="n">GetAssistantUsage</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_metadata</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">)</span></div>
 </div>
 
 </pre></div>

@@ -35,6 +35,7 @@ Functions
    viam.utils.struct_to_dict
    viam.utils.datetime_to_timestamp
    viam.utils.get_geometries
+   viam.utils.get_3d_models
    viam.utils.sensor_readings_native_to_value
    viam.utils.sensor_readings_value_to_native
    viam.utils.from_dm_from_extra
@@ -88,6 +89,10 @@ Module Contents
 .. py:function:: datetime_to_timestamp(dt: Optional[datetime.datetime]) -> Optional[google.protobuf.timestamp_pb2.Timestamp]
 
 .. py:function:: get_geometries(client: viam.resource.types.SupportsGetGeometries, name: str, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, metadata: viam.resource.rpc_client_base.ResourceRPCClientBase.Metadata = ResourceRPCClientBase.Metadata()) -> List[viam.proto.common.Geometry]
+   :async:
+
+
+.. py:function:: get_3d_models(client: viam.resource.types.SupportsGet3DModels, name: str, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, metadata: viam.resource.rpc_client_base.ResourceRPCClientBase.Metadata = ResourceRPCClientBase.Metadata()) -> Dict[str, viam.proto.common.Mesh]
    :async:
 
 

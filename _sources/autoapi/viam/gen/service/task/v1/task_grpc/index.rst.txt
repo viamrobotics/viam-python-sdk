@@ -1,0 +1,117 @@
+viam.gen.service.task.v1.task_grpc
+==================================
+
+.. py:module:: viam.gen.service.task.v1.task_grpc
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   viam.gen.service.task.v1.task_grpc.TaskServiceBase
+   viam.gen.service.task.v1.task_grpc.UnimplementedTaskServiceBase
+   viam.gen.service.task.v1.task_grpc.TaskServiceStub
+
+
+Module Contents
+---------------
+
+.. py:class:: TaskServiceBase
+
+   Bases: :py:obj:`abc.ABC`
+
+
+   Helper class that provides a standard way to create an ABC using
+   inheritance.
+
+
+   .. py:method:: Run(stream: grpclib.server.Stream[service.task.v1.task_pb2.RunRequest, service.task.v1.task_pb2.RunResponse]) -> None
+      :abstractmethod:
+
+      :async:
+
+
+
+   .. py:method:: Stop(stream: grpclib.server.Stream[service.task.v1.task_pb2.StopRequest, service.task.v1.task_pb2.StopResponse]) -> None
+      :abstractmethod:
+
+      :async:
+
+
+
+   .. py:method:: GetTaskStatus(stream: grpclib.server.Stream[service.task.v1.task_pb2.GetTaskStatusRequest, service.task.v1.task_pb2.GetTaskStatusResponse]) -> None
+      :abstractmethod:
+
+      :async:
+
+
+
+   .. py:method:: GetStatus(stream: grpclib.server.Stream[common.v1.common_pb2.GetStatusRequest, common.v1.common_pb2.GetStatusResponse]) -> None
+      :abstractmethod:
+
+      :async:
+
+
+
+   .. py:method:: DoCommand(stream: grpclib.server.Stream[common.v1.common_pb2.DoCommandRequest, common.v1.common_pb2.DoCommandResponse]) -> None
+      :abstractmethod:
+
+      :async:
+
+
+
+   .. py:method:: __mapping__() -> Dict[str, grpclib.const.Handler]
+
+
+.. py:class:: UnimplementedTaskServiceBase
+
+   Bases: :py:obj:`TaskServiceBase`
+
+
+   Helper class that provides a standard way to create an ABC using
+   inheritance.
+
+
+   .. py:method:: Run(stream: grpclib.server.Stream[service.task.v1.task_pb2.RunRequest, service.task.v1.task_pb2.RunResponse]) -> None
+      :async:
+
+
+
+   .. py:method:: Stop(stream: grpclib.server.Stream[service.task.v1.task_pb2.StopRequest, service.task.v1.task_pb2.StopResponse]) -> None
+      :async:
+
+
+
+   .. py:method:: GetTaskStatus(stream: grpclib.server.Stream[service.task.v1.task_pb2.GetTaskStatusRequest, service.task.v1.task_pb2.GetTaskStatusResponse]) -> None
+      :async:
+
+
+
+   .. py:method:: GetStatus(stream: grpclib.server.Stream[common.v1.common_pb2.GetStatusRequest, common.v1.common_pb2.GetStatusResponse]) -> None
+      :async:
+
+
+
+   .. py:method:: DoCommand(stream: grpclib.server.Stream[common.v1.common_pb2.DoCommandRequest, common.v1.common_pb2.DoCommandResponse]) -> None
+      :async:
+
+
+
+.. py:class:: TaskServiceStub(channel: grpclib.client.Channel)
+
+   .. py:attribute:: Run
+
+
+   .. py:attribute:: Stop
+
+
+   .. py:attribute:: GetTaskStatus
+
+
+   .. py:attribute:: GetStatus
+
+
+   .. py:attribute:: DoCommand
+
+
