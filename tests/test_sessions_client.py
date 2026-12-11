@@ -139,8 +139,9 @@ async def test_lock_released_when_waiting_call_cancelled():
         with pytest.raises(asyncio.TimeoutError):
             await asyncio.wait_for(call(), 0.1)
 
-        await asyncio.sleep(0.4)
-        assert not client._lock.locked()
+        # block the loop thread on the lock, as reset() does: the release must not need the loop
+        assert client._lock.acquire(timeout=2)
+        client._lock.release()
 
 
 async def test_sessions_disabled(service: MockRobot):
