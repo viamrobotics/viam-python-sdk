@@ -1083,6 +1083,7 @@ class RemoteConfig(_message.Message):
     SERVICE_CONFIGS_FIELD_NUMBER: _builtins.int
     SECRET_FIELD_NUMBER: _builtins.int
     PREFIX_FIELD_NUMBER: _builtins.int
+    FORWARD_CALLER_FIELD_NUMBER: _builtins.int
     name: _builtins.str
     address: _builtins.str
     managed_by: _builtins.str
@@ -1091,6 +1092,8 @@ class RemoteConfig(_message.Message):
     'Secret is a helper for a robot location secret.'
     prefix: _builtins.str
     'A string with which to prefix all resource names fetched from this remote.'
+    forward_caller: _builtins.bool
+    "forward_caller is set by app when this machine's credential has member access on the\n    remote. Calls proxied directly to the remote then carry the caller chain.\n    "
 
     @_builtins.property
     def frame(self) -> Global___Frame:
@@ -1112,13 +1115,13 @@ class RemoteConfig(_message.Message):
     def service_configs(self) -> _containers.RepeatedCompositeFieldContainer[Global___ResourceLevelServiceConfig]:
         ...
 
-    def __init__(self, *, name: _builtins.str=..., address: _builtins.str=..., frame: Global___Frame | None=..., auth: Global___RemoteAuth | None=..., managed_by: _builtins.str=..., insecure: _builtins.bool=..., connection_check_interval: _duration_pb2.Duration | None=..., reconnect_interval: _duration_pb2.Duration | None=..., service_configs: _abc.Iterable[Global___ResourceLevelServiceConfig] | None=..., secret: _builtins.str=..., prefix: _builtins.str=...) -> None:
+    def __init__(self, *, name: _builtins.str=..., address: _builtins.str=..., frame: Global___Frame | None=..., auth: Global___RemoteAuth | None=..., managed_by: _builtins.str=..., insecure: _builtins.bool=..., connection_check_interval: _duration_pb2.Duration | None=..., reconnect_interval: _duration_pb2.Duration | None=..., service_configs: _abc.Iterable[Global___ResourceLevelServiceConfig] | None=..., secret: _builtins.str=..., prefix: _builtins.str=..., forward_caller: _builtins.bool=...) -> None:
         ...
     _HasFieldArgType: _TypeAlias = _typing.Literal['auth', b'auth', 'connection_check_interval', b'connection_check_interval', 'frame', b'frame', 'reconnect_interval', b'reconnect_interval']
 
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool:
         ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal['address', b'address', 'auth', b'auth', 'connection_check_interval', b'connection_check_interval', 'frame', b'frame', 'insecure', b'insecure', 'managed_by', b'managed_by', 'name', b'name', 'prefix', b'prefix', 'reconnect_interval', b'reconnect_interval', 'secret', b'secret', 'service_configs', b'service_configs']
+    _ClearFieldArgType: _TypeAlias = _typing.Literal['address', b'address', 'auth', b'auth', 'connection_check_interval', b'connection_check_interval', 'forward_caller', b'forward_caller', 'frame', b'frame', 'insecure', b'insecure', 'managed_by', b'managed_by', 'name', b'name', 'prefix', b'prefix', 'reconnect_interval', b'reconnect_interval', 'secret', b'secret', 'service_configs', b'service_configs']
 
     def ClearField(self, field_name: _ClearFieldArgType) -> None:
         ...
