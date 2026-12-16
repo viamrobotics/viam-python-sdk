@@ -166,9 +166,11 @@ def _getDimensionsFromJPEG(image: bytes) -> Tuple[int, int]:
 
     offset = 0
     while offset < len(image):
-        while image[offset] == 0xFF:
+        while offset < len(image) and image[offset] == 0xFF:
             # Skip all 0xFF bytes
             offset += 1
+        if offset >= len(image):
+            break
 
         marker = image[offset]
         offset += 1
@@ -188,7 +190,7 @@ def _getDimensionsFromJPEG(image: bytes) -> Tuple[int, int]:
             # End of image (EOI) marker
             break
 
-        length = int.from_bytes(image[offset : offset + 1], byteorder="big")  # length of section
+        length = int.from_bytes(image[offset : offset + 2], byteorder="big")  # 2-byte length of section, including itself
         if marker == 0xC0 or marker == 0xC2:
             height = int.from_bytes(image[offset + 3 : offset + 5], byteorder="big")
             width = int.from_bytes(image[offset + 5 : offset + 7], byteorder="big")
