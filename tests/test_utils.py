@@ -2,7 +2,7 @@ import asyncio
 
 import pytest
 from google.protobuf.json_format import ParseError
-from google.protobuf.struct_pb2 import ListValue, Struct, Value
+from google.protobuf.struct_pb2 import NULL_VALUE, ListValue, Struct, Value
 from google.protobuf.timestamp_pb2 import Timestamp
 
 from viam.proto.common import ActuatorStatus, GeoPoint, Orientation, ResourceName, Vector3
@@ -80,6 +80,10 @@ def test_primitive_to_value_errors():
 
 def test_value_to_primitive():
     v = Value(null_value=None)
+    prim = value_to_primitive(v)
+    assert prim is None
+
+    v = Value(null_value=NULL_VALUE)
     prim = value_to_primitive(v)
     assert prim is None
 
@@ -251,3 +255,10 @@ async def test_pointer_counter():
     counter.decrement()
 
     await task
+
+
+def test_struct_to_dict_null():
+    # Struct.update (used by dict_to_struct) and Go's structpb both encode None as null_value.
+    struct = dict_to_struct({"a": None, "b": [1, None], "c": {"d": None}})
+    assert struct.fields["a"].WhichOneof("kind") == "null_value"
+    assert struct_to_dict(struct) == {"a": None, "b": [1, None], "c": {"d": None}}
