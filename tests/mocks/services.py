@@ -426,6 +426,22 @@ from viam.proto.provisioning import (
     SetSmartMachineCredentialsResponse,
     UnimplementedProvisioningServiceBase,
 )
+from viam.proto.service.chatmodel import (
+    AudioOutputParams,
+    ChatResponse,
+    CountTokensResponse,
+    Embedding,
+    EmbedResponse,
+    FinishReason,
+    Message,
+    ModelInfo,
+    ReasoningParams,
+    ResponseFormat,
+    SamplingParams,
+    Tool,
+    ToolChoice,
+    Usage,
+)
 from viam.proto.service.mlmodel import (
     FlatTensor,
     FlatTensorDataDouble,
@@ -472,6 +488,7 @@ from viam.proto.service.navigation import (
 from viam.proto.service.navigation import Location as NavLocation
 from viam.proto.service.slam import MappingMode, SensorInfo, SensorType
 from viam.proto.service.vision import Classification, Detection, Detection3D
+from viam.services.chatmodel import ChatModel
 from viam.services.discovery import Discovery
 from viam.services.generic import Generic as GenericService
 from viam.services.mlmodel import File, LabelType, Metadata, MLModel, TensorInfo
@@ -2705,6 +2722,141 @@ class MockWorldStateStore(WorldStateStore):
 
         for change in changes:
             yield change
+
+    async def do_command(self, command: Mapping[str, ValueTypes], *, timeout: Optional[float] = None, **kwargs) -> Mapping[str, ValueTypes]:
+        self.timeout = timeout
+        return {"cmd": command}
+
+    async def get_status(self, *, timeout: Optional[float] = None, **kwargs) -> Mapping[str, ValueTypes]:
+        return {}
+
+
+class MockChatModel(ChatModel):
+    def __init__(self, name: str):
+        self.extra: Optional[Mapping[str, Any]] = None
+        self.timeout: Optional[float] = None
+        self.messages: Optional[List[Message]] = None
+        self.model: Optional[str] = None
+        self.tools: Optional[List[Tool]] = None
+        self.tool_choice: Optional[ToolChoice] = None
+        self.sampling: Optional[SamplingParams] = None
+        self.response_format: Optional[ResponseFormat] = None
+        self.reasoning: Optional[ReasoningParams] = None
+        self.audio_output: Optional[AudioOutputParams] = None
+        self.inputs: Optional[List[str]] = None
+        self.dimensions: Optional[int] = None
+        self.adapter_name: Optional[str] = None
+        self.path: Optional[str] = None
+        self.base_model: Optional[str] = None
+        super().__init__(name)
+
+    async def chat(  # type: ignore
+        self,
+        messages: List[Message],
+        *,
+        model: str = "",
+        tools: Optional[List[Tool]] = None,
+        tool_choice: Optional[ToolChoice] = None,
+        sampling: Optional[SamplingParams] = None,
+        response_format: Optional[ResponseFormat] = None,
+        reasoning: Optional[ReasoningParams] = None,
+        audio_output: Optional[AudioOutputParams] = None,
+        extra: Optional[Mapping[str, Any]] = None,
+        timeout: Optional[float] = None,
+    ) -> AsyncGenerator[ChatResponse, None]:
+        self.messages = messages
+        self.model = model
+        self.tools = tools
+        self.tool_choice = tool_choice
+        self.sampling = sampling
+        self.response_format = response_format
+        self.reasoning = reasoning
+        self.audio_output = audio_output
+        self.extra = extra
+        self.timeout = timeout
+
+        chunks = [
+            ChatResponse(model="test-model", content_delta="Hello"),
+            ChatResponse(
+                content_delta=", world!",
+                finish_reason=FinishReason.FINISH_REASON_STOP,
+                usage=Usage(prompt_tokens=1, completion_tokens=2, total_tokens=3),
+            ),
+        ]
+
+        for chunk in chunks:
+            yield chunk
+
+    async def list_models(
+        self,
+        *,
+        extra: Optional[Mapping[str, Any]] = None,
+        timeout: Optional[float] = None,
+    ) -> List[ModelInfo]:
+        self.extra = extra
+        self.timeout = timeout
+        return [ModelInfo(id="test-model", is_default=True)]
+
+    async def count_tokens(
+        self,
+        messages: List[Message],
+        *,
+        model: str = "",
+        tools: Optional[List[Tool]] = None,
+        extra: Optional[Mapping[str, Any]] = None,
+        timeout: Optional[float] = None,
+    ) -> CountTokensResponse:
+        self.messages = messages
+        self.model = model
+        self.tools = tools
+        self.extra = extra
+        self.timeout = timeout
+        return CountTokensResponse(token_count=42, context_length=4096)
+
+    async def embed(
+        self,
+        inputs: List[str],
+        *,
+        model: str = "",
+        dimensions: Optional[int] = None,
+        extra: Optional[Mapping[str, Any]] = None,
+        timeout: Optional[float] = None,
+    ) -> EmbedResponse:
+        self.inputs = inputs
+        self.model = model
+        self.dimensions = dimensions
+        self.extra = extra
+        self.timeout = timeout
+        return EmbedResponse(
+            embeddings=[Embedding(values=[0.1, 0.2, 0.3]) for _ in inputs],
+            usage=Usage(prompt_tokens=len(inputs), total_tokens=len(inputs)),
+        )
+
+    async def load_adapter(
+        self,
+        adapter_name: str,
+        path: str,
+        *,
+        base_model: str = "",
+        extra: Optional[Mapping[str, Any]] = None,
+        timeout: Optional[float] = None,
+    ) -> None:
+        self.adapter_name = adapter_name
+        self.path = path
+        self.base_model = base_model
+        self.extra = extra
+        self.timeout = timeout
+
+    async def unload_adapter(
+        self,
+        adapter_name: str,
+        *,
+        extra: Optional[Mapping[str, Any]] = None,
+        timeout: Optional[float] = None,
+    ) -> None:
+        self.adapter_name = adapter_name
+        self.extra = extra
+        self.timeout = timeout
 
     async def do_command(self, command: Mapping[str, ValueTypes], *, timeout: Optional[float] = None, **kwargs) -> Mapping[str, ValueTypes]:
         self.timeout = timeout
