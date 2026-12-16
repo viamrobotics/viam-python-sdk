@@ -4,12 +4,14 @@ from typing import Any, AsyncGenerator, Final, List, Mapping, Optional
 from viam.proto.service.chatmodel import (
     AudioOutputParams,
     ChatResponse,
+    ContentPart,
     CountTokensResponse,
     EmbedResponse,
     Message,
     ModelInfo,
     ReasoningParams,
     ResponseFormat,
+    Role,
     SamplingParams,
     Tool,
     ToolChoice,
@@ -31,6 +33,23 @@ class ChatModel(ServiceBase):
     API: Final = API(  # pyright: ignore [reportIncompatibleVariableOverride]
         RESOURCE_NAMESPACE_RDK, RESOURCE_TYPE_SERVICE, "chat_model"
     )
+
+    @classmethod
+    def createTextMessage(cls, role: Role.ValueType, text: str) -> Message:
+        """Create a message with a single text part.
+
+        ::
+
+            message = ChatModel.createTextMessage(Role.ROLE_USER, "Hello!")
+
+        Args:
+            role (Role.ValueType): The role of the message's author.
+            text (str): The text content of the message.
+
+        Returns:
+            Message: A message with the given role and a single text content part.
+        """
+        return Message(role=role, content=[ContentPart(text=text)])
 
     @abc.abstractmethod
     async def chat(

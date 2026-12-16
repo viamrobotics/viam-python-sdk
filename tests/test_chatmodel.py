@@ -20,7 +20,7 @@ from viam.proto.service.chatmodel import (
     UnloadAdapterResponse,
 )
 from viam.resource.manager import ResourceManager
-from viam.services.chatmodel import ChatModelClient
+from viam.services.chatmodel import ChatModel, ChatModelClient
 from viam.services.chatmodel.service import ChatModelRPCService
 from viam.utils import dict_to_struct, struct_to_dict
 
@@ -40,6 +40,11 @@ def service(chatmodel: MockChatModel) -> ChatModelRPCService:
 
 
 class TestChatModel:
+    def test_create_text_message(self):
+        message = ChatModel.createTextMessage(Role.ROLE_USER, "Hello!")
+        assert message == Message(role=Role.ROLE_USER, content=[ContentPart(text="Hello!")])
+        assert MockChatModel.createTextMessage(Role.ROLE_ASSISTANT, "Hi").role == Role.ROLE_ASSISTANT
+
     async def test_chat(self, chatmodel: MockChatModel):
         messages = [Message(role=Role.ROLE_USER, content=[ContentPart(text="Hello!")])]
         extra = {"foo": "chatmodel"}
