@@ -35,12 +35,12 @@ class ChatModel(ServiceBase):
     )
 
     @classmethod
-    def createTextMessage(cls, role: Role.ValueType, text: str) -> Message:
+    def create_text_message(cls, role: Role.ValueType, text: str) -> Message:
         """Create a message with a single text part.
 
         ::
 
-            message = ChatModel.createTextMessage(Role.ROLE_USER, "Hello!")
+            message = ChatModel.create_text_message(Role.ROLE_USER, "Hello!")
 
         Args:
             role (Role.ValueType): The role of the message's author.
