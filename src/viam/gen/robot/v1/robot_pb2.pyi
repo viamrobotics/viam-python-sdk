@@ -1278,24 +1278,27 @@ class ModuleStatus(_message.Message):
     LAST_UPDATED_FIELD_NUMBER: _builtins.int
     ERROR_FIELD_NUMBER: _builtins.int
     CONSECUTIVE_FAILURES_FIELD_NUMBER: _builtins.int
+    VERSION_FIELD_NUMBER: _builtins.int
     module_name: _builtins.str
     state: Global___ModuleStatus.State.ValueType
     error: _builtins.str
     'when a module transitions to unhealthy, this field is populated with the error that caused the transition.\n    the error persists until the module reenters the Ready state, guaranteed to be nil in the Ready state\n    '
     consecutive_failures: _builtins.int
     'number of times this module has entered the unhealthy state since the last time this module was in the ready state\n    this will increment if the module is in a restart loop (state transitioning between pending and starting repeatedly)\n    Resets to zero when the module enters the ready state or is reconfigured.\n    Useful for detecting modules stuck in a restart loop (like a python module with a syntax error)\n    '
+    version: _builtins.str
+    'package version the running process started from. Set only while READY.'
 
     @_builtins.property
     def last_updated(self) -> _timestamp_pb2.Timestamp:
         """updated on every state transition"""
 
-    def __init__(self, *, module_name: _builtins.str=..., state: Global___ModuleStatus.State.ValueType=..., last_updated: _timestamp_pb2.Timestamp | None=..., error: _builtins.str=..., consecutive_failures: _builtins.int=...) -> None:
+    def __init__(self, *, module_name: _builtins.str=..., state: Global___ModuleStatus.State.ValueType=..., last_updated: _timestamp_pb2.Timestamp | None=..., error: _builtins.str=..., consecutive_failures: _builtins.int=..., version: _builtins.str=...) -> None:
         ...
     _HasFieldArgType: _TypeAlias = _typing.Literal['last_updated', b'last_updated']
 
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool:
         ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal['consecutive_failures', b'consecutive_failures', 'error', b'error', 'last_updated', b'last_updated', 'module_name', b'module_name', 'state', b'state']
+    _ClearFieldArgType: _TypeAlias = _typing.Literal['consecutive_failures', b'consecutive_failures', 'error', b'error', 'last_updated', b'last_updated', 'module_name', b'module_name', 'state', b'state', 'version', b'version']
 
     def ClearField(self, field_name: _ClearFieldArgType) -> None:
         ...
