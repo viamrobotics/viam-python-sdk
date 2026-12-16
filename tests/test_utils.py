@@ -1,4 +1,5 @@
 import asyncio
+from types import MappingProxyType
 
 import pytest
 from google.protobuf.json_format import ParseError
@@ -76,6 +77,20 @@ def test_primitive_to_value_errors():
     v = X()
     with pytest.raises(TypeError):
         primitive_to_value(v)  # type: ignore
+
+
+def test_primitive_to_value_tuples_and_mappings():
+    # Tuples are encoded like lists, at any depth
+    nv = primitive_to_value((1, 2.5, "a"))
+    assert nv.list_value == ListValue(values=[Value(number_value=1), Value(number_value=2.5), Value(string_value="a")])
+    assert value_to_primitive(primitive_to_value({"position": (1, (2, 3))})) == {"position": [1, [2, 3]]}
+
+    # Any Mapping is encoded like a dict
+    assert value_to_primitive(primitive_to_value(MappingProxyType({"a": 1}))) == {"a": 1}
+
+    # sensor readings go through primitive_to_value
+    readings = sensor_readings_native_to_value({"accel": (0.0, 9.8, 0.1)})
+    assert sensor_readings_value_to_native(readings) == {"accel": [0.0, 9.8, 0.1]}
 
 
 def test_value_to_primitive():
