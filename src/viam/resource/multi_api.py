@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING, Any, Dict, List, Mapping, Optional, Sequence, 
 from grpclib.client import Channel
 from typing_extensions import Self
 
-from viam.errors import ResourceNotFoundError
+from viam.errors import ResourceNotFoundError, ViamError
 from viam.logging import getLogger
 from viam.proto.common import ResourceName
 
@@ -262,6 +262,7 @@ def named_from_provider(provider: Union["RobotClient", Mapping[ResourceName, Res
 
     Raises:
         ResourceNotFoundError: Raised if the provider has no resource with that name
+        ViamError: Raised if ``name`` is a short name that resources of more than one remote share
 
     Returns:
         ResourceBase: The resource
@@ -286,12 +287,20 @@ def resources_with_name(resources: Mapping[ResourceName, ResourceBase], name: st
 
     If nothing has that exact name, a remote resource is matched by its short name (``arm`` for ``remote:arm``),
     as long as the short name belongs to a single resource.
+
+    Raises:
+        ViamError: Raised if resources of more than one remote share the short name
     """
     found = {rn: res for rn, res in resources.items() if rn.name == name}
     if not found:
         short = {rn: res for rn, res in resources.items() if rn.name.split(":")[-1] == name}
-        if len({rn.name for rn in short}) == 1:
-            found = short
+        full_names = sorted({rn.name for rn in short})
+        if len(full_names) > 1:
+            raise ViamError(
+                f"multiple resources share the simple name {name!r} ({', '.join(full_names)}); "
+                "look it up by its fully qualified name instead"
+            )
+        found = short
     return found
 
 

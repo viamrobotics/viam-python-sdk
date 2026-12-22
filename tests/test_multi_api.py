@@ -18,7 +18,7 @@ from viam.components.movement_sensor.service import MovementSensorRPCService
 from viam.components.sensor import Sensor
 from viam.components.sensor.client import SensorClient
 from viam.components.sensor.service import SensorRPCService
-from viam.errors import DuplicateResourceError, ResourceNotFoundError, ValidationError
+from viam.errors import DuplicateResourceError, ResourceNotFoundError, ValidationError, ViamError
 from viam.media.video import NamedImage
 from viam.module import Module
 from viam.proto.app.robot import ComponentConfig
@@ -430,9 +430,13 @@ class TestHelpers:
         assert combo.name == "remote:combo"
         assert apis_of(combo) == [Camera.API, Sensor.API]
 
-        # a short name shared by two remotes is ambiguous
-        with pytest.raises(ResourceNotFoundError):
+        # a short name shared by two remotes is ambiguous, and the error says which names to use
+        with pytest.raises(ViamError, match="multiple resources share the simple name 'cam' \\(another:cam, other:cam\\)"):
             named_from_provider(dependencies, "cam")
+        # each is still reachable by its full name
+        assert named_from_provider(dependencies, "other:cam").name == "other:cam"
+        with pytest.raises(ResourceNotFoundError):
+            named_from_provider(dependencies, "missing")
 
     async def test_named_from_robot(self):
         service = RobotService(ResourceManager([CamSensor("combo"), CameraSide(Device("cam"))]))
