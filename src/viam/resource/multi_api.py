@@ -56,7 +56,8 @@ class MultiAPIResource(ResourceBase):
         self._channel = channel
         # ResourceBase declares API per class, but the APIs of a multi-API resource are only known per instance.
         self.API = next(iter(self._by_api))  # pyright: ignore [reportAttributeAccessIssue]
-        self.logger = self.subresources[0].logger
+        # One name for the whole resource, as viam-server uses, rather than the logger of one of its APIs.
+        self.logger = getLogger(f"composite/{name}")
 
     @classmethod
     def from_robot(cls, robot: "RobotClient", name: str) -> Self:

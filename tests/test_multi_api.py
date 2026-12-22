@@ -1,3 +1,4 @@
+import logging
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 import pytest
@@ -325,7 +326,8 @@ class TestCompose:
         # it is a resource in its own right, under the first of its APIs
         assert isinstance(resource, ResourceBase)
         assert resource.API == Camera.API
-        assert resource.logger is camera.logger
+        # it logs under its own name, not under one of its APIs
+        assert resource.logger.name == "composite/combo"
 
     def test_rejects_bad_input(self):
         device = Device("combo")
@@ -526,6 +528,19 @@ class TestModule:
             # each API answers get_properties with its own type
             assert (await CameraClient("combo", channel).get_properties()).supports_pcd is True
             assert (await MovementSensorClient("combo", channel).get_properties()).angular_velocity_supported is True
+
+    async def test_resource_logs_under_one_name(self, module: Module):
+        request = AddResourceRequest(config=config("combo", CAM_IMU_MODEL, "rdk:component:camera"))
+        request.config.log_configuration.level = "debug"
+        await module.add_resource(request)
+        await module.add_resource(AddResourceRequest(config=config("single", CAM_SENSOR_MODEL, "rdk:component:sensor")))
+
+        # separate objects per API, and one class serving two APIs, each log as the one resource
+        for name in ("combo", "single"):
+            resource = module.server.owner_of(Camera.get_resource_name(name))
+            assert resource.logger.name == f"composite/{name}"
+            assert all(sub.logger is resource.logger for sub in resource.subresources)
+        assert module.server.get_resource(Camera, Camera.get_resource_name("combo")).logger.level == logging.DEBUG
 
     async def test_reconfigure_resource(self, module: Module):
         await module.add_resource(AddResourceRequest(config=config("combo", CAM_SENSOR_MODEL, "rdk:component:camera")))

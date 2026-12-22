@@ -302,8 +302,10 @@ class Module:
         if len(apis) > 1:
             try:
                 resource = to_multi_api_resource(resource, apis, config.name, model)
+                # Everything the resource logs goes under its one name, whichever of its APIs' objects logs it.
                 for sub in resource.subresources:
-                    update_log_level(sub.logger, config.log_configuration.level.upper())
+                    sub.logger = resource.logger
+                update_log_level(resource.logger, config.log_configuration.level.upper())
                 self.server.register(resource)
             except Exception:
                 await self._close_rejected_resource(resource)
