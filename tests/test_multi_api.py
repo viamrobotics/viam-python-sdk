@@ -454,7 +454,9 @@ class TestHelpers:
                 assert (await camera.get_properties()).supports_pcd is True
 
                 assert MultiAPIResource.from_robot(machine, "combo").apis == [Camera.API, Sensor.API]
-                assert MultiAPIResource.from_robot(machine, "cam").apis == [Camera.API]
+                # a name served under one API is not a multi-API resource, as a sensor is not a camera
+                with pytest.raises(ResourceNotFoundError, match="multi-API resource"):
+                    MultiAPIResource.from_robot(machine, "cam")
 
                 # the per-API getters return the same clients
                 assert Sensor.from_robot(machine, "combo") is sensor

@@ -61,18 +61,22 @@ class MultiAPIResource(ResourceBase):
 
     @classmethod
     def from_robot(cls, robot: "RobotClient", name: str) -> Self:
-        """Get the resource named ``name`` from the provided robot, under every API the robot serves it with.
+        """Get the multi-API resource named ``name`` from the provided robot, under every API the robot serves it with.
 
         Args:
             robot (RobotClient): The robot
             name (str): The name of the resource
+
+        Raises:
+            ResourceNotFoundError: Raised if the robot has no resource with that name, or serves it under one API only.
+                Use ``named_from_provider`` to get a resource whether it serves one API or several.
 
         Returns:
             Self: The resource, if it exists on the robot
         """
         resource = named_from_provider(robot, name)
         if not isinstance(resource, cls):
-            resource = cls(name, {api: resource for api in apis_of(resource)}, channel=getattr(resource, "channel", None))
+            raise ResourceNotFoundError("multi-API resource", name)
         return resource
 
     @property
