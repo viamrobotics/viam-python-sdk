@@ -130,6 +130,10 @@ def compose(subs: Mapping[Union[Type[ResourceBase], API], ResourceBase]) -> Mult
     camera and on a movement sensor), so that a single class cannot implement both. Give each API its own object,
     typically a small class that holds the shared device and forwards to it.
 
+    ``do_command`` and ``get_status`` on the resulting resource go to one object only, the one serving the first API.
+    Implement them once on the shared device and forward to it from every object, so they behave the same whichever
+    API a caller uses and can draw on all of them.
+
     ::
 
         device = MyDevice(config.name)

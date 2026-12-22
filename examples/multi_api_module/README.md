@@ -5,7 +5,9 @@ This is an example of a module whose models each serve more than one API as a si
 `main.py` has two models:
 
 - `viam:multi-api-example:camera-sensor` is one class that inherits both `Sensor` and `Camera`. The two APIs share no conflicting methods, so the class implements both directly. `EasyResource` on its own registers a model under one API; `multi_api=True` on the class registers it under both.
-- `viam:multi-api-example:camera-imu` is a camera and a movement sensor. Both APIs define `get_properties` with different return types, so one class cannot implement both. Each API gets its own class that holds the shared device, and `compose` joins them. It is registered with `Registry.register_multi_api`.
+- `viam:multi-api-example:camera-imu` is a camera and a movement sensor. Both APIs define `get_properties` with different return types, so one class cannot implement both. One `Device` holds the state and behavior, each API gets its own small class that forwards to it, and `compose` joins them. It is registered with `Registry.register_multi_api`.
+
+  `do_command` and `get_status` reach a multi-API resource through one object only, the one serving its first API. So `Device` implements them once and both API classes forward to it, which lets a command use the behavior of both APIs.
 
 ## Using a multi-API resource
 

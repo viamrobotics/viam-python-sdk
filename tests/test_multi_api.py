@@ -95,11 +95,33 @@ class Device:
         self.name = name
         self.closed = 0
 
+    async def do_command(self, command: Mapping[str, Any], *, timeout: Optional[float] = None, **kwargs) -> Mapping[str, Any]:
+        # uses what both APIs know, which neither side could do alone
+        return {"supports_pcd": CAMERA_PROPERTIES.supports_pcd, "angular_velocity": IMU_PROPERTIES.angular_velocity_supported}
+
+    async def get_status(self, *, timeout: Optional[float] = None, **kwargs) -> Mapping[str, Any]:
+        return {"closed": self.closed}
+
     async def close(self):
         self.closed += 1
 
 
-class CameraSide(Camera):
+class DeviceSide:
+    """What both sides share: each forwards do_command, get_status and close to the one device."""
+
+    device: Device
+
+    async def do_command(self, command: Mapping[str, Any], *, timeout: Optional[float] = None, **kwargs) -> Mapping[str, Any]:
+        return await self.device.do_command(command, timeout=timeout, **kwargs)
+
+    async def get_status(self, *, timeout: Optional[float] = None, **kwargs) -> Mapping[str, Any]:
+        return await self.device.get_status(timeout=timeout, **kwargs)
+
+    async def close(self):
+        await self.device.close()
+
+
+class CameraSide(DeviceSide, Camera):
     def __init__(self, device: Device):
         super().__init__(device.name)
         self.device = device
@@ -122,11 +144,8 @@ class CameraSide(Camera):
     async def get_properties(self, *, timeout: Optional[float] = None, **kwargs) -> Camera.Properties:
         return CAMERA_PROPERTIES
 
-    async def close(self):
-        await self.device.close()
 
-
-class MovementSensorSide(MovementSensor):
+class MovementSensorSide(DeviceSide, MovementSensor):
     def __init__(self, device: Device):
         super().__init__(device.name)
         self.device = device
@@ -162,9 +181,6 @@ class MovementSensorSide(MovementSensor):
         self, *, extra: Optional[Dict[str, Any]] = None, timeout: Optional[float] = None, **kwargs
     ) -> MovementSensor.Accuracy:
         return MovementSensor.Accuracy()
-
-    async def close(self):
-        await self.device.close()
 
 
 def new_cam_sensor(config: ComponentConfig, dependencies: Mapping[ResourceName, Any]) -> CamSensor:
@@ -321,6 +337,18 @@ class TestCompose:
             compose({Camera: CameraSide(device), MovementSensor: MovementSensorSide(Device("other"))})
         with pytest.raises(ValueError, match="more than one"):
             compose({Camera: CameraSide(device), Camera.API: CameraSide(device)})
+
+    async def test_do_command_and_status_reach_the_shared_device(self):
+        device = Device("combo")
+        camera, imu = CameraSide(device), MovementSensorSide(device)
+        resource = compose({Camera: camera, MovementSensor: imu})
+        expected = {"supports_pcd": True, "angular_velocity": True}
+
+        # the same answer through the resource and through either API, drawing on both APIs
+        assert await resource.do_command({}) == expected
+        assert await camera.do_command({}) == expected
+        assert await imu.do_command({}) == expected
+        assert await resource.get_status() == await imu.get_status() == {"closed": 0}
 
     async def test_close_closes_each_object_once(self):
         cam_sensor = CamSensor("combo")
