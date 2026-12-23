@@ -265,13 +265,25 @@ class Module:
             )
 
     async def _stop_resource(self, resource: ResourceBase):
+        """Stop the resource. Each object behind a multi-API resource is stopped even if an earlier one fails;
+        the first error is raised once all have been tried."""
         subs = resource.subresources if isinstance(resource, MultiAPIResource) else [resource]
+        first_error: Optional[Exception] = None
         for sub in subs:
-            if isinstance(sub, Stoppable):
+            if not isinstance(sub, Stoppable):
+                continue
+            try:
                 if iscoroutinefunction(sub.stop):
                     await sub.stop()
                 else:
                     sub.stop()
+            except Exception as e:
+                if first_error is None:
+                    first_error = e
+                else:
+                    self.logger.error(f"Error while stopping {resource.name}", exc_info=e)
+        if first_error is not None:
+            raise first_error
 
     async def _close_rejected_resource(self, resource: object):
         """Close whatever a creator returned after it was rejected, without hiding the error that rejected it."""

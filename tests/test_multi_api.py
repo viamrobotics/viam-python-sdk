@@ -579,6 +579,36 @@ class TestModule:
         # each object behind the resource is closed once, and both of these close the shared device
         assert device.closed == 2
 
+    async def test_stop_stops_every_object_when_one_fails(self, module: Module):
+        stopped = []
+
+        class FailingCamera(CameraSide):
+            def stop(self):
+                raise RuntimeError("camera stop failed")
+
+        class StoppableIMU(MovementSensorSide):
+            async def stop(self):
+                stopped.append(self.name)
+
+        def new_stoppable(config: ComponentConfig, dependencies: Mapping[ResourceName, Any]) -> MultiAPIResource:
+            device = Device(config.name)
+            return compose({Camera: FailingCamera(device), MovementSensor: StoppableIMU(device)})
+
+        model = Model(ModelFamily("acme", "demo"), "stoppable")
+        Registry.register_multi_api([Camera.API, MovementSensor.API], model, ResourceCreatorRegistration(new_stoppable))
+        await module.add_resource(AddResourceRequest(config=config("combo", model, "rdk:component:camera")))
+        resource = module.server.owner_of(Camera.get_resource_name("combo"))
+
+        # the camera is stopped first and fails; the movement sensor is still stopped, and the failure is reported
+        with pytest.raises(RuntimeError, match="camera stop failed"):
+            await module._stop_resource(resource)
+        assert stopped == ["combo"]
+
+        # removing the resource stops and removes it despite the failure
+        await module.remove_resource(RemoveResourceRequest(name="rdk:component:camera/combo"))
+        assert stopped == ["combo", "combo"]
+        assert module.server.resources == {}
+
     async def test_ready_lists_the_model_under_every_api(self, module: Module, monkeypatch):
         monkeypatch.setattr("viam.module.module.NO_MODULE_PARENT", True)
         response = await module.ready(ReadyRequest(parent_address="some_fake_address"))
