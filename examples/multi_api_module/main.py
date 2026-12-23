@@ -223,7 +223,7 @@ CAMERA_IMU_MODEL = Model(ModelFamily("viam", "multi-api-example"), "camera-imu")
 
 def new_camera_imu(config: ComponentConfig, dependencies: Mapping[ResourceName, ResourceBase]) -> MultiAPIResource:
     device = Device(config.name)
-    return compose({Camera: DeviceCamera(device), MovementSensor: DeviceMovementSensor(device)})
+    return compose(Camera.as_sub(DeviceCamera(device)), MovementSensor.as_sub(DeviceMovementSensor(device)))
 
 
 Registry.register_multi_api(

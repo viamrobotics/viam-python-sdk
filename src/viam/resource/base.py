@@ -1,6 +1,6 @@
 from abc import abstractmethod
 from logging import Logger
-from typing import TYPE_CHECKING, Any, ClassVar, Mapping, Optional, Protocol, runtime_checkable
+from typing import TYPE_CHECKING, Any, ClassVar, Mapping, NamedTuple, Optional, Protocol, runtime_checkable
 
 from typing_extensions import Self
 
@@ -12,6 +12,13 @@ from .types import API
 if TYPE_CHECKING:
     from viam.robot.client import RobotClient
     from viam.utils import ValueTypes
+
+
+class Sub(NamedTuple):
+    """One API of a multi-API resource, paired with the object that serves it. Made by ``as_sub``."""
+
+    api: API
+    resource: "ResourceBase"
 
 
 @runtime_checkable
@@ -51,6 +58,28 @@ class ResourceBase(Protocol):
             subtype=cls.API.resource_subtype,
             name=name,
         )
+
+    @classmethod
+    def as_sub(cls, resource: Self) -> Sub:
+        """
+        Pair a resource with this API, to pass to ``viam.resource.compose``.
+
+        ::
+
+            compose(Camera.as_sub(my_camera), MovementSensor.as_sub(my_movement_sensor))
+
+        Args:
+            resource (Self): The object that serves this API
+
+        Raises:
+            TypeError: Raised if the object does not implement this API
+
+        Returns:
+            Sub: The API and the object serving it
+        """
+        if not isinstance(resource, cls):
+            raise TypeError(f"The resource given for {cls.API} is a {type(resource).__name__}, which is not a {cls.__name__}")
+        return Sub(cls.API, resource)
 
     @classmethod
     @abstractmethod

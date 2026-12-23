@@ -190,7 +190,7 @@ def new_cam_sensor(config: ComponentConfig, dependencies: Mapping[ResourceName, 
 
 def new_cam_imu(config: ComponentConfig, dependencies: Mapping[ResourceName, Any]) -> MultiAPIResource:
     device = Device(config.name)
-    return compose({Camera: CameraSide(device), MovementSensor: MovementSensorSide(device)})
+    return compose(Camera.as_sub(CameraSide(device)), MovementSensor.as_sub(MovementSensorSide(device)))
 
 
 def config(name: str, model: Model, api: str) -> ComponentConfig:
@@ -315,7 +315,7 @@ class TestCompose:
     def test_compose(self):
         device = Device("combo")
         camera, imu = CameraSide(device), MovementSensorSide(device)
-        resource = compose({Camera: camera, MovementSensor.API: imu})
+        resource = compose(Camera.as_sub(camera), MovementSensor.as_sub(imu))
 
         assert resource.name == "combo"
         assert resource.apis == [Camera.API, MovementSensor.API]
@@ -332,18 +332,19 @@ class TestCompose:
     def test_rejects_bad_input(self):
         device = Device("combo")
         with pytest.raises(ValueError):
-            compose({})
-        with pytest.raises(TypeError):
-            compose({Camera: MovementSensorSide(device)})
+            compose()
+        # a type checker flags this while it is being written; without one it fails here
+        with pytest.raises(TypeError, match="not a Camera"):
+            compose(Camera.as_sub(MovementSensorSide(device)))  # pyright: ignore [reportArgumentType]
         with pytest.raises(ValueError, match="different names"):
-            compose({Camera: CameraSide(device), MovementSensor: MovementSensorSide(Device("other"))})
+            compose(Camera.as_sub(CameraSide(device)), MovementSensor.as_sub(MovementSensorSide(Device("other"))))
         with pytest.raises(ValueError, match="more than one"):
-            compose({Camera: CameraSide(device), Camera.API: CameraSide(device)})
+            compose(Camera.as_sub(CameraSide(device)), Camera.as_sub(CameraSide(device)))
 
     async def test_do_command_and_status_reach_the_shared_device(self):
         device = Device("combo")
         camera, imu = CameraSide(device), MovementSensorSide(device)
-        resource = compose({Camera: camera, MovementSensor: imu})
+        resource = compose(Camera.as_sub(camera), MovementSensor.as_sub(imu))
         expected = {"supports_pcd": True, "angular_velocity": True}
 
         # the same answer through the resource and through either API, drawing on both APIs
@@ -365,7 +366,7 @@ class TestCompose:
                 raise RuntimeError("camera close failed")
 
         device = Device("combo")
-        resource = compose({Camera: FailingCamera(device), MovementSensor: MovementSensorSide(device)})
+        resource = compose(Camera.as_sub(FailingCamera(device)), MovementSensor.as_sub(MovementSensorSide(device)))
 
         with pytest.raises(RuntimeError, match="camera close failed"):
             await resource.close()
@@ -378,7 +379,7 @@ class TestHelpers:
         assert apis_of(CamSensor("combo")) == [Camera.API, Sensor.API]
         assert apis_of(CameraSide(Device("cam"))) == [Camera.API]
         device = Device("combo")
-        assert apis_of(compose({Camera: CameraSide(device), MovementSensor: MovementSensorSide(device)})) == [
+        assert apis_of(compose(Camera.as_sub(CameraSide(device)), MovementSensor.as_sub(MovementSensorSide(device)))) == [
             Camera.API,
             MovementSensor.API,
         ]
@@ -392,7 +393,7 @@ class TestHelpers:
 
         device = Device("combo")
         camera, imu = CameraSide(device), MovementSensorSide(device)
-        resource = compose({Camera: camera, MovementSensor: imu})
+        resource = compose(Camera.as_sub(camera), MovementSensor.as_sub(imu))
         assert as_type(resource, Camera) is camera
         assert as_type(resource, MovementSensor) is imu
         with pytest.raises(TypeError):
@@ -482,7 +483,7 @@ class TestResourceManager:
         device = Device("combo")
         camera, imu = CameraSide(device), MovementSensorSide(device)
         manager = ResourceManager()
-        resource = compose({Camera: camera, MovementSensor: imu})
+        resource = compose(Camera.as_sub(camera), MovementSensor.as_sub(imu))
         manager.register(resource)
 
         assert manager.get_resource(Camera, Camera.get_resource_name("combo")) is camera
@@ -592,7 +593,7 @@ class TestModule:
 
         def new_stoppable(config: ComponentConfig, dependencies: Mapping[ResourceName, Any]) -> MultiAPIResource:
             device = Device(config.name)
-            return compose({Camera: FailingCamera(device), MovementSensor: StoppableIMU(device)})
+            return compose(Camera.as_sub(FailingCamera(device)), MovementSensor.as_sub(StoppableIMU(device)))
 
         model = Model(ModelFamily("acme", "demo"), "stoppable")
         Registry.register_multi_api([Camera.API, MovementSensor.API], model, ResourceCreatorRegistration(new_stoppable))
@@ -661,7 +662,7 @@ class TestModule:
         Registry.register_multi_api(
             [Camera.API, MovementSensor.API],
             model,
-            ResourceCreatorRegistration(lambda config, dependencies: compose({Camera: CameraSide(Device(config.name))})),  # type: ignore
+            ResourceCreatorRegistration(lambda config, dependencies: compose(Camera.as_sub(CameraSide(Device(config.name))))),  # type: ignore
         )
         module = Module("some_fake_address")
 
@@ -689,7 +690,7 @@ class TestModule:
         Registry.register_multi_api(
             [Camera.API, MovementSensor.API],
             model,
-            ResourceCreatorRegistration(lambda config, dependencies: compose({Camera: FailingCamera(Device(config.name))})),  # type: ignore
+            ResourceCreatorRegistration(lambda config, dependencies: compose(Camera.as_sub(FailingCamera(Device(config.name))))),  # type: ignore
         )
         module = Module("some_fake_address")
 

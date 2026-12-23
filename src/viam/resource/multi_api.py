@@ -15,7 +15,7 @@ from viam.errors import ResourceNotFoundError, ViamError
 from viam.logging import getLogger
 from viam.proto.common import ResourceName
 
-from .base import ResourceBase
+from .base import ResourceBase, Sub
 from .types import API
 
 if TYPE_CHECKING:
@@ -128,7 +128,7 @@ class MultiAPIResource(ResourceBase):
         return f"<MultiAPIResource {self.name} [{', '.join(str(api) for api in self.apis)}]>"
 
 
-def compose(subs: Mapping[Union[Type[ResourceBase], API], ResourceBase]) -> MultiAPIResource:
+def compose(*subs: Sub) -> MultiAPIResource:
     """Build one resource out of one object per API.
 
     Use this when two APIs of a model define the same method differently (for example ``get_properties`` on a
@@ -142,15 +142,13 @@ def compose(subs: Mapping[Union[Type[ResourceBase], API], ResourceBase]) -> Mult
     ::
 
         device = MyDevice(config.name)
-        return compose({Camera: CameraSide(device), MovementSensor: MovementSensorSide(device)})
+        return compose(Camera.as_sub(CameraSide(device)), MovementSensor.as_sub(MovementSensorSide(device)))
 
     Args:
-        subs (Mapping[Type[ResourceBase] | API, ResourceBase]): The object serving each API, keyed by the API's
-            resource class or by the ``API`` itself
+        *subs (Sub): The object serving each API, each made with that API's ``as_sub``
 
     Raises:
-        ValueError: Raised if ``subs`` is empty, names two objects for one API, or the objects have different names
-        TypeError: Raised if an object keyed by a resource class is not an instance of that class
+        ValueError: Raised if no objects are given, two are given for one API, or the objects have different names
 
     Returns:
         MultiAPIResource: The resource serving every given API
@@ -158,22 +156,13 @@ def compose(subs: Mapping[Union[Type[ResourceBase], API], ResourceBase]) -> Mult
     if not subs:
         raise ValueError("compose requires at least one resource")
     by_api: Dict[API, ResourceBase] = {}
-    name: Optional[str] = None
-    for key, sub in subs.items():
-        if isinstance(key, API):
-            api = key
-        else:
-            api = key.API
-            if not isinstance(sub, key):
-                raise TypeError(f"The resource given for {api} is a {type(sub).__name__}, which is not a {key.__name__}")
+    name = subs[0].resource.name
+    for api, sub in subs:
         if api in by_api:
             raise ValueError(f"compose was given more than one resource for {api}")
-        if name is None:
-            name = sub.name
-        elif sub.name != name:
+        if sub.name != name:
             raise ValueError(f"compose was given resources with different names: {name!r} and {sub.name!r}")
         by_api[api] = sub
-    assert name is not None
     return MultiAPIResource(name, by_api)
 
 
