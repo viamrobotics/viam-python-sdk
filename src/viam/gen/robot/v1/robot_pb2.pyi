@@ -1349,6 +1349,7 @@ class PackageStatus(_message.Message):
     VERSION_FIELD_NUMBER: _builtins.int
     BYTES_DOWNLOADED_FIELD_NUMBER: _builtins.int
     TOTAL_BYTES_FIELD_NUMBER: _builtins.int
+    CONSECUTIVE_FAILURES_FIELD_NUMBER: _builtins.int
     name: _builtins.str
     'the package name as declared in the robot config (`PackageConfig.Name`)'
     type: _packages_pb2.PackageType.ValueType
@@ -1356,25 +1357,27 @@ class PackageStatus(_message.Message):
     state: Global___PackageStatus.State.ValueType
     'current lifecycle state'
     error: _builtins.str
-    'human-readable error detail when state == STATE_FAILED'
+    'human-readable error detail from the most recent failure. Kept through retries of\n    the same version, and cleared once the package reaches STATE_READY.\n    '
     version: _builtins.str
     'the version string from PackageConfig'
     bytes_downloaded: _builtins.int
     'number of bytes of the package tarball downloaded so far. Only populated\n    while state == STATE_DOWNLOADING; equals total_bytes once the download completes.\n    '
     total_bytes: _builtins.int
     'total size of the package tarball in bytes. Zero if the size is unknown.'
+    consecutive_failures: _builtins.int
+    'number of consecutive failed first runs for this version. Reset when the package\n    reaches STATE_READY or its version changes.\n    '
 
     @_builtins.property
     def last_updated(self) -> _timestamp_pb2.Timestamp:
         """when this status was last updated"""
 
-    def __init__(self, *, name: _builtins.str=..., type: _packages_pb2.PackageType.ValueType=..., state: Global___PackageStatus.State.ValueType=..., error: _builtins.str=..., last_updated: _timestamp_pb2.Timestamp | None=..., version: _builtins.str=..., bytes_downloaded: _builtins.int=..., total_bytes: _builtins.int=...) -> None:
+    def __init__(self, *, name: _builtins.str=..., type: _packages_pb2.PackageType.ValueType=..., state: Global___PackageStatus.State.ValueType=..., error: _builtins.str=..., last_updated: _timestamp_pb2.Timestamp | None=..., version: _builtins.str=..., bytes_downloaded: _builtins.int=..., total_bytes: _builtins.int=..., consecutive_failures: _builtins.int=...) -> None:
         ...
     _HasFieldArgType: _TypeAlias = _typing.Literal['last_updated', b'last_updated']
 
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool:
         ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal['bytes_downloaded', b'bytes_downloaded', 'error', b'error', 'last_updated', b'last_updated', 'name', b'name', 'state', b'state', 'total_bytes', b'total_bytes', 'type', b'type', 'version', b'version']
+    _ClearFieldArgType: _TypeAlias = _typing.Literal['bytes_downloaded', b'bytes_downloaded', 'consecutive_failures', b'consecutive_failures', 'error', b'error', 'last_updated', b'last_updated', 'name', b'name', 'state', b'state', 'total_bytes', b'total_bytes', 'type', b'type', 'version', b'version']
 
     def ClearField(self, field_name: _ClearFieldArgType) -> None:
         ...
