@@ -4,12 +4,7 @@ import sys
 from copy import copy
 from datetime import datetime
 from logging import DEBUG, ERROR, FATAL, INFO, WARN, WARNING  # noqa: F401
-from threading import Event, Lock, Thread
 from typing import TYPE_CHECKING, Dict, Iterable, List, Optional, Union
-
-from grpclib.exceptions import StreamTerminatedError
-
-import viam
 
 if TYPE_CHECKING:
     from .robot.client import RobotClient
@@ -18,99 +13,58 @@ if TYPE_CHECKING:
 LOG_LEVEL = INFO
 LOGGERS: Dict[str, logging.Logger] = {}
 _MODULE_PARENT: Optional["RobotClient"] = None
-
-
-class _SingletonEventLoopThread:
-    _instance = None
-    _lock = Lock()
-    # We use a threading.Event instead of an asyncio.Event because the latter are not thread safe,
-    # and this is set in a separate thread than it is waited on.
-    _ready_event = Event()
-    _loop: asyncio.AbstractEventLoop
-    _thread: Thread
-
-    def __new__(cls):
-        # Ensure singleton precondition
-        if cls._instance is None:
-            with cls._lock:
-                if cls._instance is None:
-                    cls._instance = super(_SingletonEventLoopThread, cls).__new__(cls)
-                    cls._instance._loop = asyncio.new_event_loop()
-                    cls._instance._thread = Thread(target=cls._instance._run)
-                    cls._instance._thread.start()
-        return cls._instance
-
-    def _run(self):
-        asyncio.set_event_loop(self._loop)
-        self._ready_event.set()
-        self._loop.run_forever()
-
-    def stop(self):
-        if self._loop is not None:
-            self._loop.call_soon_threadsafe(self._loop.stop)
-        self._thread.join()
-
-    def get_loop(self):
-        if self._loop is None:
-            raise RuntimeError("Event loop is None. Did you call .start() and .wait_until_ready()?")
-        return self._loop
-
-    def wait_until_ready(self):
-        self._ready_event.wait()
+_MODULE_PARENT_LOOP: Optional[asyncio.AbstractEventLoop] = None
 
 
 class _ModuleHandler(logging.Handler):
-    _parent: "RobotClient"
-    _logger: logging.Logger
-    _worker: _SingletonEventLoopThread
+    """Forwards log records to the module's parent (``viam-server``) over gRPC.
 
-    def __init__(self, parent: "RobotClient"):
+    ``emit`` may be called from any thread, but ``parent``'s gRPC channel belongs to the event loop it was created on, and asyncio
+    transports are not thread-safe. Every send must therefore be scheduled onto that loop, never run on another one.
+    """
+
+    _parent: "RobotClient"
+    _loop: asyncio.AbstractEventLoop
+    _logger: logging.Logger
+    _shut_down: bool
+
+    def __init__(self, parent: "RobotClient", loop: asyncio.AbstractEventLoop):
         super().__init__()
         self._parent = parent
+        self._loop = loop
+        self._shut_down = False
         self._logger = logging.getLogger("ModuleLogger")
         addHandlers(self._logger, True)
         self._logger.setLevel(self.level)
-        self._worker = _SingletonEventLoopThread()
 
     def setLevel(self, level: Union[int, str]) -> None:
         self._logger.setLevel(level)
         return super().setLevel(level)
 
-    async def handle_task_result(self, task: asyncio.Task):
-        try:
-            _ = task.result()
-        except (asyncio.CancelledError, asyncio.InvalidStateError, StreamTerminatedError):
-            pass
-
     def emit(self, record: logging.LogRecord):
         assert isinstance(record, logging.LogRecord)
+        if self._shut_down:
+            # The parent connection is going away, so log using stdout/stderr handlers
+            self._logger.handle(record)
+            return
+
         # Fully qualified name of form "{API triplet}/{name}", e.g. "rdk:component:arm/myarm"
         name = record.name.replace(".", "/")
         message = f"{record.filename}:{record.lineno}\t{record.getMessage()}"
         stack = f"exc_info: {record.exc_info}, exc_text: {record.exc_text}, stack_info: {record.stack_info}"
         time = datetime.fromtimestamp(record.created)
 
+        send = self._parent.log(name, record.levelname, time, message, stack)
         try:
-            loop = self._worker.get_loop()
-            asyncio.run_coroutine_threadsafe(
-                self._asynchronously_emit(record, name, message, stack, time),
-                loop,
-            )
+            asyncio.run_coroutine_threadsafe(send, self._loop)
         except Exception as err:
+            send.close()
             # If the module log fails, log using stdout/stderr handlers
             self._logger.error(f"ModuleLogger failed for {record.name} - {err}")
             self._logger.log(record.levelno, message)
 
-    async def _asynchronously_emit(self, record: logging.LogRecord, name: str, message: str, stack: str, time: datetime):
-        self._worker.wait_until_ready()
-        task = self._worker.get_loop().create_task(
-            self._parent.log(name, record.levelname, time, message, stack),
-            name=f"{viam._TASK_PREFIX}-LOG-{record.created}",
-        )
-        task.add_done_callback(lambda t: asyncio.run_coroutine_threadsafe(self.handle_task_result(t), self._worker.get_loop()))
-
     def close(self):
-        self._worker.stop()
+        self._shut_down = True
         super().close()
 
 
@@ -177,8 +131,8 @@ def _addHandlers(loggers: Iterable[logging.Logger], use_default_handlers=False):
     # filter out logs below error level
     err_handler.setLevel(max(ERROR, LOG_LEVEL))
 
-    if _MODULE_PARENT is not None and not use_default_handlers:
-        mod_handler = _ModuleHandler(_MODULE_PARENT)
+    if _MODULE_PARENT is not None and _MODULE_PARENT_LOOP is not None and not use_default_handlers:
+        mod_handler = _ModuleHandler(_MODULE_PARENT, _MODULE_PARENT_LOOP)
         mod_handler.setFormatter(format)
         mod_handler.setLevel(LOG_LEVEL)
         handlers = [mod_handler]
@@ -196,7 +150,9 @@ def _addHandlers(loggers: Iterable[logging.Logger], use_default_handlers=False):
 
 
 def setParent(parent: "RobotClient"):
-    global _MODULE_PARENT
+    """Forward all logs to ``parent``. Must be called from the event loop that owns ``parent``'s gRPC channel."""
+    global _MODULE_PARENT, _MODULE_PARENT_LOOP
+    _MODULE_PARENT_LOOP = asyncio.get_running_loop()
     _MODULE_PARENT = parent
     _addHandlers(LOGGERS.values())
 
