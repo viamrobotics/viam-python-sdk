@@ -44,7 +44,9 @@ class Parent(MockRobot):
         self._loop = asyncio.new_event_loop()
         self._thread = Thread(target=self._loop.run_forever, daemon=True)
         self._thread.start()
-        sock = socket.create_server(("127.0.0.1", 0))
+        # asyncio only sets TCP_NODELAY when the protocol is explicit, and without it each log takes 40ms on Linux
+        sock = socket.socket(proto=socket.IPPROTO_TCP)
+        sock.bind(("127.0.0.1", 0))
         self.address = f"127.0.0.1:{sock.getsockname()[1]}"
         asyncio.run_coroutine_threadsafe(self._serve(sock), self._loop).result(timeout=10)
 
@@ -129,8 +131,11 @@ def frequent_thread_switches():
 
 
 async def test_logging_does_not_disturb_other_calls(client: RobotClient, parent: Parent, frequent_thread_switches):
+    loop = asyncio.get_running_loop()
+    if sys.platform == "win32":
+        assert isinstance(loop, asyncio.ProactorEventLoop), "modules on Windows run ProactorEventLoop"
     errors: List[Dict[str, Any]] = []
-    asyncio.get_running_loop().set_exception_handler(lambda _, context: errors.append(context))
+    loop.set_exception_handler(lambda _, context: errors.append(context))
     logger = logging.getLogger("test_logging")
 
     def log_many():

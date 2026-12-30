@@ -71,7 +71,8 @@ jobs:
         with:
           python-version: "3.13"
       - name: Test
-        run: uv run --all-extras pytest tests/test_logging.py
+        # nbmake replaces ProactorEventLoop on Windows
+        run: uv run --all-extras pytest -p no:nbmake tests/test_logging.py
 
   test_passing:
     if: github.repository_owner == 'viamrobotics'
