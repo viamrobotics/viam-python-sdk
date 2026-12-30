@@ -120,7 +120,15 @@ async def test_logs_have_their_own_connection(client: RobotClient, parent: Paren
     assert parent.peers["Log"] != parent.peers["ResourceNames"]
 
 
-async def test_logging_does_not_disturb_other_calls(client: RobotClient, parent: Parent):
+@pytest.fixture
+def frequent_thread_switches():
+    interval = sys.getswitchinterval()
+    sys.setswitchinterval(1e-6)
+    yield
+    sys.setswitchinterval(interval)
+
+
+async def test_logging_does_not_disturb_other_calls(client: RobotClient, parent: Parent, frequent_thread_switches):
     errors: List[Dict[str, Any]] = []
     asyncio.get_running_loop().set_exception_handler(lambda _, context: errors.append(context))
     logger = logging.getLogger("test_logging")
@@ -131,7 +139,7 @@ async def test_logging_does_not_disturb_other_calls(client: RobotClient, parent:
 
     async def call_until_logged():
         while len(parent.logs) < 400:
-            await client.refresh()
+            await asyncio.gather(*(client.refresh() for _ in range(10)))
 
     try:
         await asyncio.wait_for(asyncio.gather(call_until_logged(), *(asyncio.to_thread(log_many) for _ in range(4))), timeout=30)

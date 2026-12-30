@@ -896,6 +896,10 @@ class RobotClient:
 
         For more information, see `Machine Management API <https://docs.viam.com/reference/apis/robot/>`_.
         """
+        await self._client.Log(self._log_request(name, level, time, message, stack))
+
+    @staticmethod
+    def _log_request(name: str, level: str, time: datetime, message: str, stack: str) -> LogRequest:
         entry = LogEntry(
             level=level,
             time=datetime_to_timestamp(time),
@@ -903,8 +907,7 @@ class RobotClient:
             message=message,
             stack=stack,
         )
-        request = LogRequest(logs=[entry])
-        await self._client.Log(request)
+        return LogRequest(logs=[entry])
 
     ######################
     # Get Cloud Metadata #
