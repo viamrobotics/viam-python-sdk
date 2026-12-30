@@ -54,12 +54,32 @@ jobs:
       - name: Test Documentation
         run: uv run make test_docs
 
+  # Windows runs ProactorEventLoop, which breaks on cross-thread writes that Linux and macOS tolerate
+  test_windows:
+    if: github.repository_owner == 'viamrobotics'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        # actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Install uv
+        # astral-sh/setup-uv@v10.4.2
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          python-version: "3.13"
+      - name: Test
+        run: uv run --all-extras pytest tests/test_logging.py
+
   test_passing:
     if: github.repository_owner == 'viamrobotics'
-    needs: test
+    needs: [test, test_windows]
     runs-on: ubuntu-latest
     steps:
       - name: Check Results
         run: |
           echo Python tests: ${{ needs.test.result }}
-          [ "${{ needs.test.result }}" == "success" ]
+          echo Windows tests: ${{ needs.test_windows.result }}
+          [ "${{ needs.test.result }}" == "success" ] && [ "${{ needs.test_windows.result }}" == "success" ]
