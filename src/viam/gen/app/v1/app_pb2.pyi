@@ -2833,23 +2833,44 @@ class APIKey(_message.Message):
     KEY_FIELD_NUMBER: _builtins.int
     NAME_FIELD_NUMBER: _builtins.int
     CREATED_ON_FIELD_NUMBER: _builtins.int
+    CREATED_BY_USER_ID_FIELD_NUMBER: _builtins.int
+    CREATED_BY_API_KEY_ID_FIELD_NUMBER: _builtins.int
+    LAST_USED_FIELD_NUMBER: _builtins.int
     id: _builtins.str
     key: _builtins.str
     name: _builtins.str
+    created_by_user_id: _builtins.str
+    created_by_api_key_id: _builtins.str
 
     @_builtins.property
     def created_on(self) -> _timestamp_pb2.Timestamp:
         ...
 
-    def __init__(self, *, id: _builtins.str=..., key: _builtins.str=..., name: _builtins.str=..., created_on: _timestamp_pb2.Timestamp | None=...) -> None:
+    @_builtins.property
+    def last_used(self) -> _timestamp_pb2.Timestamp:
+        """When the key last authenticated a request, accurate to the UTC day. Unset when no use has been recorded."""
+
+    def __init__(self, *, id: _builtins.str=..., key: _builtins.str=..., name: _builtins.str=..., created_on: _timestamp_pb2.Timestamp | None=..., created_by_user_id: _builtins.str=..., created_by_api_key_id: _builtins.str=..., last_used: _timestamp_pb2.Timestamp | None=...) -> None:
         ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal['created_on', b'created_on']
+    _HasFieldArgType: _TypeAlias = _typing.Literal['_last_used', b'_last_used', 'created_by', b'created_by', 'created_by_api_key_id', b'created_by_api_key_id', 'created_by_user_id', b'created_by_user_id', 'created_on', b'created_on', 'last_used', b'last_used']
 
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool:
         ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal['created_on', b'created_on', 'id', b'id', 'key', b'key', 'name', b'name']
+    _ClearFieldArgType: _TypeAlias = _typing.Literal['_last_used', b'_last_used', 'created_by', b'created_by', 'created_by_api_key_id', b'created_by_api_key_id', 'created_by_user_id', b'created_by_user_id', 'created_on', b'created_on', 'id', b'id', 'key', b'key', 'last_used', b'last_used', 'name', b'name']
 
     def ClearField(self, field_name: _ClearFieldArgType) -> None:
+        ...
+    _WhichOneofReturnType__last_used: _TypeAlias = _typing.Literal['last_used']
+    _WhichOneofArgType__last_used: _TypeAlias = _typing.Literal['_last_used', b'_last_used']
+    _WhichOneofReturnType_created_by: _TypeAlias = _typing.Literal['created_by_user_id', 'created_by_api_key_id']
+    _WhichOneofArgType_created_by: _TypeAlias = _typing.Literal['created_by', b'created_by']
+
+    @_typing.overload
+    def WhichOneof(self, oneof_group: _WhichOneofArgType__last_used) -> _WhichOneofReturnType__last_used | None:
+        ...
+
+    @_typing.overload
+    def WhichOneof(self, oneof_group: _WhichOneofArgType_created_by) -> _WhichOneofReturnType_created_by | None:
         ...
 Global___APIKey: _TypeAlias = APIKey
 
