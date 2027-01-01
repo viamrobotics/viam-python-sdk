@@ -48,6 +48,29 @@ class TestViamImage:
         assert img5.height is None
 
     @pytest.mark.parametrize(
+        "save_kwargs",
+        [
+            {},
+            {"exif": b"Exif\x00\x00" + bytes(300)},
+            {"icc_profile": bytes(3000)},
+            {"comment": b"x" * 600},
+        ],
+        ids=["plain", "exif", "icc_profile", "comment"],
+    )
+    def test_jpeg_dimensions_with_long_segments(self, save_kwargs):
+        # Segments of 256 bytes or more (EXIF, ICC profiles, comments) come before the frame header
+        b = BytesIO()
+        Image.new("RGB", (640, 480)).save(b, "JPEG", **save_kwargs)
+        img = ViamImage(b.getvalue(), CameraMimeType.JPEG)
+        assert img.width == 640
+        assert img.height == 480
+
+    def test_truncated_jpeg_has_no_dimensions(self):
+        img = ViamImage(b"\xff\xd8\x00\xff\xff", CameraMimeType.JPEG)
+        assert img.width is None
+        assert img.height is None
+
+    @pytest.mark.parametrize(
         "data",
         [
             b"INVALID!" + (13).to_bytes(4, "big") + b"IHDR" + (640).to_bytes(4, "big") + (480).to_bytes(4, "big"),
